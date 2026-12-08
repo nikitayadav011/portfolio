@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { worldConfig } from '../../data/worldConfig';
-import { loadCustomGLTFModel, type LoadedModelHandle } from './modelLoader';
 
 export interface UniverseController {
   update: (
@@ -98,15 +97,15 @@ export function createUniverseScene(
     color: '#d7ff00',
     wireframe: true,
     transparent: true,
-    opacity: 0.32,
+    opacity: 0.12,
   });
 
   const acidGlowMat = new THREE.MeshStandardMaterial({
-    color: '#d7ff00',
-    emissive: '#d7ff00',
-    emissiveIntensity: 1.4,
-    metalness: 0.3,
-    roughness: 0.2,
+    color: '#9db800',
+    emissive: '#7e9400',
+    emissiveIntensity: 0.75,
+    metalness: 0.5,
+    roughness: 0.25,
   });
 
   const disposables: Array<{ dispose: () => void }> = [
@@ -160,33 +159,14 @@ export function createUniverseScene(
   disposables.push(outerGyroGeo, innerGyroGeo, coreGeo, cageGeo);
 
   const outerGyro = new THREE.Mesh(outerGyroGeo, titaniumMat);
-  const innerGyro = new THREE.Mesh(innerGyroGeo, acidGlowMat);
+  const innerGyro = new THREE.Mesh(innerGyroGeo, titaniumMat);
   const coreMesh = new THREE.Mesh(coreGeo, obsidianMat);
   coreMesh.castShadow = true;
   coreMesh.receiveShadow = true;
   const cageMesh = new THREE.Mesh(cageGeo, acidFilamentMat);
 
   placeholderGroup.add(outerGyro, innerGyro, coreMesh, cageMesh);
-
-  let customModelHandle: LoadedModelHandle | null = null;
-  let disposed = false;
-
-  if (worldConfig.model3D.url) {
-    loadCustomGLTFModel(worldConfig.model3D)
-      .then((handle) => {
-        if (!handle || disposed) {
-          handle?.dispose();
-          return;
-        }
-        customModelHandle = handle;
-        placeholderGroup.visible = false;
-        focalRoot.add(handle.group);
-        onModelModeChange?.('custom-glb');
-      })
-      .catch(() => {
-        onModelModeChange?.('abstract');
-      });
-  }
+  void onModelModeChange;
 
   // Architectural Monolith Columns around Threshold
   const pillarGeo = new THREE.BoxGeometry(0.45, 13, 0.45);
@@ -502,8 +482,6 @@ export function createUniverseScene(
     },
 
     dispose() {
-      disposed = true;
-      customModelHandle?.dispose();
       disposables.forEach((item) => item.dispose());
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {

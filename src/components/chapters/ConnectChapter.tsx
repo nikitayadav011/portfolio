@@ -1,5 +1,15 @@
-import { useState } from 'react';
-import { ArrowUp, Github, Instagram, Linkedin, Mail, Send } from 'lucide-react';
+import { useRef, useState } from 'react';
+import {
+  ArrowUp,
+  Briefcase,
+  Check,
+  Copy,
+  Github,
+  Instagram,
+  Linkedin,
+  Mail,
+  Send,
+} from 'lucide-react';
 import { worldConfig } from '../../data/worldConfig';
 import { submitContactInquiry } from '../../services/contactService';
 
@@ -9,6 +19,8 @@ interface ConnectChapterProps {
 
 export function ConnectChapter({ onBackToTop }: ConnectChapterProps) {
   const { connect } = worldConfig;
+  const nameInputRef = useRef<HTMLInputElement | null>(null);
+
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
@@ -16,6 +28,7 @@ export function ConnectChapter({ onBackToTop }: ConnectChapterProps) {
   const [website, setWebsite] = useState(''); // Spam honeypot
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const socialIcon = (id: string) => {
     if (id === 'linkedin') return <Linkedin size={16} />;
@@ -23,11 +36,26 @@ export function ConnectChapter({ onBackToTop }: ConnectChapterProps) {
     return <Instagram size={16} />;
   };
 
+  const handleCopyEmail = async () => {
+    if (!connect.emailAddress) return;
+    try {
+      await navigator.clipboard.writeText(connect.emailAddress);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2200);
+    } catch {
+      // Ignore clipboard failures on restricted contexts
+    }
+  };
+
+  const handleFocusForm = () => {
+    nameInputRef.current?.focus();
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
       setStatus('error');
-      setFeedback('Please complete name, email, subject, and message before sending.');
+      setFeedback('Please complete Full Name, Email Address, Subject, and Message.');
       return;
     }
 
@@ -57,7 +85,7 @@ export function ConnectChapter({ onBackToTop }: ConnectChapterProps) {
     } catch {
       setStatus('error');
       setFeedback(
-        'Could not reach the contact backend API. Ensure the backend server is running or use the social links.'
+        `Could not reach the contact backend API. You can email me directly at ${connect.emailAddress}.`
       );
     }
   };
@@ -67,23 +95,112 @@ export function ConnectChapter({ onBackToTop }: ConnectChapterProps) {
       id="contact"
       data-chapter="contact"
       className="chapter-section"
-      aria-label="Section 08: Contact"
+      aria-label="Section 08: Hire Me and Contact"
       style={{ paddingBottom: '5.5rem' }}
     >
       <div className="chapter-inner">
-        <div className="reveal-item" style={{ maxWidth: 820 }}>
-          <span className="eyebrow">SEC.08 // DIRECT TRANSMISSION</span>
+        <div className="reveal-item" style={{ maxWidth: 880 }}>
+          <span className="eyebrow">SEC.08 // HIRE ME &amp; DIRECT CONTACT</span>
           <h2 className="chapter-heading">
-            Every Great Connection <em>Starts Somewhere.</em>
+            Let&apos;s Work <em>Together.</em>
           </h2>
-          <p style={{ marginTop: '0.9rem', color: 'var(--text-secondary)', maxWidth: 600 }}>
-            Open to conversations around Artificial Intelligence, XR learning, creative web
-            experiences, and building meaningful ideas together.
+          <p style={{ marginTop: '0.9rem', color: 'var(--text-secondary)', maxWidth: 640 }}>
+            Available for internships, full-time roles, creative web builds, AI/Python exploration,
+            and immersive XR projects. Reach out directly by email or send a message below.
           </p>
+
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '0.75rem',
+              marginTop: '1.5rem',
+            }}
+          >
+            <a
+              href={connect.mailtoHref}
+              className="action-btn"
+              data-cursor="EMAIL"
+            >
+              <Mail size={15} />
+              <span>Email Me</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={handleFocusForm}
+              className="action-btn action-btn-secondary"
+              data-cursor="FORM"
+            >
+              <Briefcase size={15} />
+              <span>Contact Me</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="action-btn action-btn-secondary"
+              data-cursor="COPY"
+            >
+              {copiedEmail ? <Check size={15} /> : <Copy size={15} />}
+              <span>{copiedEmail ? 'Copied Email' : connect.emailAddress}</span>
+            </button>
+          </div>
         </div>
 
         <div className="connect-grid">
           <div className="reveal-item" style={{ display: 'grid', gap: '0.85rem' }}>
+            <a
+              href={connect.mailtoHref}
+              className="hud-panel hud-panel-interactive"
+              style={{
+                padding: '1.2rem 1.35rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                borderColor: 'var(--acid-border)',
+              }}
+              data-cursor="MAILTO"
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
+                <span
+                  style={{
+                    width: 38,
+                    height: 38,
+                    display: 'grid',
+                    placeItems: 'center',
+                    border: '1px solid var(--acid)',
+                    background: 'var(--acid)',
+                    color: '#050506',
+                  }}
+                >
+                  <Mail size={17} />
+                </span>
+                <div>
+                  <div
+                    className="font-mono"
+                    style={{
+                      fontSize: '0.62rem',
+                      letterSpacing: '0.14em',
+                      color: 'var(--acid)',
+                      textTransform: 'uppercase',
+                    }}
+                  >
+                    Direct Hire &amp; Inquiry Email
+                  </div>
+                  <div style={{ color: 'var(--text-primary)', fontSize: '0.98rem', fontWeight: 600 }}>
+                    {connect.emailAddress}
+                  </div>
+                </div>
+              </div>
+              <span
+                className="font-mono"
+                style={{ fontSize: '0.66rem', letterSpacing: '0.14em', color: 'var(--acid)' }}
+              >
+                EMAIL ME →
+              </span>
+            </a>
+
             {connect.socials.map((social) => (
               <a
                 key={social.id}
@@ -137,97 +254,6 @@ export function ConnectChapter({ onBackToTop }: ConnectChapterProps) {
                 </span>
               </a>
             ))}
-
-            {connect.emailAddress ? (
-              <a
-                href={`mailto:${connect.emailAddress}`}
-                className="hud-panel hud-panel-interactive"
-                style={{
-                  padding: '1.1rem 1.35rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                }}
-                data-cursor="EMAIL"
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
-                  <span
-                    style={{
-                      width: 36,
-                      height: 36,
-                      display: 'grid',
-                      placeItems: 'center',
-                      border: '1px solid var(--acid-border)',
-                      background: 'rgba(215, 255, 0, 0.08)',
-                      color: 'var(--acid)',
-                    }}
-                  >
-                    <Mail size={16} />
-                  </span>
-                  <div>
-                    <div
-                      className="font-mono"
-                      style={{
-                        fontSize: '0.62rem',
-                        letterSpacing: '0.14em',
-                        color: 'var(--acid)',
-                        textTransform: 'uppercase',
-                      }}
-                    >
-                      Direct Email
-                    </div>
-                    <div style={{ color: 'var(--text-primary)', fontSize: '0.94rem' }}>
-                      {connect.emailAddress}
-                    </div>
-                  </div>
-                </div>
-                <span
-                  className="font-mono"
-                  style={{ fontSize: '0.66rem', letterSpacing: '0.14em', color: 'var(--acid)' }}
-                >
-                  MAILTO →
-                </span>
-              </a>
-            ) : (
-              <div
-                className="hud-panel"
-                style={{
-                  padding: '1.1rem 1.35rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.9rem',
-                }}
-              >
-                <span
-                  style={{
-                    width: 36,
-                    height: 36,
-                    display: 'grid',
-                    placeItems: 'center',
-                    border: '1px solid var(--line-strong)',
-                    color: 'var(--text-secondary)',
-                  }}
-                >
-                  <Mail size={16} />
-                </span>
-                <div>
-                  <div
-                    className="font-mono"
-                    style={{
-                      fontSize: '0.62rem',
-                      letterSpacing: '0.14em',
-                      color: 'var(--acid)',
-                      textTransform: 'uppercase',
-                    }}
-                  >
-                    Clickable Email Slot
-                  </div>
-                  <div style={{ color: 'var(--text-secondary)', fontSize: '0.88rem' }}>
-                    {connect.emailPlaceholder}
-                  </div>
-                </div>
-              </div>
-            )}
           </div>
 
           <form
@@ -251,11 +277,10 @@ export function ConnectChapter({ onBackToTop }: ConnectChapterProps) {
                 textTransform: 'uppercase',
               }}
             >
-              <span>Initiate Contact</span>
+              <span>Hire Me // Let&apos;s Work Together</span>
               <span style={{ color: 'var(--text-secondary)' }}>API // POST</span>
             </div>
 
-            {/* Spam Honeypot Field — hidden visually and from keyboard focus */}
             <div
               aria-hidden="true"
               style={{
@@ -280,9 +305,10 @@ export function ConnectChapter({ onBackToTop }: ConnectChapterProps) {
 
             <div>
               <label htmlFor="contact-name" className="field-label">
-                Name *
+                Full Name *
               </label>
               <input
+                ref={nameInputRef}
                 id="contact-name"
                 type="text"
                 className="field-input"
@@ -295,7 +321,7 @@ export function ConnectChapter({ onBackToTop }: ConnectChapterProps) {
 
             <div>
               <label htmlFor="contact-email" className="field-label">
-                Email *
+                Email Address *
               </label>
               <input
                 id="contact-email"
@@ -316,7 +342,7 @@ export function ConnectChapter({ onBackToTop }: ConnectChapterProps) {
                 id="contact-subject"
                 type="text"
                 className="field-input"
-                placeholder="Project collaboration, opportunity, or inquiry"
+                placeholder="Hiring inquiry, collaboration, or project"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 required
@@ -331,7 +357,7 @@ export function ConnectChapter({ onBackToTop }: ConnectChapterProps) {
                 id="contact-message"
                 rows={4}
                 className="field-input"
-                placeholder="Write your message..."
+                placeholder="Tell me about the role, project, or idea..."
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 required
@@ -355,11 +381,11 @@ export function ConnectChapter({ onBackToTop }: ConnectChapterProps) {
                 data-cursor="SEND"
               >
                 <Send size={14} />
-                <span>{status === 'submitting' ? 'Transmitting...' : 'Send Message'}</span>
+                <span>{status === 'submitting' ? 'Sending...' : 'Send Message'}</span>
               </button>
 
               <span className="font-mono" style={{ fontSize: '0.64rem', color: 'var(--text-secondary)' }}>
-                Protected by rate limit &amp; validation
+                Delivers to {connect.emailAddress}
               </span>
             </div>
 

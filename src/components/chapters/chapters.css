@@ -145,6 +145,133 @@
   justify-content: flex-end;
 }
 
+/* Reusable 3D NikitaAvatar Stage */
+.avatar-stage-shell {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  border: 1px solid var(--line-strong);
+  background: radial-gradient(circle at 50% 42%, rgba(215, 255, 0, 0.08), rgba(8, 9, 11, 0.92) 72%);
+  padding: 0.7rem;
+}
+
+.avatar-stage-shell::before,
+.avatar-stage-shell::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--acid);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.avatar-stage-shell::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.avatar-stage-shell::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+.avatar-stage-header,
+.avatar-stage-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  padding: 0.2rem 0.15rem;
+}
+
+.avatar-stage-header {
+  margin-bottom: 0.45rem;
+}
+
+.avatar-stage-footer {
+  margin-top: 0.5rem;
+}
+
+.avatar-canvas-host {
+  position: relative;
+  width: 100%;
+  height: clamp(360px, 56vh, 540px);
+  border: 1px solid var(--line-subtle);
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.04), #050506 78%);
+  cursor: grab;
+  touch-action: pan-y;
+  overflow: hidden;
+}
+
+.avatar-canvas-host:active {
+  cursor: grabbing;
+}
+
+.avatar-overlay-msg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: var(--acid);
+  pointer-events: none;
+}
+
+.avatar-fallback-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.avatar-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  background: rgba(10, 11, 13, 0.9);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.avatar-ctrl-btn:hover {
+  border-color: var(--acid);
+  color: var(--acid);
+}
+
+.hero-photo-companion {
+  margin-top: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.55rem 0.9rem 0.55rem 0.55rem;
+  border: 1px solid var(--line-subtle);
+  background: rgba(12, 13, 16, 0.86);
+  max-width: 100%;
+}
+
+.hero-photo-companion img {
+  width: 56px;
+  height: 68px;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 1px solid var(--line-strong);
+  flex-shrink: 0;
+}
+
 .scroll-cue {
   margin-top: 2.5rem;
   display: flex;

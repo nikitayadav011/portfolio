@@ -11,7 +11,7 @@ import type {
 const publicEmailEnv =
   typeof import.meta !== 'undefined' && import.meta.env?.VITE_PUBLIC_CONTACT_EMAIL
     ? String(import.meta.env.VITE_PUBLIC_CONTACT_EMAIL).trim()
-    : '';
+    : 'nydostt@gmail.com';
 
 /**
  * Central configuration for THE WORLD OF NIKKSS.
@@ -35,10 +35,10 @@ export const worldConfig = {
    * Leave `url: null` to display the kinetic abstract titanium & acid-yellow sculpture.
    */
   model3D: {
-    url: null,
+    url: '/models/nikita-avatar.glb',
     useDraco: false,
     dracoDecoderPath: 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/',
-    targetSize: 3.1,
+    targetSize: 2.35,
   } satisfies Model3DConfig,
 
   chapters: [
@@ -465,7 +465,10 @@ export const worldConfig = {
      * Public contact email comes from VITE_PUBLIC_CONTACT_EMAIL in `.env` so no address is fabricated.
      */
     emailAddress: publicEmailEnv,
-    emailPlaceholder: 'Configure VITE_PUBLIC_CONTACT_EMAIL in .env',
+    mailtoHref: `mailto:${publicEmailEnv}?subject=${encodeURIComponent(
+      'Portfolio Inquiry - Nikita Yadav'
+    )}`,
+    emailPlaceholder: 'nydostt@gmail.com',
     contactApiEndpoint: '/api/contact',
     closingMessage: [
       'Thanks for exploring my world.',

@@ -166,14 +166,17 @@ export function App() {
 
       window.history.replaceState(null, '', `#${id}`);
 
+      const targetY = Math.max(0, target.getBoundingClientRect().top + window.scrollY);
+
       if (reducedMotion) {
-        target.scrollIntoView({ behavior: 'auto' });
+        window.scrollTo({ top: targetY, behavior: 'auto' });
         return;
       }
 
+      gsap.killTweensOf(window);
       gsap.to(window, {
-        duration: 1.1,
-        scrollTo: { y: target, autoKill: true },
+        duration: 0.95,
+        scrollTo: { y: targetY, autoKill: false },
         ease: 'power3.inOut',
       });
     },
@@ -184,6 +187,11 @@ export function App() {
     enterImpulseRef.current = 1.0;
     ambientSound.playChime(528);
     navigateToChapter('about');
+  }, [navigateToChapter]);
+
+  const handleHireMe = useCallback(() => {
+    ambientSound.playChime(594);
+    navigateToChapter('contact');
   }, [navigateToChapter]);
 
   const handleBackToTop = useCallback(() => {
@@ -213,7 +221,12 @@ export function App() {
       />
 
       <main ref={mainRef}>
-        <EnterChapter onEnterWorld={handleEnterWorld} />
+        <EnterChapter
+          onEnterWorld={handleEnterWorld}
+          onHireMe={handleHireMe}
+          scrollProgressRef={scrollProgressRef}
+          reducedMotion={reducedMotion}
+        />
         <AboutChapter />
         <JourneyChapter />
         <SkillsChapter activeSkillId={activeSkillId} onSelectSkill={setActiveSkillId} />

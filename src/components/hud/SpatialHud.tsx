@@ -104,6 +104,16 @@ export function SpatialHud({
             <span>DEPTH {depthPct}%</span>
           </div>
 
+          <a
+            href="#contact"
+            onClick={(e) => handleAnchorClick(e, 'contact')}
+            className="hud-icon-btn"
+            style={{ borderColor: 'var(--acid)', color: 'var(--acid)' }}
+            data-cursor="HIRE"
+          >
+            <span>Hire Me</span>
+          </a>
+
           <button
             type="button"
             className="hud-icon-btn"
