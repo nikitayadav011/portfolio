@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" fill="none">
+  <defs>
+    <radialGradient id="mirrorGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#2FA878" stop-opacity="0.42"/>
+      <stop offset="60%" stop-color="#0A1A14" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#040706" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="frameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9FE6C3" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#B8C2BD" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#2FA878" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="760" fill="url(#mirrorGlow)"/>
+  <ellipse cx="640" cy="380" rx="220" ry="300" fill="#081611" fill-opacity="0.7" stroke="url(#frameGrad)" stroke-width="2"/>
+  <ellipse cx="640" cy="380" rx="185" ry="262" stroke="#52C997" stroke-opacity="0.28" stroke-dasharray="5 8" stroke-width="1"/>
+  <path d="M510 260 L770 260 M510 500 L770 500" stroke="#9FE6C3" stroke-opacity="0.22" stroke-width="1"/>
+  <circle cx="640" cy="360" r="78" stroke="#9FE6C3" stroke-opacity="0.5" stroke-width="1.2"/>
+  <polygon points="640,260 725,360 640,460 555,360" stroke="#F3EFE6" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="640" y="366" text-anchor="middle" fill="#F3EFE6" font-family="sans-serif" font-size="22" letter-spacing="8">AR MIRROR STAGE</text>
+  <text x="640" y="698" text-anchor="middle" fill="#8B9792" font-family="monospace" font-size="14" letter-spacing="3">GLAMIFY MIRROR ME // VISUAL PLACEHOLDER — ADD SCREENSHOTS OR DEMO VIDEO</text>
+</svg>

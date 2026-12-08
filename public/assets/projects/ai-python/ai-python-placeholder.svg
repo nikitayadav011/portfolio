@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" fill="none">
+  <defs>
+    <radialGradient id="aiGlow" cx="52%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#226B4D" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#050807" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="760" fill="url(#aiGlow)"/>
+  <g stroke="#52C997" stroke-opacity="0.28" stroke-width="1.2">
+    <line x1="280" y1="220" x2="640" y2="380"/>
+    <line x1="280" y1="540" x2="640" y2="380"/>
+    <line x1="640" y1="380" x2="1000" y2="220"/>
+    <line x1="640" y1="380" x2="1000" y2="540"/>
+    <line x1="640" y1="150" x2="640" y2="610"/>
+    <circle cx="640" cy="380" r="145" stroke-dasharray="4 8"/>
+  </g>
+  <circle cx="280" cy="220" r="14" fill="#0B1C15" stroke="#9FE6C3"/>
+  <circle cx="280" cy="540" r="14" fill="#0B1C15" stroke="#9FE6C3"/>
+  <circle cx="1000" cy="220" r="14" fill="#0B1C15" stroke="#9FE6C3"/>
+  <circle cx="1000" cy="540" r="14" fill="#0B1C15" stroke="#9FE6C3"/>
+  <circle cx="640" cy="380" r="46" fill="#0F2E22" stroke="#9FE6C3" stroke-width="1.5"/>
+  <text x="640" y="386" text-anchor="middle" fill="#F3EFE6" font-family="monospace" font-size="18" letter-spacing="4">PY // AI</text>
+  <text x="640" y="698" text-anchor="middle" fill="#8B9792" font-family="monospace" font-size="14" letter-spacing="3">AI &amp; PYTHON EXPERIMENTS // VISUAL PLACEHOLDER — ADD CODE &amp; PROJECT MEDIA</text>
+</svg>

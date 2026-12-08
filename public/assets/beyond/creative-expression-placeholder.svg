@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1080" fill="none">
+  <defs>
+    <radialGradient id="creativeGlow" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#1E6046" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#050807" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1080" fill="url(#creativeGlow)"/>
+  <polygon points="450,210 680,480 450,750 220,480" stroke="#9FE6C3" stroke-opacity="0.42" stroke-width="1.5"/>
+  <polygon points="450,275 615,480 450,685 285,480" stroke="#D9E2DE" stroke-opacity="0.26" stroke-width="1"/>
+  <circle cx="450" cy="480" r="56" fill="#0F2E22" stroke="#52C997" stroke-opacity="0.6"/>
+  <text x="450" y="945" text-anchor="middle" fill="#F3EFE6" font-family="sans-serif" font-size="16" letter-spacing="5">CURIOSITY &amp; CRAFT SLOT</text>
+  <text x="450" y="975" text-anchor="middle" fill="#8B9792" font-family="monospace" font-size="12" letter-spacing="2">REPLACE WITH PERSONAL CREATIVE PHOTOGRAPH</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1080" fill="none">
+  <defs>
+    <radialGradient id="danceGlow" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#2FA878" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#050807" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1080" fill="url(#danceGlow)"/>
+  <path d="M120 760 C260 520, 380 280, 480 420 C580 560, 680 310, 800 220" stroke="#9FE6C3" stroke-opacity="0.6" stroke-width="2" fill="none"/>
+  <path d="M100 820 C270 590, 400 350, 500 490 C600 630, 700 380, 820 290" stroke="#F3EFE6" stroke-opacity="0.28" stroke-width="1.2" fill="none"/>
+  <circle cx="480" cy="420" r="95" stroke="#52C997" stroke-opacity="0.35" stroke-dasharray="4 10"/>
+  <text x="450" y="945" text-anchor="middle" fill="#F3EFE6" font-family="sans-serif" font-size="16" letter-spacing="5">EXPRESSION &amp; MOTION SLOT</text>
+  <text x="450" y="975" text-anchor="middle" fill="#8B9792" font-family="monospace" font-size="12" letter-spacing="2">REPLACE WITH DANCE / ARTISTIC PHOTOGRAPH</text>
+</svg>

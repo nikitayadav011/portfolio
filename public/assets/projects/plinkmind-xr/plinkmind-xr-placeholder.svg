@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" fill="none">
+  <defs>
+    <radialGradient id="xrGlow" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#297B5A" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#050807" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="760" fill="url(#xrGlow)"/>
+  <ellipse cx="640" cy="380" rx="340" ry="120" stroke="#9FE6C3" stroke-opacity="0.35" transform="rotate(-18 640 380)"/>
+  <ellipse cx="640" cy="380" rx="340" ry="120" stroke="#B8C2BD" stroke-opacity="0.28" transform="rotate(18 640 380)"/>
+  <ellipse cx="640" cy="380" rx="140" ry="140" stroke="#52C997" stroke-opacity="0.4" stroke-dasharray="6 8"/>
+  <circle cx="640" cy="380" r="24" fill="#9FE6C3" fill-opacity="0.22" stroke="#9FE6C3"/>
+  <text x="640" y="575" text-anchor="middle" fill="#F3EFE6" font-family="sans-serif" font-size="20" letter-spacing="7">XR SPATIAL STEM CONCEPT</text>
+  <text x="640" y="698" text-anchor="middle" fill="#8B9792" font-family="monospace" font-size="14" letter-spacing="3">PLINKMIND XR INTERNSHIP // VISUAL PLACEHOLDER — ADD APPROVED XR DOCUMENTATION</text>
+</svg>
