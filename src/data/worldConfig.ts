@@ -319,8 +319,8 @@ export const worldConfig = {
       {
         id: 'instagram',
         label: 'Instagram',
-        handle: '@the_nikitadiaries',
-        url: 'https://www.instagram.com/the_nikitadiaries/',
+        handle: '@the_nikitadiaries1611',
+        url: 'https://www.instagram.com/the_nikitadiaries1611/',
       },
     ],
     emailAddress: publicEmailEnv,
