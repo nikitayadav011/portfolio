@@ -99,6 +99,22 @@ test('POST /api/contact validates email, message length, and honeypot spam trap'
     const badEmailBody = (await badEmailRes.json()) as { code: string };
     assert.equal(badEmailBody.code, 'INVALID_EMAIL');
 
+    // Invalid inquiry type rejected
+    const badInquiryRes = await fetch(`${baseUrl}/api/contact`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'Aarav',
+        email: 'aarav@example.com',
+        subject: 'Inquiry',
+        inquiryType: 'Invalid Category',
+        message: 'Valid length message body here.',
+      }),
+    });
+    assert.equal(badInquiryRes.status, 400);
+    const badInquiryBody = (await badInquiryRes.json()) as { code: string };
+    assert.equal(badInquiryBody.code, 'INVALID_INQUIRY_TYPE');
+
     // Valid submission succeeds when emailSender confirms
     const validRes = await fetch(`${baseUrl}/api/contact`, {
       method: 'POST',
@@ -107,6 +123,7 @@ test('POST /api/contact validates email, message length, and honeypot spam trap'
         name: 'Aarav',
         email: 'aarav@example.com',
         subject: 'XR Collaboration',
+        inquiryType: 'Job Opportunity',
         message: 'Loved exploring The World of Nikkss and would like to connect.',
         website: '',
       }),

@@ -6,8 +6,8 @@ interface EntranceCurtainProps {
 }
 
 /**
- * Swift diagnostic boot sequence (~780ms) inspired by experimental HUD interfaces.
- * Dissolves immediately after mount without trapping visitors.
+ * Brief (~950ms) technical intro curtain introducing NIKKSS / Nikita Yadav
+ * before lifting cleanly into the Hero 3D environment.
  */
 export function EntranceCurtain({ reducedMotion }: EntranceCurtainProps) {
   const [phase, setPhase] = useState<'visible' | 'fading' | 'gone'>(
@@ -24,7 +24,7 @@ export function EntranceCurtain({ reducedMotion }: EntranceCurtainProps) {
     const start = performance.now();
     let rafId = 0;
     const tick = (now: number) => {
-      const pct = Math.min(100, Math.round(((now - start) / 460) * 100));
+      const pct = Math.min(100, Math.round(((now - start) / 480) * 100));
       setProgress(pct);
       if (pct < 100) {
         rafId = window.requestAnimationFrame(tick);
@@ -32,8 +32,8 @@ export function EntranceCurtain({ reducedMotion }: EntranceCurtainProps) {
     };
     rafId = window.requestAnimationFrame(tick);
 
-    const fadeTimer = window.setTimeout(() => setPhase('fading'), 500);
-    const removeTimer = window.setTimeout(() => setPhase('gone'), 1020);
+    const fadeTimer = window.setTimeout(() => setPhase('fading'), 540);
+    const removeTimer = window.setTimeout(() => setPhase('gone'), 1080);
     return () => {
       window.cancelAnimationFrame(rafId);
       window.clearTimeout(fadeTimer);
@@ -52,13 +52,13 @@ export function EntranceCurtain({ reducedMotion }: EntranceCurtainProps) {
         zIndex: 80,
         display: 'grid',
         placeItems: 'center',
-        background: '#050506',
-        opacity: phase === 'fading' ? 0 : 1,
+        background: '#070809',
+        transform: phase === 'fading' ? 'translateY(-100%)' : 'translateY(0)',
         pointerEvents: 'none',
-        transition: 'opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1)',
+        transition: 'transform 0.56s cubic-bezier(0.16, 1, 0.3, 1)',
       }}
     >
-      <div style={{ width: 'min(360px, 84vw)', textAlign: 'left' }}>
+      <div style={{ width: 'min(440px, 86vw)' }}>
         <div
           className="font-mono"
           style={{
@@ -66,19 +66,33 @@ export function EntranceCurtain({ reducedMotion }: EntranceCurtainProps) {
             justifyContent: 'space-between',
             fontSize: '0.68rem',
             letterSpacing: '0.2em',
-            color: '#d7ff00',
-            marginBottom: '0.6rem',
+            color: '#ccff00',
+            marginBottom: '0.7rem',
           }}
         >
-          <span>SYS.BOOT // {worldConfig.brand.monogram}</span>
+          <span>INIT // {worldConfig.brand.monogram}</span>
           <span>{String(progress).padStart(3, '0')}%</span>
+        </div>
+
+        <div
+          className="font-display"
+          style={{
+            fontSize: 'clamp(1.75rem, 5vw, 2.9rem)',
+            fontWeight: 800,
+            letterSpacing: '-0.02em',
+            color: '#f2efe9',
+            lineHeight: 1,
+            marginBottom: '1rem',
+          }}
+        >
+          NIKITA YADAV
         </div>
 
         <div
           style={{
             height: 2,
             width: '100%',
-            background: 'rgba(255,255,255,0.12)',
+            background: 'rgba(242,239,233,0.12)',
             overflow: 'hidden',
           }}
         >
@@ -86,7 +100,7 @@ export function EntranceCurtain({ reducedMotion }: EntranceCurtainProps) {
             style={{
               height: '100%',
               width: `${progress}%`,
-              background: '#d7ff00',
+              background: '#ccff00',
             }}
           />
         </div>
@@ -94,13 +108,13 @@ export function EntranceCurtain({ reducedMotion }: EntranceCurtainProps) {
         <div
           className="font-mono"
           style={{
-            marginTop: '0.65rem',
+            marginTop: '0.75rem',
             fontSize: '0.62rem',
             letterSpacing: '0.16em',
-            color: '#9ba0a6',
+            color: '#93969c',
           }}
         >
-          {worldConfig.brand.hudLocationTag}
+          {worldConfig.brand.heroIntro.toUpperCase()}
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import type {
   BeyondInterest,
   ChapterMeta,
+  InquiryType,
   Model3DConfig,
   PortraitSlot,
   ProjectItem,
@@ -13,106 +14,106 @@ const publicEmailEnv =
     ? String(import.meta.env.VITE_PUBLIC_CONTACT_EMAIL).trim()
     : 'nydostt@gmail.com';
 
+export const INQUIRY_CATEGORIES: InquiryType[] = [
+  'Job Opportunity',
+  'Freelance Project',
+  'Collaboration',
+  'General Inquiry',
+];
+
 /**
  * Central configuration for THE WORLD OF NIKKSS.
- * Update modular portraits, custom GLB 3D model path, project assets, or contact links here.
  */
 export const worldConfig = {
   brand: {
     worldName: 'THE WORLD OF NIKKSS',
     monogram: 'NIKKSS',
+    heroIntro: 'Creative Thinker. Technology Enthusiast. Future Builder.',
     tagline: 'Curious Mind. Creative Soul. Limitless Dreams.',
     supportingStatement: 'Think. Create. Experiment. Build.',
-    identityStatement: 'Not just a portfolio. A world of ideas, creativity and possibilities.',
-    introLine:
-      'Welcome to my world — a space where technology, creativity and imagination come together.',
-    hudLocationTag: '26.9124° N // 75.7873° E · JPR',
+    manifestoWords: ['THINK.', 'CREATE.', 'EXPERIMENT.', 'BUILD.'],
+    hudLocationTag: 'JAIPUR, IN // 26.9124° N',
   },
 
-  /**
-   * Custom GLB / GLTF 3D Model Configuration.
-   * Drop your .glb file into `public/models/` and set `url: '/models/your-model.glb'`.
-   * Leave `url: null` to display the kinetic abstract titanium & acid-yellow sculpture.
-   */
   model3D: {
     url: '/models/nikita-avatar.glb',
     useDraco: false,
     dracoDecoderPath: 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/',
-    targetSize: 2.35,
+    targetSize: 2.55,
   } satisfies Model3DConfig,
 
   chapters: [
     {
       id: 'home',
       number: '01',
-      navLabel: 'Home',
-      title: 'Enter My World',
-      subtitle: 'Threshold // System Boot',
-      spatialCoord: 'SEC.01 // THRESHOLD',
-      cameraIndex: 0,
+      navLabel: 'HOME',
+      showInTopNav: true,
+      title: 'Threshold',
+      subtitle: '3D Digital Identity',
+      spatialCoord: '01 // HOME',
     },
     {
       id: 'about',
       number: '02',
-      navLabel: 'About',
-      title: "Behind The Ideas, There's Me.",
-      subtitle: 'Identity & Foundations',
-      spatialCoord: 'SEC.02 // IDENTITY',
-      cameraIndex: 1,
+      navLabel: 'ABOUT',
+      showInTopNav: true,
+      title: 'Curious By Nature. Creative By Instinct.',
+      subtitle: 'Profile & Foundations',
+      spatialCoord: '02 // ABOUT',
     },
     {
       id: 'journey',
       number: '03',
-      navLabel: 'Journey',
+      navLabel: 'JOURNEY',
+      showInTopNav: true,
       title: 'Every Experience Shapes Who I Become.',
-      subtitle: 'Chronological Trajectory',
-      spatialCoord: 'SEC.03 // TIMELINE',
-      cameraIndex: 2,
+      subtitle: 'Academic & XR Path',
+      spatialCoord: '03 // JOURNEY',
     },
     {
       id: 'skills',
       number: '04',
-      navLabel: 'Skills',
+      navLabel: 'SKILLS',
+      showInTopNav: true,
       title: 'Curiosity Turns Into Capability.',
-      subtitle: 'Technical Matrix',
-      spatialCoord: 'SEC.04 // TELEMETRY',
-      cameraIndex: 3,
+      subtitle: 'Technical Index',
+      spatialCoord: '04 // SKILLS',
     },
     {
-      id: 'projects',
+      id: 'work',
       number: '05',
-      navLabel: 'Projects',
+      navLabel: 'WORK',
+      showInTopNav: true,
       title: 'Ideas Are Meant To Be Built.',
-      subtitle: 'Archive & Creations',
-      spatialCoord: 'SEC.05 // ARCHIVE',
-      cameraIndex: 4,
+      subtitle: 'Selected Projects & Research',
+      spatialCoord: '05 // WORK',
     },
     {
       id: 'beyond',
       number: '06',
-      navLabel: 'Beyond',
-      title: "There's More To Me Than Technology.",
-      subtitle: 'Movement & Expression',
-      spatialCoord: 'SEC.06 // KINETIC',
-      cameraIndex: 5,
+      navLabel: 'MANIFESTO',
+      showInTopNav: false,
+      title: 'Think. Create. Experiment. Build.',
+      subtitle: 'Creative DNA & Dance',
+      spatialCoord: '06 // MANIFESTO',
     },
     {
       id: 'vision',
       number: '07',
-      navLabel: 'Vision',
+      navLabel: 'VISION',
+      showInTopNav: false,
       title: 'Dream Big. Create Fearlessly. Build Independently.',
-      subtitle: 'Future Horizon',
-      spatialCoord: 'SEC.07 // HORIZON',
-      cameraIndex: 6,
+      subtitle: 'Future Direction',
+      spatialCoord: '07 // VISION',
     },
     {
       id: 'contact',
       number: '08',
-      navLabel: 'Contact',
-      title: 'Every Great Connection Starts Somewhere.',
-      subtitle: 'Direct Transmission',
-      spatialCoord: 'SEC.08 // UPLINK',
-      cameraIndex: 7,
+      navLabel: 'CONTACT',
+      showInTopNav: true,
+      title: "Let's Build Something Meaningful.",
+      subtitle: 'Hire Me // Direct Transmission',
+      spatialCoord: '08 // CONTACT',
     },
   ] satisfies ChapterMeta[],
 
@@ -120,25 +121,24 @@ export const worldConfig = {
     displayName: 'Nikkss',
     fullName: 'Nikita Yadav',
     location: 'Jaipur, Rajasthan, India',
-    education: 'Bachelor of Computer Applications (Artificial Intelligence)',
+    education: 'BCA (Artificial Intelligence)',
+    fullDegree: 'Bachelor of Computer Applications (Artificial Intelligence)',
     college: 'Parishkar College',
     graduationYear: '2025',
-    /**
-     * Modular Personal Photographs:
-     * Toggle `enabled: false` or swap `src` at any time without breaking layouts.
-     */
+    summaryLine:
+      'Nikita Yadav, a BCA Artificial Intelligence graduate interested in technology, creativity, AI and building meaningful digital experiences.',
     media: {
       primaryPortrait: {
         enabled: true,
         src: '/images/nikita-portrait.jpeg',
-        alt: 'Nikita Yadav (Nikkss) seated office portrait in navy blazer',
-        label: 'PRIMARY // NIKITA YADAV',
+        alt: 'Nikita Yadav (Nikkss) navy blazer seated portrait',
+        label: 'PORTRAIT_01 // NIKITA YADAV',
       } satisfies PortraitSlot,
       secondaryPortrait: {
         enabled: true,
         src: '/images/nikita-full.jpeg',
-        alt: 'Nikita Yadav (Nikkss) standing office portrait in cream shirt',
-        label: 'EDITORIAL // FULL PORTRAIT',
+        alt: 'Nikita Yadav (Nikkss) standing office portrait',
+        label: 'PORTRAIT_02 // EDITORIAL PROFILE',
       } satisfies PortraitSlot,
     },
     aboutParagraphs: [
@@ -146,7 +146,6 @@ export const worldConfig = {
       'With a background in Artificial Intelligence, I enjoy experimenting with technology, discovering new possibilities, and bringing creative concepts to life.',
       'My interests go beyond technology. I find my expression through dance, creativity, design, and exploring new experiences.',
       'I believe in continuous learning, thinking differently, and creating something that makes a difference.',
-      "I'm not just building projects; I'm building my own journey, one idea at a time.",
     ],
   },
 
@@ -154,31 +153,35 @@ export const worldConfig = {
     {
       id: 'milestone-2025',
       period: '2025',
-      label: 'Academic Milestone',
-      summary: 'Completed BCA in Artificial Intelligence from Parishkar College.',
-      realm: 'Foundation in AI & Computing',
+      label: 'BCA Artificial Intelligence',
+      institution: 'Parishkar College — Jaipur',
+      summary: 'Completed Bachelor of Computer Applications in Artificial Intelligence at Parishkar College.',
+      realm: 'Academic Milestone',
     },
     {
       id: 'milestone-2026',
       period: '2026',
-      label: 'Professional Exploration',
+      label: 'XR Learning Content & Research Intern',
+      institution: 'Plinkmind',
       summary:
-        'Explored XR learning content, research and immersive educational experiences through Plinkmind.',
-      realm: 'Immersive XR & Educational Research',
+        'Explored XR learning content, educational simulation research, and interactive STEM experiences through Plinkmind.',
+      realm: 'Professional Exploration',
     },
     {
       id: 'milestone-ongoing',
-      period: 'ONGOING',
-      label: 'Learning & Building',
+      period: 'NOW',
+      label: 'Ongoing AI, Python & Tech Learning',
+      institution: 'Independent Exploration',
       summary:
-        'Exploring Python, AI, web development, AR/3D technologies and entrepreneurship.',
-      realm: 'Independent Creation & Future Venture',
+        'Continuously building practical experience across Python, Artificial Intelligence, web development, AR/3D interfaces, and entrepreneurship.',
+      realm: 'Continuous Evolution',
     },
   ] satisfies TimelineMilestone[],
 
   skills: [
     {
       id: 'python',
+      number: '01',
       name: 'Python',
       levelLabel: 'Beginner to Intermediate',
       focus: 'Core programming logic, problem-solving scripts, and AI learning foundations.',
@@ -189,6 +192,7 @@ export const worldConfig = {
     },
     {
       id: 'ai',
+      number: '02',
       name: 'Artificial Intelligence',
       focus: 'Academic grounding from BCA (AI) combined with practical curiosity and experimentation.',
       orbitAngle: 60,
@@ -198,6 +202,7 @@ export const worldConfig = {
     },
     {
       id: 'web',
+      number: '03',
       name: 'Web Development',
       focus: 'Crafting responsive, interactive interfaces and spatial web experiences.',
       orbitAngle: 120,
@@ -207,8 +212,9 @@ export const worldConfig = {
     },
     {
       id: 'uiux',
-      name: 'UI/UX Design',
-      focus: 'Designing clean visual flows, thoughtful layouts, and intentional digital interactions.',
+      number: '04',
+      name: 'UI/UX & Design',
+      focus: 'Designing clean visual flows, thoughtful editorial layouts, and intentional interactions.',
       orbitAngle: 180,
       orbitRadius: 1.08,
       elevation: -0.2,
@@ -216,6 +222,7 @@ export const worldConfig = {
     },
     {
       id: 'data',
+      number: '05',
       name: 'Excel & Data Analytics',
       focus: 'Organizing structured information, exploring patterns, and interpreting data clearly.',
       orbitAngle: 240,
@@ -225,6 +232,7 @@ export const worldConfig = {
     },
     {
       id: 'communication',
+      number: '06',
       name: 'Communication & Presentation',
       focus: 'Articulating concepts, research findings, and creative direction with clarity.',
       orbitAngle: 300,
@@ -239,133 +247,60 @@ export const worldConfig = {
       id: 'glamify-mirror-me',
       number: '01',
       title: 'GLAMIFY MIRROR ME',
-      category: 'Immersive AR / Virtual Try-On / Web Development',
+      category: 'Immersive AR / 3D Virtual Try-On / Web',
+      role: 'Project Planning, UI/UX Design & Frontend Development',
       description:
-        'An immersive virtual try-on experience that explores the intersection of fashion, augmented reality, 3D technology and interactive web experiences.',
-      highlightsLabel: 'My Involvement',
+        'An immersive virtual try-on experience exploring the intersection of fashion, augmented reality, 3D technology, and interactive web interfaces.',
+      highlightsLabel: 'Involvement',
       highlights: [
-        'Complete project planning',
-        'Concept development',
-        'UI/UX design',
-        'Frontend development',
-        'AR experience exploration',
-        'Unity and 3D integration exploration',
-        'Responsive web experience development',
+        'Complete project planning & concept development',
+        'UI/UX interface design & responsive web development',
+        'AR experience, Unity & 3D integration exploration',
       ],
-      tags: [
-        'Augmented Reality',
-        'Virtual Try-On',
-        'Web Development',
-        'UI/UX Design',
-        'Unity & 3D Exploration',
-      ],
-      placeholderImage: '/assets/projects/glamify-mirror-me/mirror-placeholder.svg',
-      placeholderCaption: 'Placeholder stage — ready for Glamify Mirror Me screenshots & demo video.',
-      previewModes: [
-        {
-          id: 'stage',
-          label: 'Visual Stage',
-          caption: 'Interactive virtual mirror framing concept — swap with real screenshots or MP4 video.',
-          type: 'visual',
-        },
-        {
-          id: 'architecture',
-          label: 'Concept & Flow',
-          caption: 'End-to-end creative and technical exploration across concept, UI/UX, and AR/3D.',
-          type: 'architecture',
-          pillars: [
-            'Project Planning & Creative Direction',
-            'UI/UX Interface & Try-On Journey',
-            'Responsive Web Frontend Foundation',
-            'AR, Unity & 3D Integration Exploration',
-          ],
-        },
-      ],
-      externalLink: {
-        label: 'Live Preview (Configure URL)',
-        url: '#configure-glamify-live-url',
-        isPlaceholder: true,
-      },
+      tags: ['Augmented Reality', 'Virtual Try-On', 'Web Development', 'UI/UX Design', 'Unity & 3D'],
+      visual: '/assets/projects/glamify-mirror-me/mirror-placeholder.svg',
+      visualCaption: 'Concept stage visual — original project screenshots can be dropped into public/assets/projects/glamify-mirror-me/.',
     },
     {
       id: 'ai-python-projects',
       number: '02',
       title: 'AI & PYTHON PROJECTS',
       category: 'Artificial Intelligence / Programming',
+      role: 'Developer & Experimentation',
       description:
-        'An evolving collection of experiments and practical projects through which I explore Python programming, artificial intelligence and technology-driven problem solving.',
+        'An evolving collection of experiments and practical projects exploring Python programming, Artificial Intelligence concepts, and technology-driven problem solving.',
       highlightsLabel: 'Exploration Tracks',
       highlights: [
-        'Python experiments',
-        'AI learning projects',
-        'Coding demonstrations',
-        'Project screenshots (slot ready)',
-        'GitHub repository showcase',
+        'Python programming experiments & logic building',
+        'Artificial Intelligence learning projects',
+        'Code repositories documented on GitHub',
       ],
-      tags: ['Python (Beginner–Intermediate)', 'Artificial Intelligence', 'Problem Solving', 'GitHub'],
-      placeholderImage: '/assets/projects/ai-python/ai-python-placeholder.svg',
-      placeholderCaption: 'Placeholder visual — add project screenshots as experiments are published.',
-      previewModes: [
-        {
-          id: 'stage',
-          label: 'Visual Stage',
-          caption: 'Conceptual AI & Python exploration node graph — ready for project screenshots.',
-          type: 'visual',
-        },
-        {
-          id: 'code',
-          label: 'Coding Focus',
-          caption: 'Structured learning philosophy across Python fundamentals and AI exploration.',
-          type: 'code',
-          codeSnippet: `# Learning & Experimentation Mindset\nfocus_areas = [\n    "Python Fundamentals & Logic",\n    "Artificial Intelligence Concepts",\n    "Technology-Driven Problem Solving",\n]\n\nfor topic in focus_areas:\n    print(f"Exploring -> {topic}")`,
-        },
-      ],
+      tags: ['Python', 'Artificial Intelligence', 'Problem Solving', 'GitHub'],
+      visual: '/assets/projects/ai-python/ai-python-placeholder.svg',
+      visualCaption: 'Technical graph stage — live code and experiments tracked on GitHub.',
+      codeSnippet: `# Exploring Python & AI Foundations\ntracks = [\n    "Python Logic & Automation",\n    "Artificial Intelligence Concepts",\n    "Problem-Solving Experiments",\n]\nfor track in tracks:\n    print(f"Building -> {track}")`,
       externalLink: {
-        label: 'Explore GitHub Profile',
+        label: 'View GitHub Repositories',
         url: 'https://github.com/nikitayadav011',
-        isPlaceholder: false,
       },
     },
     {
-      id: 'plinkmind-internship',
+      id: 'xr-learning-research',
       number: '03',
-      title: 'PLINKMIND INTERNSHIP',
-      category: 'Immersive Education / XR Research',
-      role: 'XR Learning Content and Research Intern',
+      title: 'XR LEARNING RESEARCH',
+      category: 'Immersive Education / Plinkmind Internship',
+      role: 'XR Learning Content & Research Intern — Plinkmind',
       description:
-        'Exploring immersive education through research, educational content development and interactive XR learning experiences.',
-      highlightsLabel: 'Focus Areas',
+        'Exploring immersive education through structured research, educational simulation concepts, and interactive STEM learning experiences at Plinkmind.',
+      highlightsLabel: 'Research Focus',
       highlights: [
-        'XR learning content research',
-        'Educational simulation concepts',
-        'Interactive STEM learning',
-        'Digital education',
-        'Immersive learning experiences',
+        'XR learning content research & instructional design',
+        'Educational simulation & interactive STEM concepts',
+        'Digital education & immersive learning exploration',
       ],
-      tags: ['XR Learning Content', 'Research', 'Interactive STEM', 'Digital Education'],
-      placeholderImage: '/assets/projects/plinkmind-xr/plinkmind-xr-placeholder.svg',
-      placeholderCaption:
-        'Placeholder visual — reserved for approved XR documentation or visual captures.',
-      previewModes: [
-        {
-          id: 'stage',
-          label: 'Visual Stage',
-          caption: 'Spatial STEM learning orbit concept — reserved for future approved visuals.',
-          type: 'visual',
-        },
-        {
-          id: 'architecture',
-          label: 'Research Pillars',
-          caption: 'Core exploration themes during the Plinkmind internship.',
-          type: 'architecture',
-          pillars: [
-            'XR Learning Content Research',
-            'Educational Simulation Concepts',
-            'Interactive STEM Learning Design',
-            'Immersive Digital Education Experiences',
-          ],
-        },
-      ],
+      tags: ['XR Research', 'Interactive STEM', 'Educational Simulations', 'Plinkmind'],
+      visual: '/assets/projects/plinkmind-xr/plinkmind-xr-placeholder.svg',
+      visualCaption: 'Spatial STEM concept stage — Plinkmind XR internship research.',
     },
   ] satisfies ProjectItem[],
 
@@ -374,51 +309,44 @@ export const worldConfig = {
       {
         id: 'dance',
         title: 'Dance',
-        essence: 'Movement as language',
+        essence: 'Movement & Rhythm',
         reflection:
-          'Rhythm shapes how I feel timing, spatial presence, and flow — both on stage and in digital motion.',
+          'Rhythm shapes how I feel timing, spatial presence, and flow — both on stage and in motion design.',
       },
       {
         id: 'creativity',
         title: 'Creativity',
-        essence: 'Seeing patterns differently',
+        essence: 'Visual Storytelling',
         reflection:
-          'Blending visual aesthetics, storytelling, and imagination to turn abstract thoughts into form.',
+          'Blending visual aesthetics, editorial composition, and imagination to turn ideas into tangible form.',
       },
       {
         id: 'technology',
         title: 'Technology',
-        essence: 'Curiosity in action',
+        essence: 'Curiosity in Motion',
         reflection:
-          'Exploring how emerging tools — from AI to 3D and XR — can unlock expressive human experiences.',
+          'Experimenting with AI, Python, 3D, and XR to see what human experiences emerging tools can unlock.',
       },
       {
         id: 'learning',
-        title: 'Learning New Things',
-        essence: 'Continuous evolution',
+        title: 'Continuous Learning',
+        essence: 'Discipline & Growth',
         reflection:
-          'Staying open, asking better questions, and embracing the discipline of growing every day.',
-      },
-      {
-        id: 'exploring-ideas',
-        title: 'Exploring Ideas',
-        essence: 'What could exist next',
-        reflection:
-          'Connecting dots across disciplines before they look obvious — one curious spark at a time.',
+          'Asking sharp questions, experimenting fearlessly, and expanding capability one iteration at a time.',
       },
     ] satisfies BeyondInterest[],
-    galleryPlaceholders: [
+    galleryVisuals: [
       {
         id: 'beyond-dance',
         image: '/assets/beyond/dance-rhythm-placeholder.svg',
-        label: 'Expression & Movement',
-        note: 'Photo slot: add original dance or movement photography in public/assets/beyond/',
+        label: 'Movement // Dance',
+        note: 'Photo slot: public/assets/beyond/',
       },
       {
         id: 'beyond-creative',
         image: '/assets/beyond/creative-expression-placeholder.svg',
-        label: 'Curiosity & Aesthetics',
-        note: 'Photo slot: add original creative lifestyle photography in public/assets/beyond/',
+        label: 'Experimentation // Craft',
+        note: 'Photo slot: public/assets/beyond/',
       },
     ],
   },
@@ -428,15 +356,15 @@ export const worldConfig = {
     shortTermGoals: [
       'Improve technical and creative skills',
       'Build meaningful real-world projects',
-      'Gain professional experience',
-      'Become more confident in AI and technology',
+      'Gain professional industry experience',
+      'Deepen confidence in AI and emerging technology',
     ],
-    longTermTitle: 'Long-Term Vision',
+    longTermTitle: 'Long-Term Ambition',
     longTermGoals: [
-      'Build innovative products',
+      'Build innovative digital products',
       'Become an independent entrepreneur',
-      'Create meaningful solutions',
-      'Establish a strong professional identity',
+      'Create solutions that make a real difference',
+      'Establish a distinct creative-technical identity',
     ],
   },
 
@@ -461,19 +389,14 @@ export const worldConfig = {
         url: 'https://www.instagram.com/the_nikitadiaries/',
       },
     ],
-    /**
-     * Public contact email comes from VITE_PUBLIC_CONTACT_EMAIL in `.env` so no address is fabricated.
-     */
     emailAddress: publicEmailEnv,
     mailtoHref: `mailto:${publicEmailEnv}?subject=${encodeURIComponent(
       'Portfolio Inquiry - Nikita Yadav'
     )}`,
-    emailPlaceholder: 'nydostt@gmail.com',
     contactApiEndpoint: '/api/contact',
     closingMessage: [
       'Thanks for exploring my world.',
-      "The journey doesn't end here.",
-      "It's only getting started.",
+      "The journey doesn't end here — it's only getting started.",
     ],
   },
 };

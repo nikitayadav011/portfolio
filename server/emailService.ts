@@ -26,6 +26,7 @@ export async function sendContactEmail(
   const resend = new Resend(apiKey);
   const safeName = escapeHtml(payload.name);
   const safeEmail = escapeHtml(payload.email);
+  const safeInquiryType = escapeHtml(payload.inquiryType);
   const safeSubject = escapeHtml(payload.subject);
   const safeMessage = escapeHtml(payload.message).replace(/\n/g, '<br />');
 
@@ -34,19 +35,20 @@ export async function sendContactEmail(
       from: fromAddress,
       to: [recipient],
       replyTo: payload.email,
-      subject: `[THE WORLD OF NIKKSS] ${payload.subject}`,
+      subject: `[${payload.inquiryType}] ${payload.subject}`,
       html: `
-        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background:#050506; color:#f3f4f6; padding:24px; border:1px solid #262930;">
-          <p style="font-family:monospace; font-size:12px; letter-spacing:0.16em; color:#d7ff00; margin:0 0 14px;">
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background:#070809; color:#f2efe9; padding:24px; border:1px solid #262930;">
+          <p style="font-family:monospace; font-size:12px; letter-spacing:0.16em; color:#ccff00; margin:0 0 14px;">
             THE WORLD OF NIKKSS // NEW CONTACT TRANSMISSION
           </p>
+          <p style="margin:6px 0;"><strong>Type:</strong> ${safeInquiryType}</p>
           <p style="margin:6px 0;"><strong>From:</strong> ${safeName} (&lt;${safeEmail}&gt;)</p>
           <p style="margin:6px 0;"><strong>Subject:</strong> ${safeSubject}</p>
           <hr style="border:0; border-top:1px solid #262930; margin:16px 0;" />
           <div style="line-height:1.65; color:#d1d5db;">${safeMessage}</div>
         </div>
       `,
-      text: `New message via THE WORLD OF NIKKSS\n\nFrom: ${payload.name} <${payload.email}>\nSubject: ${payload.subject}\n\n${payload.message}`,
+      text: `New message via THE WORLD OF NIKKSS\n\nType: ${payload.inquiryType}\nFrom: ${payload.name} <${payload.email}>\nSubject: ${payload.subject}\n\n${payload.message}`,
     });
 
     if (error) {

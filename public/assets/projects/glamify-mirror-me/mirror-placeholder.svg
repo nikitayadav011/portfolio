@@ -1,22 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" fill="none">
-  <defs>
-    <radialGradient id="mirrorGlow" cx="50%" cy="45%" r="55%">
-      <stop offset="0%" stop-color="#2FA878" stop-opacity="0.42"/>
-      <stop offset="60%" stop-color="#0A1A14" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#040706" stop-opacity="1"/>
-    </radialGradient>
-    <linearGradient id="frameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#9FE6C3" stop-opacity="0.65"/>
-      <stop offset="50%" stop-color="#B8C2BD" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#2FA878" stop-opacity="0.5"/>
-    </linearGradient>
-  </defs>
-  <rect width="1280" height="760" fill="url(#mirrorGlow)"/>
-  <ellipse cx="640" cy="380" rx="220" ry="300" fill="#081611" fill-opacity="0.7" stroke="url(#frameGrad)" stroke-width="2"/>
-  <ellipse cx="640" cy="380" rx="185" ry="262" stroke="#52C997" stroke-opacity="0.28" stroke-dasharray="5 8" stroke-width="1"/>
-  <path d="M510 260 L770 260 M510 500 L770 500" stroke="#9FE6C3" stroke-opacity="0.22" stroke-width="1"/>
-  <circle cx="640" cy="360" r="78" stroke="#9FE6C3" stroke-opacity="0.5" stroke-width="1.2"/>
-  <polygon points="640,260 725,360 640,460 555,360" stroke="#F3EFE6" stroke-opacity="0.4" stroke-width="1"/>
-  <text x="640" y="366" text-anchor="middle" fill="#F3EFE6" font-family="sans-serif" font-size="22" letter-spacing="8">AR MIRROR STAGE</text>
-  <text x="640" y="698" text-anchor="middle" fill="#8B9792" font-family="monospace" font-size="14" letter-spacing="3">GLAMIFY MIRROR ME // VISUAL PLACEHOLDER — ADD SCREENSHOTS OR DEMO VIDEO</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" fill="none">
+  <rect width="1440" height="820" fill="#0B0C0E"/>
+  <g stroke="#F2EFE9" stroke-opacity="0.08" stroke-width="1">
+    <line x1="0" y1="205" x2="1440" y2="205"/>
+    <line x1="0" y1="410" x2="1440" y2="410"/>
+    <line x1="0" y1="615" x2="1440" y2="615"/>
+    <line x1="360" y1="0" x2="360" y2="820"/>
+    <line x1="720" y1="0" x2="720" y2="820"/>
+    <line x1="1080" y1="0" x2="1080" y2="820"/>
+  </g>
+  <ellipse cx="720" cy="400" rx="235" ry="315" fill="#101216" stroke="#F2EFE9" stroke-opacity="0.32" stroke-width="1.5"/>
+  <ellipse cx="720" cy="400" rx="195" ry="272" stroke="#CCFF00" stroke-opacity="0.45" stroke-dasharray="6 10" stroke-width="1.2"/>
+  <line x1="420" y1="400" x2="1020" y2="400" stroke="#CCFF00" stroke-opacity="0.3"/>
+  <polygon points="720,250 840,400 720,550 600,400" stroke="#F2EFE9" stroke-opacity="0.5" stroke-width="1.2"/>
+  <circle cx="720" cy="400" r="14" fill="#CCFF00"/>
+  <text x="720" y="758" text-anchor="middle" fill="#93969C" font-family="monospace" font-size="15" letter-spacing="4">01 // GLAMIFY MIRROR ME — AR VIRTUAL TRY-ON CONCEPT STAGE</text>
 </svg>

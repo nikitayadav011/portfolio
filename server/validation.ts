@@ -1,7 +1,17 @@
+export const ALLOWED_INQUIRY_TYPES = [
+  'Job Opportunity',
+  'Freelance Project',
+  'Collaboration',
+  'General Inquiry',
+] as const;
+
+export type ValidInquiryType = (typeof ALLOWED_INQUIRY_TYPES)[number];
+
 export interface ValidatedContactPayload {
   name: string;
   email: string;
   subject: string;
+  inquiryType: ValidInquiryType;
   message: string;
 }
 
@@ -49,7 +59,22 @@ export function validateContactPayload(body: unknown): ValidationResult {
   const name = typeof record.name === 'string' ? stripHeaderBreaks(record.name) : '';
   const email = typeof record.email === 'string' ? stripHeaderBreaks(record.email).toLowerCase() : '';
   const subject = typeof record.subject === 'string' ? stripHeaderBreaks(record.subject) : '';
+  const rawInquiry =
+    typeof record.inquiryType === 'string' ? stripHeaderBreaks(record.inquiryType) : 'General Inquiry';
   const message = typeof record.message === 'string' ? record.message.trim() : '';
+
+  const inquiryType = ALLOWED_INQUIRY_TYPES.includes(rawInquiry as ValidInquiryType)
+    ? (rawInquiry as ValidInquiryType)
+    : null;
+
+  if (!inquiryType) {
+    return {
+      ok: false,
+      status: 400,
+      code: 'INVALID_INQUIRY_TYPE',
+      message: 'Please select a valid inquiry category.',
+    };
+  }
 
   if (name.length < 2 || name.length > 100) {
     return {
@@ -89,6 +114,6 @@ export function validateContactPayload(body: unknown): ValidationResult {
 
   return {
     ok: true,
-    data: { name, email, subject, message },
+    data: { name, email, subject, inquiryType, message },
   };
 }

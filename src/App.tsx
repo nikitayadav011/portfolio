@@ -73,7 +73,7 @@ export function App() {
           if (items.length > 0) {
             gsap.fromTo(
               items,
-              { y: 28, opacity: 0 },
+              { y: 26, opacity: 0 },
               {
                 y: 0,
                 opacity: 1,
@@ -89,12 +89,32 @@ export function App() {
             );
           }
 
+          // Timeline connecting spine growth
+          const spine = section.querySelector('.timeline-spine-bar');
+          if (spine) {
+            gsap.fromTo(
+              spine,
+              { scaleX: 0 },
+              {
+                scaleX: 1,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: section,
+                  start: 'top 75%',
+                  end: 'center center',
+                  scrub: 0.8,
+                },
+              }
+            );
+          }
+
+          // Masked reveal on editorial secondary portrait
           const aboutPortrait = section.querySelector('.about-portrait-reveal');
           const aboutImg = aboutPortrait?.querySelector('img');
           if (aboutPortrait && aboutImg) {
             gsap.fromTo(
               aboutPortrait,
-              { clipPath: 'inset(10% 0% 10% 0%)', opacity: 0.2 },
+              { clipPath: 'inset(12% 0% 12% 0%)', opacity: 0.2 },
               {
                 clipPath: 'inset(0% 0% 0% 0%)',
                 opacity: 1,
@@ -112,7 +132,7 @@ export function App() {
               { scale: 1.06 },
               {
                 scale: 1,
-                duration: 1.25,
+                duration: 1.2,
                 ease: 'power3.out',
                 scrollTrigger: {
                   trigger: section,
@@ -123,6 +143,29 @@ export function App() {
             );
           }
 
+          // Kinetic manifesto scrub
+          const manifestoWords = section.querySelectorAll<HTMLElement>('[data-manifesto-dir]');
+          manifestoWords.forEach((wordEl) => {
+            const dir = Number(wordEl.dataset.manifestoDir || 1);
+            if (isDesktop) {
+              gsap.fromTo(
+                wordEl,
+                { x: dir * -36 },
+                {
+                  x: dir * 36,
+                  ease: 'none',
+                  scrollTrigger: {
+                    trigger: section,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 1,
+                  },
+                }
+              );
+            }
+          });
+
+          // Scrubbed parallax depth on focal visual stages
           if (isDesktop) {
             const parallaxEls = section.querySelectorAll('.parallax-stage');
             parallaxEls.forEach((el) => {
@@ -150,7 +193,8 @@ export function App() {
         const el = document.getElementById(initialHash);
         if (el) {
           window.setTimeout(() => {
-            el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+            const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY);
+            window.scrollTo({ top: y, behavior: reducedMotion ? 'auto' : 'smooth' });
           }, 120);
         }
       }
@@ -233,7 +277,7 @@ export function App() {
         <ProjectsChapter />
         <BeyondChapter />
         <VisionChapter />
-        <ConnectChapter onBackToTop={handleBackToTop} />
+        <ConnectChapter onBackToTop={handleBackToTop} onNavigateChapter={navigateToChapter} />
       </main>
     </>
   );

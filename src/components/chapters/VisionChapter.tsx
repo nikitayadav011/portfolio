@@ -1,4 +1,3 @@
-import { Compass, Rocket } from 'lucide-react';
 import { worldConfig } from '../../data/worldConfig';
 
 export function VisionChapter() {
@@ -9,44 +8,39 @@ export function VisionChapter() {
       id="vision"
       data-chapter="vision"
       className="chapter-section"
-      aria-label="Section 07: My Vision"
+      aria-label="07 My Vision"
     >
       <div className="chapter-inner">
-        <div className="reveal-item" style={{ maxWidth: 860 }}>
-          <span className="eyebrow">SEC.07 // VISION &amp; TRAJECTORY</span>
-          <h2 className="chapter-heading">
-            Dream Big. Create Fearlessly. <em>Build Independently.</em>
-          </h2>
+        <div className="section-meta-bar">
+          <span className="section-meta-index">07 // MY VISION</span>
+          <span>DIRECTION &amp; ENTREPRENEURIAL AMBITION</span>
         </div>
 
+        <h2 className="editorial-heading reveal-item" style={{ maxWidth: 980 }}>
+          DREAM BIG. CREATE FEARLESSLY. <em>Build Independently.</em>
+        </h2>
+
         <div className="vision-grid">
-          <div
-            className="hud-panel hud-panel-interactive reveal-item"
-            style={{ padding: 'clamp(1.4rem, 3vw, 2.2rem)' }}
-          >
+          <div className="reveal-item">
             <div
               className="font-mono"
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
                 fontSize: '0.68rem',
                 letterSpacing: '0.18em',
                 textTransform: 'uppercase',
-                color: 'var(--acid)',
+                color: 'var(--lime)',
+                marginBottom: '1.25rem',
               }}
             >
-              <Compass size={14} />
-              <span>{vision.shortTermTitle}</span>
+              01 // {vision.shortTermTitle}
             </div>
 
             <ul
               style={{
                 listStyle: 'none',
                 padding: 0,
-                margin: '1.45rem 0 0',
-                display: 'grid',
-                gap: '0.95rem',
+                margin: 0,
+                borderTop: '1px solid var(--rule-subtle)',
               }}
             >
               {vision.shortTermGoals.map((goal, idx) => (
@@ -55,56 +49,40 @@ export function VisionChapter() {
                   style={{
                     display: 'flex',
                     alignItems: 'baseline',
-                    gap: '0.9rem',
-                    paddingBottom: '0.85rem',
-                    borderBottom:
-                      idx < vision.shortTermGoals.length - 1
-                        ? '1px solid var(--line-subtle)'
-                        : 'none',
+                    gap: '1rem',
+                    padding: '1rem 0',
+                    borderBottom: '1px solid var(--rule-subtle)',
                   }}
                 >
-                  <span
-                    className="font-mono"
-                    style={{ fontSize: '0.7rem', color: 'var(--acid)' }}
-                  >
+                  <span className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--lime)' }}>
                     0{idx + 1}
                   </span>
-                  <span style={{ fontSize: '1rem', color: 'var(--text-primary)' }}>{goal}</span>
+                  <span style={{ fontSize: '1.02rem', color: 'var(--text-warm)' }}>{goal}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div
-            className="hud-panel hud-panel-interactive reveal-item"
-            style={{
-              padding: 'clamp(1.4rem, 3vw, 2.2rem)',
-              borderColor: 'var(--acid-border)',
-            }}
-          >
+          <div className="reveal-item">
             <div
               className="font-mono"
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
                 fontSize: '0.68rem',
                 letterSpacing: '0.18em',
                 textTransform: 'uppercase',
-                color: 'var(--acid)',
+                color: 'var(--lime)',
+                marginBottom: '1.25rem',
               }}
             >
-              <Rocket size={14} />
-              <span>{vision.longTermTitle}</span>
+              02 // {vision.longTermTitle}
             </div>
 
             <ul
               style={{
                 listStyle: 'none',
                 padding: 0,
-                margin: '1.45rem 0 0',
-                display: 'grid',
-                gap: '0.95rem',
+                margin: 0,
+                borderTop: '1px solid var(--rule-subtle)',
               }}
             >
               {vision.longTermGoals.map((goal, idx) => (
@@ -113,21 +91,15 @@ export function VisionChapter() {
                   style={{
                     display: 'flex',
                     alignItems: 'baseline',
-                    gap: '0.9rem',
-                    paddingBottom: '0.85rem',
-                    borderBottom:
-                      idx < vision.longTermGoals.length - 1
-                        ? '1px solid var(--line-subtle)'
-                        : 'none',
+                    gap: '1rem',
+                    padding: '1rem 0',
+                    borderBottom: '1px solid var(--rule-subtle)',
                   }}
                 >
-                  <span
-                    className="font-mono"
-                    style={{ fontSize: '0.7rem', color: 'var(--acid)' }}
-                  >
+                  <span className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--lime)' }}>
                     0{idx + 1}
                   </span>
-                  <span style={{ fontSize: '1rem', color: 'var(--text-primary)' }}>{goal}</span>
+                  <span style={{ fontSize: '1.02rem', color: 'var(--text-warm)' }}>{goal}</span>
                 </li>
               ))}
             </ul>

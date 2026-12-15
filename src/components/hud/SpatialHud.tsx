@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Compass, Volume2, VolumeX, X } from 'lucide-react';
+import { Menu, Volume2, VolumeX, X } from 'lucide-react';
 import { worldConfig } from '../../data/worldConfig';
 import type { ChapterId } from '../../types/world';
 import { ambientSound } from '../../utils/ambientSound';
@@ -11,6 +11,20 @@ interface SpatialHudProps {
   onNavigateChapter: (id: ChapterId) => void;
 }
 
+function formatJaipurTime(): string {
+  try {
+    return new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    }).format(new Date());
+  } catch {
+    return '--:--:--';
+  }
+}
+
 export function SpatialHud({
   activeChapter,
   scrollProgress,
@@ -18,10 +32,17 @@ export function SpatialHud({
 }: SpatialHudProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
+  const [istTime, setIstTime] = useState<string>(() => formatJaipurTime());
 
   const currentMeta =
     worldConfig.chapters.find((c) => c.id === activeChapter) ?? worldConfig.chapters[0];
+  const topNavChapters = worldConfig.chapters.filter((c) => c.showInTopNav);
   const depthPct = String(Math.round(scrollProgress * 100)).padStart(3, '0');
+
+  useEffect(() => {
+    const id = window.setInterval(() => setIstTime(formatJaipurTime()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -69,13 +90,13 @@ export function SpatialHud({
           aria-label="Return to Home section"
         >
           <span className="hud-emblem" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
               <polygon
                 points="12,2 22,12 12,22 2,12"
-                stroke="#F3F4F6"
+                stroke="#F2EFE9"
                 strokeWidth="1.5"
               />
-              <rect x="9.5" y="9.5" width="5" height="5" fill="#D7FF00" />
+              <rect x="9.5" y="9.5" width="5" height="5" fill="#CCFF00" />
             </svg>
           </span>
           <span className="hud-brand-text">
@@ -84,31 +105,33 @@ export function SpatialHud({
           </span>
         </a>
 
-        <nav className="hud-quick-nav" aria-label="Floating Section Navigation">
-          {worldConfig.chapters.map((chapter) => (
+        <nav className="hud-quick-nav" aria-label="Primary Section Navigation">
+          {topNavChapters.map((chapter, idx) => (
             <a
               key={chapter.id}
               href={`#${chapter.id}`}
               className={`hud-quick-link ${activeChapter === chapter.id ? 'is-active' : ''}`}
               onClick={(e) => handleAnchorClick(e, chapter.id)}
-              data-cursor="GOTO"
+              data-cursor={`0${idx + 1}`}
             >
-              {chapter.navLabel}
+              <span className="hud-quick-link-num">0{idx + 1}</span>
+              <span>{chapter.navLabel}</span>
             </a>
           ))}
         </nav>
 
         <div className="hud-actions">
-          <div className="hud-telemetry-pill" aria-hidden="true">
-            <span style={{ color: 'var(--acid)' }}>●</span>
-            <span>DEPTH {depthPct}%</span>
+          <div className="hud-live-clock" aria-label="Local Jaipur time and scroll progress">
+            <span style={{ color: 'var(--lime)' }}>●</span>
+            <span>JPR {istTime} IST</span>
+            <span style={{ color: 'var(--text-dim)' }}>|</span>
+            <span>{depthPct}%</span>
           </div>
 
           <a
             href="#contact"
             onClick={(e) => handleAnchorClick(e, 'contact')}
-            className="hud-icon-btn"
-            style={{ borderColor: 'var(--acid)', color: 'var(--acid)' }}
+            className="hud-icon-btn is-hire"
             data-cursor="HIRE"
           >
             <span>Hire Me</span>
@@ -122,8 +145,8 @@ export function SpatialHud({
             aria-label={soundOn ? 'Mute ambient soundscape' : 'Enable ambient soundscape'}
             data-cursor="AUDIO"
           >
-            {soundOn ? <Volume2 size={14} /> : <VolumeX size={14} />}
-            <span className="hud-sound-label">{soundOn ? 'Audio On' : 'Audio'}</span>
+            {soundOn ? <Volume2 size={13} /> : <VolumeX size={13} />}
+            <span className="hud-sound-label">{soundOn ? 'On' : 'Audio'}</span>
           </button>
 
           <button
@@ -131,17 +154,17 @@ export function SpatialHud({
             className="hud-icon-btn"
             onClick={() => setMenuOpen(true)}
             aria-expanded={menuOpen}
-            aria-label="Open World Chapter Index"
-            data-cursor="INDEX"
+            aria-label="Open Fullscreen Navigation Menu"
+            data-cursor="MENU"
           >
-            <Compass size={14} />
-            <span>Index</span>
+            <Menu size={13} />
+            <span>Menu</span>
           </button>
         </div>
       </header>
 
       <nav className="hud-mobile-dock" aria-label="Mobile Section Anchors">
-        {worldConfig.chapters.map((chapter) => (
+        {topNavChapters.map((chapter) => (
           <a
             key={chapter.id}
             href={`#${chapter.id}`}
@@ -176,98 +199,75 @@ export function SpatialHud({
           className="index-overlay"
           role="dialog"
           aria-modal="true"
-          aria-label="The World of Nikkss Directory"
+          aria-label="Fullscreen Section Navigation"
         >
           <div
             style={{
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
-              maxWidth: 1240,
+              maxWidth: 1180,
               width: '100%',
               margin: '0 auto',
             }}
           >
-            <div>
-              <span className="eyebrow">Single-Page Telemetry Directory</span>
-              <div
-                className="font-display"
-                style={{ fontSize: '1.15rem', letterSpacing: '0.18em', marginTop: '0.35rem' }}
-              >
-                {worldConfig.brand.worldName}
-              </div>
+            <div className="font-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.18em' }}>
+              <span style={{ color: 'var(--lime)' }}>INDEX // </span>
+              <span>{worldConfig.brand.worldName}</span>
             </div>
             <button
               type="button"
               className="hud-icon-btn"
               onClick={() => setMenuOpen(false)}
-              aria-label="Close chapter index"
+              aria-label="Close navigation menu"
               data-cursor="CLOSE"
             >
-              <X size={15} />
+              <X size={14} />
               <span>Close</span>
             </button>
           </div>
 
-          <div className="index-grid">
+          <nav className="index-list" aria-label="Complete Numbered Sections">
             {worldConfig.chapters.map((chapter) => {
               const isCurrent = chapter.id === activeChapter;
               return (
                 <a
                   key={chapter.id}
                   href={`#${chapter.id}`}
-                  className={`index-card ${isCurrent ? 'is-active' : ''}`}
+                  className={`index-row ${isCurrent ? 'is-active' : ''}`}
                   onClick={(e) => handleAnchorClick(e, chapter.id)}
                   data-cursor="JUMP"
                 >
-                  <div
+                  <span
                     className="font-mono"
-                    style={{
-                      fontSize: '0.66rem',
-                      letterSpacing: '0.18em',
-                      color: 'var(--acid)',
-                    }}
+                    style={{ fontSize: '0.78rem', color: 'var(--lime)', letterSpacing: '0.16em' }}
                   >
-                    SEC.{chapter.number} // {chapter.navLabel.toUpperCase()}
-                  </div>
-                  <div
-                    className="font-display"
-                    style={{ fontSize: '1.2rem', marginTop: '0.55rem', lineHeight: 1.2 }}
-                  >
-                    {chapter.title}
-                  </div>
-                  <div
-                    className="font-mono"
-                    style={{
-                      fontSize: '0.72rem',
-                      color: 'var(--text-secondary)',
-                      marginTop: '0.45rem',
-                    }}
-                  >
-                    {chapter.subtitle}
-                  </div>
+                    /{chapter.number}
+                  </span>
+                  <span className="index-row-title">{chapter.navLabel}</span>
+                  <span className="index-row-sub">{chapter.subtitle}</span>
                 </a>
               );
             })}
-          </div>
+          </nav>
 
           <div
             className="font-mono"
             style={{
-              maxWidth: 1240,
+              maxWidth: 1180,
               width: '100%',
               margin: '0 auto',
-              fontSize: '0.7rem',
+              fontSize: '0.68rem',
               letterSpacing: '0.14em',
-              color: 'var(--text-secondary)',
+              color: 'var(--text-muted)',
               display: 'flex',
               flexWrap: 'wrap',
               justifyContent: 'space-between',
               gap: '0.75rem',
             }}
           >
-            <span>{worldConfig.brand.tagline}</span>
-            <span>{worldConfig.brand.hudLocationTag}</span>
+            <span>{worldConfig.brand.heroIntro}</span>
+            <span>JPR {istTime} IST // {worldConfig.connect.emailAddress}</span>
           </div>
         </div>
       ) : null}

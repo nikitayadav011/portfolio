@@ -1,24 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" fill="none">
-  <defs>
-    <radialGradient id="aiGlow" cx="52%" cy="48%" r="58%">
-      <stop offset="0%" stop-color="#226B4D" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#050807" stop-opacity="1"/>
-    </radialGradient>
-  </defs>
-  <rect width="1280" height="760" fill="url(#aiGlow)"/>
-  <g stroke="#52C997" stroke-opacity="0.28" stroke-width="1.2">
-    <line x1="280" y1="220" x2="640" y2="380"/>
-    <line x1="280" y1="540" x2="640" y2="380"/>
-    <line x1="640" y1="380" x2="1000" y2="220"/>
-    <line x1="640" y1="380" x2="1000" y2="540"/>
-    <line x1="640" y1="150" x2="640" y2="610"/>
-    <circle cx="640" cy="380" r="145" stroke-dasharray="4 8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" fill="none">
+  <rect width="1440" height="820" fill="#0B0C0E"/>
+  <g stroke="#F2EFE9" stroke-opacity="0.14" stroke-width="1">
+    <line x1="300" y1="220" x2="720" y2="410"/>
+    <line x1="300" y1="600" x2="720" y2="410"/>
+    <line x1="720" y1="410" x2="1140" y2="220"/>
+    <line x1="720" y1="410" x2="1140" y2="600"/>
+    <line x1="720" y1="140" x2="720" y2="680"/>
   </g>
-  <circle cx="280" cy="220" r="14" fill="#0B1C15" stroke="#9FE6C3"/>
-  <circle cx="280" cy="540" r="14" fill="#0B1C15" stroke="#9FE6C3"/>
-  <circle cx="1000" cy="220" r="14" fill="#0B1C15" stroke="#9FE6C3"/>
-  <circle cx="1000" cy="540" r="14" fill="#0B1C15" stroke="#9FE6C3"/>
-  <circle cx="640" cy="380" r="46" fill="#0F2E22" stroke="#9FE6C3" stroke-width="1.5"/>
-  <text x="640" y="386" text-anchor="middle" fill="#F3EFE6" font-family="monospace" font-size="18" letter-spacing="4">PY // AI</text>
-  <text x="640" y="698" text-anchor="middle" fill="#8B9792" font-family="monospace" font-size="14" letter-spacing="3">AI &amp; PYTHON EXPERIMENTS // VISUAL PLACEHOLDER — ADD CODE &amp; PROJECT MEDIA</text>
+  <circle cx="720" cy="410" r="175" stroke="#CCFF00" stroke-opacity="0.38" stroke-dasharray="4 8"/>
+  <rect x="288" y="208" width="24" height="24" fill="#14161A" stroke="#F2EFE9"/>
+  <rect x="288" y="588" width="24" height="24" fill="#14161A" stroke="#F2EFE9"/>
+  <rect x="1128" y="208" width="24" height="24" fill="#14161A" stroke="#F2EFE9"/>
+  <rect x="1128" y="588" width="24" height="24" fill="#14161A" stroke="#F2EFE9"/>
+  <rect x="668" y="358" width="104" height="104" fill="#111317" stroke="#CCFF00" stroke-width="1.5"/>
+  <text x="720" y="416" text-anchor="middle" fill="#F2EFE9" font-family="monospace" font-size="20" letter-spacing="4">PY // AI</text>
+  <text x="720" y="758" text-anchor="middle" fill="#93969C" font-family="monospace" font-size="15" letter-spacing="4">02 // AI &amp; PYTHON EXPERIMENTS — TECHNICAL GRAPH STAGE</text>
 </svg>

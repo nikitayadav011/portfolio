@@ -1,4 +1,3 @@
-import { GraduationCap, MapPin, User } from 'lucide-react';
 import { worldConfig } from '../../data/worldConfig';
 import { ModularPortrait } from '../common/ModularPortrait';
 
@@ -12,86 +11,63 @@ export function AboutChapter() {
       id="about"
       data-chapter="about"
       className="chapter-section"
-      aria-label="Section 02: About Me"
+      aria-label="02 About Me"
     >
       <div className="chapter-inner">
-        <div className={`about-grid ${hasSecondary ? '' : 'is-single'}`}>
-          {hasSecondary ? (
-            <div className="reveal-item parallax-stage">
-              <ModularPortrait
-                slot={profile.media.secondaryPortrait}
-                variant="editorial"
-                metaRight="OPTIONAL SLOT"
-              />
-            </div>
-          ) : null}
+        <div className="section-meta-bar">
+          <span className="section-meta-index">02 // ABOUT ME</span>
+          <span>IDENTITY &amp; FOUNDATIONS</span>
+        </div>
 
+        <div className={`about-grid ${hasSecondary ? '' : 'is-single'}`}>
           <div className="reveal-item">
-            <span className="eyebrow">SEC.02 // WHO AM I?</span>
-            <h2 className="chapter-heading">
-              Behind The Ideas, <em>There&apos;s Me.</em>
+            <h2 className="editorial-heading">
+              CURIOUS BY NATURE. <em>Creative By Instinct.</em>
             </h2>
 
-            <div className="dossier-grid">
-              <div className="dossier-item">
-                <div className="dossier-label">
-                  <User size={11} style={{ verticalAlign: 'middle', marginRight: 5 }} />
-                  Identity
-                </div>
-                <div className="dossier-value">
-                  {profile.fullName} ({profile.displayName})
-                </div>
-              </div>
+            <p className="about-lead">{profile.summaryLine}</p>
 
-              <div className="dossier-item">
-                <div className="dossier-label">
-                  <MapPin size={11} style={{ verticalAlign: 'middle', marginRight: 5 }} />
-                  Location
-                </div>
-                <div className="dossier-value">{profile.location}</div>
+            <div className="about-meta-ledger">
+              <div className="about-meta-row">
+                <span className="about-meta-key">Location</span>
+                <span className="about-meta-val">{profile.location}</span>
               </div>
-
-              <div className="dossier-item" style={{ gridColumn: '1 / -1' }}>
-                <div className="dossier-label">
-                  <GraduationCap size={11} style={{ verticalAlign: 'middle', marginRight: 5 }} />
-                  Education · Class of {profile.graduationYear}
-                </div>
-                <div className="dossier-value">
-                  {profile.education} — {profile.college}
-                </div>
+              <div className="about-meta-row">
+                <span className="about-meta-key">Education</span>
+                <span className="about-meta-val">{profile.fullDegree}</span>
+              </div>
+              <div className="about-meta-row">
+                <span className="about-meta-key">Institution</span>
+                <span className="about-meta-val">
+                  {profile.college} · Graduated {profile.graduationYear}
+                </span>
+              </div>
+              <div className="about-meta-row">
+                <span className="about-meta-key">Interests</span>
+                <span className="about-meta-val">
+                  Technology, Dance, Creativity &amp; Continuous Learning
+                </span>
               </div>
             </div>
 
-            <div
-              className="hud-panel"
-              style={{
-                marginTop: '1.3rem',
-                padding: 'clamp(1.25rem, 2.5vw, 1.85rem)',
-              }}
-            >
+            <div style={{ marginTop: '1.75rem', display: 'grid', gap: '0.9rem', maxWidth: 680 }}>
               {profile.aboutParagraphs.map((paragraph, index) => (
-                <p
-                  key={index}
-                  style={{
-                    margin: index === 0 ? 0 : '0.85rem 0 0',
-                    color:
-                      index === profile.aboutParagraphs.length - 1
-                        ? 'var(--acid)'
-                        : 'var(--text-secondary)',
-                    fontSize: index === profile.aboutParagraphs.length - 1 ? '1.12rem' : '0.97rem',
-                    fontFamily:
-                      index === profile.aboutParagraphs.length - 1
-                        ? 'var(--font-serif)'
-                        : 'var(--font-sans)',
-                    fontStyle:
-                      index === profile.aboutParagraphs.length - 1 ? 'italic' : 'normal',
-                  }}
-                >
+                <p key={index} style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.96rem' }}>
                   {paragraph}
                 </p>
               ))}
             </div>
           </div>
+
+          {hasSecondary ? (
+            <div className="reveal-item parallax-stage" style={{ justifySelf: 'end', width: '100%' }}>
+              <ModularPortrait
+                slot={profile.media.secondaryPortrait}
+                variant="editorial"
+                metaRight="JAIPUR // 2025"
+              />
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

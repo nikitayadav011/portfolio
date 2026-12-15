@@ -9,20 +9,18 @@ interface NikitaAvatarProps {
   modelUrl?: string | null;
   scrollProgressRef: React.MutableRefObject<number>;
   reducedMotion: boolean;
-  fallbackPortraitSrc?: string;
 }
 
 /**
  * Reusable 3D Avatar viewport component for Nikita Yadav's custom GLB model.
- * Includes studio PMREM lighting, shadows, Action.004 AnimationMixer playback,
- * interactive drag-to-rotate, mouse parallax, scroll-linked orientation,
- * IntersectionObserver GPU idle-pause, and graceful WebGL fallback.
+ * Prominent borderless studio presentation with PMREM reflections, shadows,
+ * Action.004 AnimationMixer playback, interactive 360 drag rotation, mouse parallax,
+ * scroll-linked movement, and explicit error reporting if the model path is unavailable.
  */
 export function NikitaAvatar({
   modelUrl = worldConfig.model3D.url,
   scrollProgressRef,
   reducedMotion,
-  fallbackPortraitSrc,
 }: NikitaAvatarProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const canvasHostRef = useRef<HTMLDivElement | null>(null);
@@ -32,13 +30,14 @@ export function NikitaAvatar({
     active: false,
     lastX: 0,
     lastY: 0,
-    targetYaw: -0.18,
+    targetYaw: -0.22,
     targetPitch: 0.02,
   });
   const pointerRef = useRef({ x: 0, y: 0 });
   const visibleRef = useRef(true);
 
   const [loadState, setLoadState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [errorReason, setErrorReason] = useState<string | null>(null);
   const [hasAnimation, setHasAnimation] = useState(false);
   const [isPlaying, setIsPlaying] = useState(!reducedMotion);
   const [webglUnsupported, setWebglUnsupported] = useState(false);
@@ -57,6 +56,7 @@ export function NikitaAvatar({
     if (!stage || !host) return;
 
     if (!modelUrl) {
+      setErrorReason('No 3D model path configured in worldConfig.model3D.url.');
       setLoadState('error');
       return;
     }
@@ -70,7 +70,7 @@ export function NikitaAvatar({
         powerPreference: 'high-performance',
       });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
-      renderer.setSize(host.clientWidth || 420, host.clientHeight || 520);
+      renderer.setSize(host.clientWidth || 500, host.clientHeight || 620);
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -79,33 +79,32 @@ export function NikitaAvatar({
       host.appendChild(renderer.domElement);
     } catch {
       setWebglUnsupported(true);
+      setErrorReason('WebGL context is unavailable on this browser/device.');
       setLoadState('error');
       return;
     }
 
     const scene = new THREE.Scene();
 
-    // Realistic PBR studio reflections without external HDRI dependencies
     const pmrem = new THREE.PMREMGenerator(renderer);
     const roomEnv = new RoomEnvironment();
     const envTarget = pmrem.fromScene(roomEnv, 0.04);
     scene.environment = envTarget.texture;
-    scene.environmentIntensity = 0.65;
+    scene.environmentIntensity = 0.68;
 
     const camera = new THREE.PerspectiveCamera(
-      36,
-      (host.clientWidth || 420) / (host.clientHeight || 520),
+      35,
+      (host.clientWidth || 500) / (host.clientHeight || 620),
       0.1,
       50
     );
-    camera.position.set(0, 1.34, 4.95);
+    camera.position.set(0, 1.4, 4.95);
 
-    // Cinematic 3-point + acid-yellow rim lighting
-    const hemiLight = new THREE.HemisphereLight('#ffffff', '#181a20', 0.85);
+    const hemiLight = new THREE.HemisphereLight('#f2efe9', '#14161a', 0.9);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight('#fff8ee', 1.85);
-    keyLight.position.set(2.8, 4.6, 3.6);
+    const keyLight = new THREE.DirectionalLight('#fff7eb', 1.9);
+    keyLight.position.set(2.8, 4.8, 3.8);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
     keyLight.shadow.bias = -0.0005;
@@ -113,40 +112,39 @@ export function NikitaAvatar({
     keyLight.shadow.camera.far = 14;
     keyLight.shadow.camera.left = -2;
     keyLight.shadow.camera.right = 2;
-    keyLight.shadow.camera.top = 3;
+    keyLight.shadow.camera.top = 3.2;
     keyLight.shadow.camera.bottom = -1;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight('#b7c4d6', 0.65);
+    const fillLight = new THREE.DirectionalLight('#bfc7d4', 0.65);
     fillLight.position.set(-3.2, 2.1, 2.2);
     scene.add(fillLight);
 
-    const acidRim = new THREE.SpotLight('#d7ff00', 14, 10, Math.PI * 0.35, 0.6);
-    acidRim.position.set(-2.2, 2.8, -2.5);
-    scene.add(acidRim);
+    const limeRim = new THREE.SpotLight('#ccff00', 14, 10, Math.PI * 0.36, 0.65);
+    limeRim.position.set(-2.3, 2.9, -2.5);
+    scene.add(limeRim);
 
-    // Ground shadow disc & subtle HUD ring plinth
     const plinthGroup = new THREE.Group();
-    const shadowGeo = new THREE.CircleGeometry(1.5, 48);
-    const shadowMat = new THREE.ShadowMaterial({ opacity: 0.45 });
+    const shadowGeo = new THREE.CircleGeometry(1.65, 48);
+    const shadowMat = new THREE.ShadowMaterial({ opacity: 0.48 });
     const shadowDisc = new THREE.Mesh(shadowGeo, shadowMat);
     shadowDisc.rotation.x = -Math.PI / 2;
     shadowDisc.receiveShadow = true;
 
-    const ringGeo = new THREE.RingGeometry(0.95, 0.985, 64);
+    const ringGeo = new THREE.RingGeometry(1.02, 1.05, 64);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: '#d7ff00',
+      color: '#ccff00',
       side: THREE.DoubleSide,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.65,
     });
     const plinthRing = new THREE.Mesh(ringGeo, ringMat);
     plinthRing.rotation.x = -Math.PI / 2;
     plinthRing.position.y = 0.004;
 
-    const outerRingGeo = new THREE.RingGeometry(1.22, 1.235, 64);
+    const outerRingGeo = new THREE.RingGeometry(1.36, 1.375, 64);
     const outerRingMat = new THREE.MeshBasicMaterial({
-      color: '#ffffff',
+      color: '#f2efe9',
       side: THREE.DoubleSide,
       transparent: true,
       opacity: 0.16,
@@ -169,21 +167,22 @@ export function NikitaAvatar({
       {
         ...worldConfig.model3D,
         url: modelUrl,
-        targetSize: 2.35,
       },
       true
     )
       .then((handle) => {
         if (!handle || disposed) {
           handle?.dispose();
-          if (!disposed) setLoadState('error');
+          if (!disposed) {
+            setErrorReason(`Missing or invalid 3D model file at ${modelUrl}`);
+            setLoadState('error');
+          }
           return;
         }
 
         disposeModel = handle.dispose;
         avatarHolder.add(handle.group);
 
-        // Inspect Action.004 and attach ping-pong mixer for seamless natural idle loop
         const actionClip =
           handle.animations.find((clip) => clip.name === 'Action.004') ?? handle.animations[0];
 
@@ -199,10 +198,12 @@ export function NikitaAvatar({
         setLoadState('ready');
       })
       .catch(() => {
-        if (!disposed) setLoadState('error');
+        if (!disposed) {
+          setErrorReason(`Unable to load 3D model asset from ${modelUrl}`);
+          setLoadState('error');
+        }
       });
 
-    // Pause animation loop automatically when Hero scrolls off-screen
     const observer = new IntersectionObserver(
       (entries) => {
         visibleRef.current = entries[0]?.isIntersecting ?? true;
@@ -211,13 +212,17 @@ export function NikitaAvatar({
     );
     observer.observe(stage);
 
+    let resizeRaf = 0;
     const onResize = () => {
-      if (!host) return;
-      const w = host.clientWidth || 420;
-      const h = host.clientHeight || 520;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
+      resizeRaf = window.requestAnimationFrame(() => {
+        if (!host) return;
+        const w = host.clientWidth || 500;
+        const h = host.clientHeight || 620;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
     };
 
     const resizeObserver = new ResizeObserver(onResize);
@@ -234,7 +239,7 @@ export function NikitaAvatar({
         dragRef.current.targetYaw += dx * 0.011;
         dragRef.current.targetPitch = Math.max(
           -0.25,
-          Math.min(0.3, dragRef.current.targetPitch + dy * 0.005)
+          Math.min(0.28, dragRef.current.targetPitch + dy * 0.005)
         );
         dragRef.current.lastX = e.clientX;
         dragRef.current.lastY = e.clientY;
@@ -273,7 +278,7 @@ export function NikitaAvatar({
         ? 0
         : Math.max(-0.22, Math.min(0.22, pointerRef.current.x * 0.16));
 
-      const targetYaw = dragRef.current.targetYaw + idleDrift + mouseYaw + scrollShift * 0.65;
+      const targetYaw = dragRef.current.targetYaw + idleDrift + mouseYaw + scrollShift * 0.72;
       const targetPitch = dragRef.current.targetPitch;
 
       smoothYaw += (targetYaw - smoothYaw) * 0.08;
@@ -281,9 +286,9 @@ export function NikitaAvatar({
 
       avatarHolder.rotation.y = smoothYaw;
       avatarHolder.rotation.x = smoothPitch;
-      avatarHolder.position.y = scrollShift * 0.14;
+      avatarHolder.position.y = scrollShift * 0.16;
 
-      camera.lookAt(0, 1.24, 0);
+      camera.lookAt(0, 1.32, 0);
       renderer.render(scene, camera);
     };
 
@@ -291,6 +296,7 @@ export function NikitaAvatar({
 
     return () => {
       disposed = true;
+      if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
@@ -328,7 +334,7 @@ export function NikitaAvatar({
   };
 
   const handleResetView = () => {
-    dragRef.current.targetYaw = -0.18;
+    dragRef.current.targetYaw = -0.22;
     dragRef.current.targetPitch = 0.02;
   };
 
@@ -339,16 +345,16 @@ export function NikitaAvatar({
       data-cursor="ROTATE"
       aria-label="Interactive 3D Avatar of Nikita Yadav"
     >
-      <div className="avatar-stage-header">
-        <span className="font-mono" style={{ color: 'var(--acid)' }}>
-          3D AVATAR // NIKITA YADAV
-        </span>
-        <span className="font-mono" style={{ color: 'var(--text-secondary)' }}>
+      <div className="avatar-stage-header font-mono">
+        <span style={{ color: 'var(--lime)' }}>AVATAR_01 // NIKITA YADAV</span>
+        <span style={{ color: loadState === 'error' ? '#ff6b6b' : 'var(--text-muted)' }}>
           {loadState === 'ready'
-            ? 'GLB.LOADED'
+            ? 'GLB.READY // ACTION.004'
             : loadState === 'loading'
               ? 'LOADING GLB...'
-              : 'FALLBACK VIEW'}
+              : webglUnsupported
+                ? 'WEBGL UNAVAILABLE'
+                : 'MODEL LOAD ERROR'}
         </span>
       </div>
 
@@ -363,18 +369,21 @@ export function NikitaAvatar({
           </div>
         ) : null}
 
-        {(loadState === 'error' || webglUnsupported) && fallbackPortraitSrc ? (
-          <img
-            src={fallbackPortraitSrc}
-            alt="Nikita Yadav portrait fallback"
-            className="avatar-fallback-img"
-          />
+        {loadState === 'error' ? (
+          <div className="avatar-error-box" role="alert">
+            <div className="font-mono" style={{ color: 'var(--lime)', fontSize: '0.68rem' }}>
+              3D MODEL DIAGNOSTIC
+            </div>
+            <p style={{ margin: '0.45rem 0 0', fontSize: '0.88rem', color: 'var(--text-warm)' }}>
+              {errorReason}
+            </p>
+          </div>
         ) : null}
       </div>
 
       <div className="avatar-stage-footer">
-        <span className="font-mono" style={{ fontSize: '0.62rem', color: 'var(--text-secondary)' }}>
-          DRAG TO ROTATE 360°
+        <span className="font-mono" style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>
+          DRAG TO ROTATE 360° · SCROLL SYNCED
         </span>
 
         <div style={{ display: 'inline-flex', gap: '0.4rem' }}>

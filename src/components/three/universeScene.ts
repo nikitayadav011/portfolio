@@ -25,7 +25,7 @@ function createParticleSprite(): THREE.CanvasTexture {
   if (ctx) {
     const grad = ctx.createRadialGradient(24, 24, 0, 24, 24, 24);
     grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-    grad.addColorStop(0.32, 'rgba(215, 255, 0, 0.55)');
+    grad.addColorStop(0.32, 'rgba(204, 255, 0, 0.55)');
     grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 48, 48);
@@ -57,30 +57,30 @@ export function createUniverseScene(
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#050506');
-  scene.fog = new THREE.FogExp2('#050506', 0.02);
+  scene.background = new THREE.Color('#070809');
+  scene.fog = new THREE.FogExp2('#070809', 0.02);
 
   const camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 240);
 
   // Studio & Tactical HUD Lighting
-  const ambientLight = new THREE.AmbientLight('#9ba0a6', 0.55);
+  const ambientLight = new THREE.AmbientLight('#93969c', 0.5);
   scene.add(ambientLight);
 
-  const keySpot = new THREE.DirectionalLight('#f3f4f6', 2.2);
+  const keySpot = new THREE.DirectionalLight('#f2efe9', 2.0);
   keySpot.position.set(7, 12, 9);
   keySpot.castShadow = !isMobile;
   keySpot.shadow.mapSize.set(1024, 1024);
   scene.add(keySpot);
 
-  const acidRimLight = new THREE.PointLight('#d7ff00', 38, 42, 1.6);
+  const acidRimLight = new THREE.PointLight('#ccff00', 36, 42, 1.6);
   acidRimLight.position.set(-4, 3, 4);
   scene.add(acidRimLight);
 
-  const depthLight = new THREE.PointLight('#d7ff00', 42, 65, 1.5);
+  const depthLight = new THREE.PointLight('#ccff00', 38, 65, 1.5);
   depthLight.position.set(4, 5, -56);
   scene.add(depthLight);
 
-  // Shared Materials (Obsidian, Brushed Titanium, Controlled Acid Yellow)
+  // Shared Materials (Deep Graphite, Warm Metallic, Controlled Electric Lime)
   const obsidianMat = new THREE.MeshStandardMaterial({
     color: '#0e1013',
     metalness: 0.82,
@@ -88,22 +88,22 @@ export function createUniverseScene(
   });
 
   const titaniumMat = new THREE.MeshStandardMaterial({
-    color: '#c4c8ce',
+    color: '#c7c5bf',
     metalness: 0.9,
-    roughness: 0.22,
+    roughness: 0.24,
   });
 
   const acidFilamentMat = new THREE.MeshBasicMaterial({
-    color: '#d7ff00',
+    color: '#ccff00',
     wireframe: true,
     transparent: true,
-    opacity: 0.12,
+    opacity: 0.1,
   });
 
   const acidGlowMat = new THREE.MeshStandardMaterial({
-    color: '#9db800',
-    emissive: '#7e9400',
-    emissiveIntensity: 0.75,
+    color: '#9fc200',
+    emissive: '#829e00',
+    emissiveIntensity: 0.65,
     metalness: 0.5,
     roughness: 0.25,
   });
@@ -219,7 +219,7 @@ export function createUniverseScene(
     mesh.position.copy(pos);
 
     const haloMat = new THREE.MeshBasicMaterial({
-      color: '#d7ff00',
+      color: '#ccff00',
       side: THREE.DoubleSide,
       transparent: true,
       opacity: 0.45,
@@ -246,7 +246,7 @@ export function createUniverseScene(
   const filamentGeo = new THREE.BufferGeometry();
   filamentGeo.setAttribute('position', new THREE.Float32BufferAttribute(filamentPositions, 3));
   const filamentMat = new THREE.LineBasicMaterial({
-    color: '#d7ff00',
+    color: '#ccff00',
     transparent: true,
     opacity: 0.24,
   });
@@ -290,9 +290,9 @@ export function createUniverseScene(
     false
   );
   const ribbonMat = new THREE.MeshBasicMaterial({
-    color: '#d7ff00',
+    color: '#ccff00',
     transparent: true,
-    opacity: 0.42,
+    opacity: 0.4,
   });
   disposables.push(ribbonGeo, ribbonMat);
   const ribbonMesh = new THREE.Mesh(ribbonGeo, ribbonMat);
@@ -322,10 +322,10 @@ export function createUniverseScene(
     size: isMobile ? 0.3 : 0.24,
     map: particleTex,
     transparent: true,
-    opacity: 0.55,
+    opacity: 0.5,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
-    color: '#d7ff00',
+    color: '#ccff00',
   });
   disposables.push(particleGeo, particleTex, particleMat);
   const particles = new THREE.Points(particleGeo, particleMat);
@@ -355,17 +355,17 @@ export function createUniverseScene(
   ]);
 
   const atmospheres = [
-    { bg: new THREE.Color('#050506'), rim: new THREE.Color('#d7ff00'), density: 0.02, intensity: 40 },
-    { bg: new THREE.Color('#07080a'), rim: new THREE.Color('#f3f4f6'), density: 0.018, intensity: 44 },
-    { bg: new THREE.Color('#060709'), rim: new THREE.Color('#d7ff00'), density: 0.022, intensity: 42 },
-    { bg: new THREE.Color('#050607'), rim: new THREE.Color('#d7ff00'), density: 0.019, intensity: 54 },
-    { bg: new THREE.Color('#08090c'), rim: new THREE.Color('#c4c8ce'), density: 0.018, intensity: 48 },
-    { bg: new THREE.Color('#070709'), rim: new THREE.Color('#d7ff00'), density: 0.017, intensity: 46 },
-    { bg: new THREE.Color('#050608'), rim: new THREE.Color('#d7ff00'), density: 0.015, intensity: 56 },
-    { bg: new THREE.Color('#050506'), rim: new THREE.Color('#d7ff00'), density: 0.019, intensity: 42 },
+    { bg: new THREE.Color('#070809'), rim: new THREE.Color('#ccff00'), density: 0.02, intensity: 38 },
+    { bg: new THREE.Color('#090a0c'), rim: new THREE.Color('#f2efe9'), density: 0.018, intensity: 42 },
+    { bg: new THREE.Color('#07090b'), rim: new THREE.Color('#ccff00'), density: 0.021, intensity: 40 },
+    { bg: new THREE.Color('#07080a'), rim: new THREE.Color('#ccff00'), density: 0.019, intensity: 50 },
+    { bg: new THREE.Color('#0a0b0e'), rim: new THREE.Color('#c7c5bf'), density: 0.018, intensity: 46 },
+    { bg: new THREE.Color('#08090c'), rim: new THREE.Color('#ccff00'), density: 0.017, intensity: 44 },
+    { bg: new THREE.Color('#07080a'), rim: new THREE.Color('#ccff00'), density: 0.015, intensity: 52 },
+    { bg: new THREE.Color('#070809'), rim: new THREE.Color('#ccff00'), density: 0.019, intensity: 40 },
   ];
-  const mixBg = new THREE.Color('#050506');
-  const mixRim = new THREE.Color('#d7ff00');
+  const mixBg = new THREE.Color('#070809');
+  const mixRim = new THREE.Color('#ccff00');
 
   let smoothScroll = 0;
   let smoothPointerX = 0;
@@ -444,7 +444,7 @@ export function createUniverseScene(
         mesh.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.1);
         halo.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.1);
         const mat = mesh.material as THREE.MeshStandardMaterial;
-        mat.emissive.set(isActive ? '#d7ff00' : '#000000');
+        mat.emissive.set(isActive ? '#ccff00' : '#000000');
         mat.emissiveIntensity = isActive ? 0.9 : 0;
         mesh.position.y =
           basePos.y + (reducedMotion ? 0 : Math.sin(time * 0.9 + basePos.x) * 0.16);
