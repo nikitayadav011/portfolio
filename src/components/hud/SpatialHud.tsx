@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Menu, Volume2, VolumeX, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { worldConfig } from '../../data/worldConfig';
 import type { ChapterId } from '../../types/world';
-import { ambientSound } from '../../utils/ambientSound';
 import './hud.css';
 
 interface SpatialHudProps {
@@ -31,7 +30,6 @@ export function SpatialHud({
   onNavigateChapter,
 }: SpatialHudProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [soundOn, setSoundOn] = useState(false);
   const [istTime, setIstTime] = useState<string>(() => formatJaipurTime());
 
   const currentMeta =
@@ -54,21 +52,12 @@ export function SpatialHud({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
-  const handleToggleSound = () => {
-    const next = ambientSound.toggle();
-    setSoundOn(next);
-    if (next) {
-      ambientSound.playChime(528);
-    }
-  };
-
   const handleAnchorClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     id: ChapterId
   ) => {
     e.preventDefault();
     setMenuOpen(false);
-    ambientSound.playChime(594);
     onNavigateChapter(id);
   };
 
@@ -87,16 +76,12 @@ export function SpatialHud({
           className="hud-brand"
           onClick={(e) => handleAnchorClick(e, 'home')}
           data-cursor="HOME"
-          aria-label="Return to Home section"
+          aria-label="Return to Home scene"
         >
           <span className="hud-emblem" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-              <polygon
-                points="12,2 22,12 12,22 2,12"
-                stroke="#F2EFE9"
-                strokeWidth="1.5"
-              />
-              <rect x="9.5" y="9.5" width="5" height="5" fill="#CCFF00" />
+              <circle cx="12" cy="12" r="9" stroke="#6BB8FF" strokeWidth="1.4" />
+              <polygon points="12,5 18,12 12,19 6,12" fill="#EEF5FF" fillOpacity="0.85" />
             </svg>
           </span>
           <span className="hud-brand-text">
@@ -122,7 +107,7 @@ export function SpatialHud({
 
         <div className="hud-actions">
           <div className="hud-live-clock" aria-label="Local Jaipur time and scroll progress">
-            <span style={{ color: 'var(--lime)' }}>●</span>
+            <span style={{ color: 'var(--cyan)' }}>●</span>
             <span>JPR {istTime} IST</span>
             <span style={{ color: 'var(--text-dim)' }}>|</span>
             <span>{depthPct}%</span>
@@ -136,18 +121,6 @@ export function SpatialHud({
           >
             <span>Hire Me</span>
           </a>
-
-          <button
-            type="button"
-            className="hud-icon-btn"
-            onClick={handleToggleSound}
-            aria-pressed={soundOn}
-            aria-label={soundOn ? 'Mute ambient soundscape' : 'Enable ambient soundscape'}
-            data-cursor="AUDIO"
-          >
-            {soundOn ? <Volume2 size={13} /> : <VolumeX size={13} />}
-            <span className="hud-sound-label">{soundOn ? 'On' : 'Audio'}</span>
-          </button>
 
           <button
             type="button"
@@ -176,7 +149,7 @@ export function SpatialHud({
         ))}
       </nav>
 
-      <aside className="spatial-rail" aria-label="Section scroll telemetry">
+      <aside className="spatial-rail" aria-label="Scene scroll progress">
         {worldConfig.chapters.map((chapter) => (
           <a
             key={chapter.id}
@@ -199,7 +172,7 @@ export function SpatialHud({
           className="index-overlay"
           role="dialog"
           aria-modal="true"
-          aria-label="Fullscreen Section Navigation"
+          aria-label="Fullscreen Cosmic Scene Index"
         >
           <div
             style={{
@@ -212,8 +185,8 @@ export function SpatialHud({
             }}
           >
             <div className="font-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.18em' }}>
-              <span style={{ color: 'var(--lime)' }}>INDEX // </span>
-              <span>{worldConfig.brand.worldName}</span>
+              <span style={{ color: 'var(--cyan)' }}>COSMOS INDEX // </span>
+              <span>{worldConfig.brand.fullName}</span>
             </div>
             <button
               type="button"
@@ -240,7 +213,7 @@ export function SpatialHud({
                 >
                   <span
                     className="font-mono"
-                    style={{ fontSize: '0.78rem', color: 'var(--lime)', letterSpacing: '0.16em' }}
+                    style={{ fontSize: '0.78rem', color: 'var(--cyan)', letterSpacing: '0.16em' }}
                   >
                     /{chapter.number}
                   </span>
@@ -266,7 +239,7 @@ export function SpatialHud({
               gap: '0.75rem',
             }}
           >
-            <span>{worldConfig.brand.heroIntro}</span>
+            <span>{worldConfig.brand.tagline}</span>
             <span>JPR {istTime} IST // {worldConfig.connect.emailAddress}</span>
           </div>
         </div>

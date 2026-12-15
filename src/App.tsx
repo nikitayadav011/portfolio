@@ -10,13 +10,11 @@ import { SpatialHud } from './components/hud/SpatialHud';
 import { EntranceCurtain } from './components/hud/EntranceCurtain';
 import { EnterChapter } from './components/chapters/EnterChapter';
 import { AboutChapter } from './components/chapters/AboutChapter';
-import { JourneyChapter } from './components/chapters/JourneyChapter';
 import { SkillsChapter } from './components/chapters/SkillsChapter';
 import { ProjectsChapter } from './components/chapters/ProjectsChapter';
-import { BeyondChapter } from './components/chapters/BeyondChapter';
-import { VisionChapter } from './components/chapters/VisionChapter';
+import { JourneyChapter } from './components/chapters/JourneyChapter';
+import { InterestsChapter } from './components/chapters/InterestsChapter';
 import { ConnectChapter } from './components/chapters/ConnectChapter';
-import { ambientSound } from './utils/ambientSound';
 import './components/chapters/chapters.css';
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
@@ -89,7 +87,6 @@ export function App() {
             );
           }
 
-          // Timeline connecting spine growth
           const spine = section.querySelector('.timeline-spine-bar');
           if (spine) {
             gsap.fromTo(
@@ -100,7 +97,7 @@ export function App() {
                 ease: 'none',
                 scrollTrigger: {
                   trigger: section,
-                  start: 'top 75%',
+                  start: 'top 76%',
                   end: 'center center',
                   scrub: 0.8,
                 },
@@ -108,7 +105,6 @@ export function App() {
             );
           }
 
-          // Masked reveal on editorial secondary portrait
           const aboutPortrait = section.querySelector('.about-portrait-reveal');
           const aboutImg = aboutPortrait?.querySelector('img');
           if (aboutPortrait && aboutImg) {
@@ -143,37 +139,14 @@ export function App() {
             );
           }
 
-          // Kinetic manifesto scrub
-          const manifestoWords = section.querySelectorAll<HTMLElement>('[data-manifesto-dir]');
-          manifestoWords.forEach((wordEl) => {
-            const dir = Number(wordEl.dataset.manifestoDir || 1);
-            if (isDesktop) {
-              gsap.fromTo(
-                wordEl,
-                { x: dir * -36 },
-                {
-                  x: dir * 36,
-                  ease: 'none',
-                  scrollTrigger: {
-                    trigger: section,
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: 1,
-                  },
-                }
-              );
-            }
-          });
-
-          // Scrubbed parallax depth on focal visual stages
           if (isDesktop) {
             const parallaxEls = section.querySelectorAll('.parallax-stage');
             parallaxEls.forEach((el) => {
               gsap.fromTo(
                 el,
-                { y: 24 },
+                { y: 22 },
                 {
-                  y: -24,
+                  y: -22,
                   ease: 'none',
                   scrollTrigger: {
                     trigger: section,
@@ -219,7 +192,7 @@ export function App() {
 
       gsap.killTweensOf(window);
       gsap.to(window, {
-        duration: 0.95,
+        duration: 1.0,
         scrollTo: { y: targetY, autoKill: false },
         ease: 'power3.inOut',
       });
@@ -227,19 +200,16 @@ export function App() {
     [reducedMotion]
   );
 
-  const handleEnterWorld = useCallback(() => {
+  const handleStartJourney = useCallback(() => {
     enterImpulseRef.current = 1.0;
-    ambientSound.playChime(528);
     navigateToChapter('about');
   }, [navigateToChapter]);
 
   const handleHireMe = useCallback(() => {
-    ambientSound.playChime(594);
     navigateToChapter('contact');
   }, [navigateToChapter]);
 
   const handleBackToTop = useCallback(() => {
-    ambientSound.playChime(660);
     navigateToChapter('home');
   }, [navigateToChapter]);
 
@@ -255,7 +225,6 @@ export function App() {
         reducedMotion={reducedMotion}
       />
 
-      <div className="hud-grid-overlay" aria-hidden="true" />
       <div className="cinematic-vignette" aria-hidden="true" />
 
       <SpatialHud
@@ -266,17 +235,16 @@ export function App() {
 
       <main ref={mainRef}>
         <EnterChapter
-          onEnterWorld={handleEnterWorld}
+          onStartJourney={handleStartJourney}
           onHireMe={handleHireMe}
           scrollProgressRef={scrollProgressRef}
           reducedMotion={reducedMotion}
         />
         <AboutChapter />
-        <JourneyChapter />
         <SkillsChapter activeSkillId={activeSkillId} onSelectSkill={setActiveSkillId} />
         <ProjectsChapter />
-        <BeyondChapter />
-        <VisionChapter />
+        <JourneyChapter />
+        <InterestsChapter />
         <ConnectChapter onBackToTop={handleBackToTop} onNavigateChapter={navigateToChapter} />
       </main>
     </>

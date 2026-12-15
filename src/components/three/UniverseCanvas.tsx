@@ -21,7 +21,6 @@ export function UniverseCanvas({
   const dragRef = useRef({ active: false, lastX: 0, lastY: 0, yaw: 0, pitch: 0 });
 
   const [webglFallback, setWebglFallback] = useState(false);
-  const [modelMode, setModelMode] = useState<'abstract' | 'custom-glb'>('abstract');
 
   useEffect(() => {
     activeSkillRef.current = activeSkillId;
@@ -38,7 +37,7 @@ export function UniverseCanvas({
     let controller: ReturnType<typeof createUniverseScene> | null = null;
     try {
       const isMobile = window.innerWidth < 768;
-      controller = createUniverseScene(container, isMobile, (mode) => setModelMode(mode));
+      controller = createUniverseScene(container, isMobile);
     } catch {
       setWebglFallback(true);
       return;
@@ -116,7 +115,6 @@ export function UniverseCanvas({
   return (
     <div
       aria-hidden="true"
-      data-model-mode={modelMode}
       style={{
         position: 'fixed',
         inset: 0,
@@ -131,7 +129,7 @@ export function UniverseCanvas({
             position: 'absolute',
             inset: 0,
             background:
-              'radial-gradient(circle at 50% 35%, rgba(215, 255, 0, 0.08), rgba(10, 11, 13, 0.98) 62%, #050506 100%)',
+              'radial-gradient(circle at 50% 35%, rgba(45, 83, 153, 0.35), rgba(5, 13, 36, 0.96) 62%, #030816 100%)',
           }}
         />
       ) : (

@@ -32,7 +32,7 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
       setCopiedEmail(true);
       window.setTimeout(() => setCopiedEmail(false), 2200);
     } catch {
-      // Ignore restricted clipboard contexts
+      // Ignore restricted clipboard errors
     }
   };
 
@@ -44,7 +44,7 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
     e.preventDefault();
     if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
       setStatus('error');
-      setFeedback('Please fill out Name, Email, Subject, and Message.');
+      setFeedback('Please complete Name, Email, Subject, and Message.');
       return;
     }
 
@@ -75,7 +75,7 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
     } catch {
       setStatus('error');
       setFeedback(
-        `Unable to reach contact server right now. Please email me directly at ${connect.emailAddress}.`
+        `Unable to reach the contact API right now. Please email me directly at ${connect.emailAddress}.`
       );
     }
   };
@@ -85,31 +85,31 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
       id="contact"
       data-chapter="contact"
       className="chapter-section"
-      aria-label="08 Hire Me and Contact"
+      aria-label="07 Contact and Hire Me"
       style={{ paddingBottom: '5.5rem' }}
     >
       <div className="chapter-inner">
         <div className="section-meta-bar">
-          <span className="section-meta-index">08 // HIRE ME &amp; CONTACT</span>
-          <span>HAVE A PROJECT OR OPPORTUNITY?</span>
+          <span className="section-meta-index">07 // CONTACT &amp; HIRE ME</span>
+          <span>{brand.fullName} // LIGHT COLUMN</span>
         </div>
 
         <div className="reveal-item" style={{ maxWidth: 980 }}>
+          <div
+            className="font-mono"
+            style={{
+              fontSize: '0.74rem',
+              letterSpacing: '0.2em',
+              color: 'var(--cyan)',
+              marginBottom: '0.6rem',
+            }}
+          >
+            {brand.fullName}
+          </div>
+
           <h2 className="editorial-heading">
             LET&apos;S BUILD SOMETHING <em>Meaningful.</em>
           </h2>
-          <p
-            className="font-mono"
-            style={{
-              marginTop: '1rem',
-              fontSize: '0.78rem',
-              letterSpacing: '0.16em',
-              color: 'var(--lime)',
-              textTransform: 'uppercase',
-            }}
-          >
-            HAVE A PROJECT OR OPPORTUNITY? — DIRECT RECRUITER &amp; CLIENT UPLINK
-          </p>
 
           <div
             style={{
@@ -152,7 +152,7 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
               <div>
                 <div
                   className="font-mono"
-                  style={{ fontSize: '0.62rem', letterSpacing: '0.16em', color: 'var(--lime)' }}
+                  style={{ fontSize: '0.62rem', letterSpacing: '0.16em', color: 'var(--cyan)' }}
                 >
                   DIRECT EMAIL
                 </div>
@@ -160,7 +160,7 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
                   {connect.emailAddress}
                 </div>
               </div>
-              <span className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--lime)' }}>
+              <span className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--cyan)' }}>
                 MAILTO →
               </span>
             </a>
@@ -188,7 +188,7 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
                   </div>
                   <div style={{ fontSize: '1.02rem', marginTop: '0.2rem' }}>{social.handle}</div>
                 </div>
-                <span className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--lime)' }}>
+                <span className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--cyan)' }}>
                   VISIT ↗
                 </span>
               </a>
@@ -197,11 +197,9 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
 
           <form
             onSubmit={handleSubmit}
-            className="reveal-item"
+            className="hud-curve-panel reveal-item"
             style={{
               padding: 'clamp(1.35rem, 3vw, 2rem)',
-              border: '1px solid var(--rule-strong)',
-              background: 'rgba(13, 14, 17, 0.9)',
               display: 'grid',
               gap: '0.95rem',
             }}
@@ -214,14 +212,13 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
                 justifyContent: 'space-between',
                 fontSize: '0.66rem',
                 letterSpacing: '0.16em',
-                color: 'var(--lime)',
+                color: 'var(--cyan)',
               }}
             >
-              <span>CONTACT TRANSMISSION</span>
+              <span>DIRECT TRANSMISSION</span>
               <span style={{ color: 'var(--text-muted)' }}>POST // /API/CONTACT</span>
             </div>
 
-            {/* Spam Honeypot */}
             <div
               aria-hidden="true"
               style={{
@@ -332,7 +329,7 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
                 id="contact-message"
                 rows={4}
                 className="field-input"
-                placeholder="Share details about the opportunity or project..."
+                placeholder="Tell me about the role, project, or idea..."
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 required
@@ -360,7 +357,7 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
               </button>
 
               <span className="font-mono" style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>
-                Recipient: {connect.emailAddress}
+                Delivers to {connect.emailAddress}
               </span>
             </div>
 
@@ -372,13 +369,13 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
                   fontSize: '0.86rem',
                   border:
                     status === 'error'
-                      ? '1px solid rgba(255, 107, 107, 0.7)'
-                      : '1px solid var(--lime)',
+                      ? '1px solid rgba(255, 123, 123, 0.7)'
+                      : '1px solid var(--cyan)',
                   background:
                     status === 'error'
-                      ? 'rgba(68, 15, 15, 0.5)'
-                      : 'rgba(204, 255, 0, 0.08)',
-                  color: 'var(--text-warm)',
+                      ? 'rgba(72, 16, 28, 0.52)'
+                      : 'rgba(45, 83, 153, 0.35)',
+                  color: 'var(--starlight)',
                 }}
               >
                 {feedback}
@@ -387,26 +384,29 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
           </form>
         </div>
 
-        {/* Minimal Editorial Footer */}
         <footer className="editorial-footer reveal-item">
           <div className="editorial-footer-top">
             <div>
               <div
                 className="font-display"
-                style={{ fontSize: 'clamp(1.7rem, 3.5vw, 2.8rem)', fontWeight: 800, letterSpacing: '-0.02em' }}
+                style={{
+                  fontSize: 'clamp(1.7rem, 3.5vw, 2.7rem)',
+                  fontWeight: 800,
+                  letterSpacing: '-0.02em',
+                }}
               >
                 {brand.monogram}
               </div>
               <div
                 className="font-mono"
                 style={{
-                  marginTop: '0.4rem',
-                  fontSize: '0.72rem',
-                  letterSpacing: '0.22em',
-                  color: 'var(--lime)',
+                  marginTop: '0.35rem',
+                  fontSize: '0.7rem',
+                  letterSpacing: '0.2em',
+                  color: 'var(--cyan)',
                 }}
               >
-                THINK. CREATE. EXPERIMENT. BUILD.
+                {brand.supportingStatement.toUpperCase()}
               </div>
             </div>
 
@@ -443,7 +443,7 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
           </div>
 
           <div className="editorial-footer-bottom">
-            <a href={connect.mailtoHref} style={{ color: 'var(--text-warm)' }}>
+            <a href={connect.mailtoHref} style={{ color: 'var(--starlight)' }}>
               {connect.emailAddress}
             </a>
 

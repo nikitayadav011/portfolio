@@ -13,9 +13,9 @@ interface NikitaAvatarProps {
 
 /**
  * Reusable 3D Avatar viewport component for Nikita Yadav's custom GLB model.
- * Prominent borderless studio presentation with PMREM reflections, shadows,
- * Action.004 AnimationMixer playback, interactive 360 drag rotation, mouse parallax,
- * scroll-linked movement, and explicit error reporting if the model path is unavailable.
+ * Renders cleanly in the deep-blue starfield without opaque framing boxes,
+ * using neutral studio key lighting + cosmic cobalt/cyan rim glow, Action.004 playback,
+ * interactive drag rotation, mouse tilt, scroll motion, and WebGL fallback.
  */
 export function NikitaAvatar({
   modelUrl = worldConfig.model3D.url,
@@ -30,7 +30,7 @@ export function NikitaAvatar({
     active: false,
     lastX: 0,
     lastY: 0,
-    targetYaw: -0.22,
+    targetYaw: -0.2,
     targetPitch: 0.02,
   });
   const pointerRef = useRef({ x: 0, y: 0 });
@@ -56,7 +56,7 @@ export function NikitaAvatar({
     if (!stage || !host) return;
 
     if (!modelUrl) {
-      setErrorReason('No 3D model path configured in worldConfig.model3D.url.');
+      setErrorReason('Missing 3D model URL in worldConfig.model3D.url.');
       setLoadState('error');
       return;
     }
@@ -69,8 +69,8 @@ export function NikitaAvatar({
         alpha: true,
         powerPreference: 'high-performance',
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
-      renderer.setSize(host.clientWidth || 500, host.clientHeight || 620);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.4 : 1.85));
+      renderer.setSize(host.clientWidth || 500, host.clientHeight || 640);
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -90,20 +90,21 @@ export function NikitaAvatar({
     const roomEnv = new RoomEnvironment();
     const envTarget = pmrem.fromScene(roomEnv, 0.04);
     scene.environment = envTarget.texture;
-    scene.environmentIntensity = 0.68;
+    scene.environmentIntensity = 0.65;
 
     const camera = new THREE.PerspectiveCamera(
       35,
-      (host.clientWidth || 500) / (host.clientHeight || 620),
+      (host.clientWidth || 500) / (host.clientHeight || 640),
       0.1,
       50
     );
     camera.position.set(0, 1.4, 4.95);
 
-    const hemiLight = new THREE.HemisphereLight('#f2efe9', '#14161a', 0.9);
+    const hemiLight = new THREE.HemisphereLight('#eef5ff', '#091532', 0.9);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight('#fff7eb', 1.9);
+    // Neutral warm key light preserves original skin tone & textures accurately
+    const keyLight = new THREE.DirectionalLight('#fffaf2', 1.85);
     keyLight.position.set(2.8, 4.8, 3.8);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -116,38 +117,39 @@ export function NikitaAvatar({
     keyLight.shadow.camera.bottom = -1;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight('#bfc7d4', 0.65);
-    fillLight.position.set(-3.2, 2.1, 2.2);
+    const fillLight = new THREE.DirectionalLight('#8ab8ff', 0.68);
+    fillLight.position.set(-3.2, 2.2, 2.0);
     scene.add(fillLight);
 
-    const limeRim = new THREE.SpotLight('#ccff00', 14, 10, Math.PI * 0.36, 0.65);
-    limeRim.position.set(-2.3, 2.9, -2.5);
-    scene.add(limeRim);
+    const cosmicRim = new THREE.SpotLight('#6bb8ff', 16, 11, Math.PI * 0.36, 0.65);
+    cosmicRim.position.set(-2.4, 2.9, -2.5);
+    scene.add(cosmicRim);
 
+    // Subtle glowing cosmic ring plinth under avatar
     const plinthGroup = new THREE.Group();
     const shadowGeo = new THREE.CircleGeometry(1.65, 48);
-    const shadowMat = new THREE.ShadowMaterial({ opacity: 0.48 });
+    const shadowMat = new THREE.ShadowMaterial({ opacity: 0.42 });
     const shadowDisc = new THREE.Mesh(shadowGeo, shadowMat);
     shadowDisc.rotation.x = -Math.PI / 2;
     shadowDisc.receiveShadow = true;
 
-    const ringGeo = new THREE.RingGeometry(1.02, 1.05, 64);
+    const ringGeo = new THREE.RingGeometry(1.02, 1.055, 64);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: '#ccff00',
+      color: '#6bb8ff',
       side: THREE.DoubleSide,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.72,
     });
     const plinthRing = new THREE.Mesh(ringGeo, ringMat);
     plinthRing.rotation.x = -Math.PI / 2;
     plinthRing.position.y = 0.004;
 
-    const outerRingGeo = new THREE.RingGeometry(1.36, 1.375, 64);
+    const outerRingGeo = new THREE.RingGeometry(1.38, 1.395, 64);
     const outerRingMat = new THREE.MeshBasicMaterial({
-      color: '#f2efe9',
+      color: '#2d5399',
       side: THREE.DoubleSide,
       transparent: true,
-      opacity: 0.16,
+      opacity: 0.52,
     });
     const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
     outerRing.rotation.x = -Math.PI / 2;
@@ -218,7 +220,7 @@ export function NikitaAvatar({
       resizeRaf = window.requestAnimationFrame(() => {
         if (!host) return;
         const w = host.clientWidth || 500;
-        const h = host.clientHeight || 620;
+        const h = host.clientHeight || 640;
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
@@ -334,7 +336,7 @@ export function NikitaAvatar({
   };
 
   const handleResetView = () => {
-    dragRef.current.targetYaw = -0.22;
+    dragRef.current.targetYaw = -0.2;
     dragRef.current.targetPitch = 0.02;
   };
 
@@ -346,8 +348,8 @@ export function NikitaAvatar({
       aria-label="Interactive 3D Avatar of Nikita Yadav"
     >
       <div className="avatar-stage-header font-mono">
-        <span style={{ color: 'var(--lime)' }}>AVATAR_01 // NIKITA YADAV</span>
-        <span style={{ color: loadState === 'error' ? '#ff6b6b' : 'var(--text-muted)' }}>
+        <span style={{ color: 'var(--cyan)' }}>3D AVATAR // NIKITA YADAV</span>
+        <span style={{ color: loadState === 'error' ? '#ff7b7b' : 'var(--text-muted)' }}>
           {loadState === 'ready'
             ? 'GLB.READY // ACTION.004'
             : loadState === 'loading'
@@ -365,16 +367,16 @@ export function NikitaAvatar({
       >
         {loadState === 'loading' ? (
           <div className="avatar-overlay-msg">
-            <span className="font-mono">CALIBRATING 3D AVATAR...</span>
+            <span className="font-mono">SYNCHRONIZING 3D AVATAR...</span>
           </div>
         ) : null}
 
         {loadState === 'error' ? (
           <div className="avatar-error-box" role="alert">
-            <div className="font-mono" style={{ color: 'var(--lime)', fontSize: '0.68rem' }}>
-              3D MODEL DIAGNOSTIC
+            <div className="font-mono" style={{ color: 'var(--cyan)', fontSize: '0.68rem' }}>
+              3D ASSET DIAGNOSTIC
             </div>
-            <p style={{ margin: '0.45rem 0 0', fontSize: '0.88rem', color: 'var(--text-warm)' }}>
+            <p style={{ margin: '0.45rem 0 0', fontSize: '0.88rem', color: 'var(--starlight)' }}>
               {errorReason}
             </p>
           </div>

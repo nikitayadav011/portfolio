@@ -6,16 +6,16 @@ export function JourneyChapter() {
       id="journey"
       data-chapter="journey"
       className="chapter-section"
-      aria-label="03 My Journey"
+      aria-label="05 Professional Journey"
     >
       <div className="chapter-inner">
         <div className="section-meta-bar">
-          <span className="section-meta-index">03 // MY JOURNEY</span>
-          <span>EDUCATION &amp; EXPLORATION</span>
+          <span className="section-meta-index">05 // PROFESSIONAL JOURNEY</span>
+          <span>EDUCATION &amp; INTERNSHIP MILESTONES</span>
         </div>
 
-        <h2 className="editorial-heading reveal-item" style={{ maxWidth: 960 }}>
-          EVERY EXPERIENCE SHAPES <em>Who I Become.</em>
+        <h2 className="editorial-heading reveal-item" style={{ maxWidth: 940 }}>
+          ACADEMIC &amp; XR <em>Pathway.</em>
         </h2>
 
         <div className="timeline-wrapper reveal-item">
@@ -32,7 +32,7 @@ export function JourneyChapter() {
                     marginBottom: '0.65rem',
                   }}
                 >
-                  MILESTONE 0{idx + 1} // {milestone.realm.toUpperCase()}
+                  0{idx + 1} // {milestone.realm.toUpperCase()}
                 </div>
 
                 <div className="timeline-year">{milestone.period}</div>
@@ -40,9 +40,9 @@ export function JourneyChapter() {
                 <h3
                   style={{
                     margin: '1rem 0 0.25rem',
-                    fontSize: '1.2rem',
+                    fontSize: '1.18rem',
                     fontWeight: 600,
-                    color: 'var(--text-warm)',
+                    color: 'var(--starlight)',
                   }}
                 >
                   {milestone.label}
@@ -54,7 +54,7 @@ export function JourneyChapter() {
                     style={{
                       fontSize: '0.7rem',
                       letterSpacing: '0.1em',
-                      color: 'var(--lime)',
+                      color: 'var(--cyan)',
                       marginBottom: '0.65rem',
                     }}
                   >

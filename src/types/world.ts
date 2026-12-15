@@ -1,11 +1,10 @@
 export type ChapterId =
   | 'home'
   | 'about'
-  | 'journey'
   | 'skills'
   | 'work'
-  | 'beyond'
-  | 'vision'
+  | 'journey'
+  | 'interests'
   | 'contact';
 
 export interface ChapterMeta {
@@ -32,6 +31,7 @@ export interface SkillNode {
   number: string;
   name: string;
   levelLabel?: string;
+  category: string;
   focus: string;
   orbitAngle: number;
   orbitRadius: number;
@@ -45,6 +45,7 @@ export interface ProjectItem {
   title: string;
   category: string;
   role: string;
+  environmentTag: string;
   description: string;
   highlightsLabel: string;
   highlights: string[];
@@ -58,11 +59,10 @@ export interface ProjectItem {
   };
 }
 
-export interface BeyondInterest {
+export interface PersonalInterest {
   id: string;
   title: string;
-  essence: string;
-  reflection: string;
+  note: string;
 }
 
 export interface PortraitSlot {
@@ -91,6 +91,5 @@ export interface ContactSubmission {
   subject: string;
   inquiryType: InquiryType;
   message: string;
-  /** Hidden spam honeypot field — must stay empty */
   website?: string;
 }

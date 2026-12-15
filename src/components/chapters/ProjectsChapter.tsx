@@ -7,26 +7,38 @@ export function ProjectsChapter() {
       id="work"
       data-chapter="work"
       className="chapter-section"
-      aria-label="05 Selected Work and Projects"
+      aria-label="04 Projects Scene"
     >
       <div className="chapter-inner">
         <div className="section-meta-bar">
-          <span className="section-meta-index">05 // WORK &amp; CREATIONS</span>
-          <span>PROJECTS &amp; RESEARCH ARCHIVE</span>
+          <span className="section-meta-index">04 // FEATURED PROJECTS</span>
+          <span>PERSPECTIVE GRID ENVIRONMENTS</span>
         </div>
 
         <h2 className="editorial-heading reveal-item" style={{ maxWidth: 960 }}>
-          IDEAS ARE MEANT TO BE <em>Built.</em>
+          BUILT <em>Experiences.</em>
         </h2>
 
         <div className="projects-stream">
           {worldConfig.projects.map((project) => (
-            <article key={project.id} className="project-exhibit reveal-item">
+            <article key={project.id} className="hud-curve-panel project-exhibit reveal-item">
               <div>
+                <div
+                  className="font-mono"
+                  style={{
+                    fontSize: '0.62rem',
+                    letterSpacing: '0.16em',
+                    color: 'var(--cyan)',
+                    marginBottom: '0.7rem',
+                  }}
+                >
+                  {project.environmentTag}
+                </div>
+
                 <div className="project-visual-mask parallax-stage">
                   <img
                     src={project.visual}
-                    alt={`${project.title} showcase visual`}
+                    alt={`${project.title} visual stage`}
                     loading="lazy"
                     decoding="async"
                   />
@@ -36,11 +48,12 @@ export function ProjectsChapter() {
                     </pre>
                   ) : null}
                 </div>
+
                 <div
                   className="font-mono"
                   style={{
-                    marginTop: '0.65rem',
-                    fontSize: '0.64rem',
+                    marginTop: '0.6rem',
+                    fontSize: '0.62rem',
                     letterSpacing: '0.08em',
                     color: 'var(--text-dim)',
                   }}
@@ -55,10 +68,10 @@ export function ProjectsChapter() {
                   style={{
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '0.75rem',
+                    gap: '0.65rem',
                     fontSize: '0.68rem',
                     letterSpacing: '0.16em',
-                    color: 'var(--lime)',
+                    color: 'var(--cyan)',
                     textTransform: 'uppercase',
                   }}
                 >
@@ -70,11 +83,11 @@ export function ProjectsChapter() {
                 <h3
                   className="font-display"
                   style={{
-                    margin: '0.7rem 0 0',
-                    fontSize: 'clamp(1.9rem, 3.6vw, 3rem)',
+                    margin: '0.65rem 0 0',
+                    fontSize: 'clamp(1.85rem, 3.4vw, 2.85rem)',
                     lineHeight: 0.98,
-                    letterSpacing: '-0.025em',
-                    color: 'var(--text-warm)',
+                    letterSpacing: '-0.02em',
+                    color: 'var(--starlight)',
                   }}
                 >
                   {project.title}
@@ -83,22 +96,22 @@ export function ProjectsChapter() {
                 <div
                   className="font-serif"
                   style={{
-                    marginTop: '0.5rem',
-                    fontSize: '1.2rem',
+                    marginTop: '0.45rem',
+                    fontSize: '1.18rem',
                     fontStyle: 'italic',
-                    color: 'var(--lime)',
+                    color: 'var(--cyan-bright)',
                   }}
                 >
-                  Role: {project.role}
+                  {project.role}
                 </div>
 
-                <p style={{ marginTop: '1rem', color: 'var(--text-muted)', fontSize: '0.96rem' }}>
+                <p style={{ marginTop: '0.95rem', color: 'var(--text-muted)', fontSize: '0.96rem' }}>
                   {project.description}
                 </p>
 
                 <div
                   style={{
-                    marginTop: '1.35rem',
+                    marginTop: '1.25rem',
                     paddingTop: '1rem',
                     borderTop: '1px solid var(--rule-subtle)',
                   }}
@@ -108,9 +121,9 @@ export function ProjectsChapter() {
                     style={{
                       fontSize: '0.62rem',
                       letterSpacing: '0.16em',
-                      color: 'var(--text-warm)',
+                      color: 'var(--starlight)',
                       textTransform: 'uppercase',
-                      marginBottom: '0.65rem',
+                      marginBottom: '0.6rem',
                     }}
                   >
                     {project.highlightsLabel}
@@ -146,9 +159,10 @@ export function ProjectsChapter() {
                       style={{
                         fontSize: '0.62rem',
                         letterSpacing: '0.08em',
-                        padding: '0.3rem 0.6rem',
+                        padding: '0.32rem 0.62rem',
                         border: '1px solid var(--rule-subtle)',
-                        color: 'var(--text-warm)',
+                        background: 'rgba(10, 26, 62, 0.5)',
+                        color: 'var(--cyan-bright)',
                       }}
                     >
                       {tag}
@@ -157,7 +171,7 @@ export function ProjectsChapter() {
                 </div>
 
                 {project.externalLink ? (
-                  <div style={{ marginTop: '1.5rem' }}>
+                  <div style={{ marginTop: '1.45rem' }}>
                     <a
                       href={project.externalLink.url}
                       target="_blank"
