@@ -100,6 +100,7 @@ export default async function handler(req: VercelReq, res: ServerResponse): Prom
       ok: false,
       code: result.code,
       message: result.message,
+      fallbackAvailable: result.fallbackAvailable ?? false,
     });
     return;
   }

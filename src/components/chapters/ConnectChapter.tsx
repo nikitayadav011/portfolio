@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { ArrowUp, Briefcase, Check, Copy, Mail, Send } from 'lucide-react';
+import { ArrowUp, Briefcase, Check, Copy, ExternalLink, Mail, Send } from 'lucide-react';
 import { INQUIRY_CATEGORIES, worldConfig } from '../../data/worldConfig';
 import { submitContactInquiry } from '../../services/contactService';
 import type { ChapterId, InquiryType } from '../../types/world';
@@ -9,21 +9,24 @@ interface ConnectChapterProps {
   onNavigateChapter: (id: ChapterId) => void;
 }
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapterProps) {
   const { connect, brand, chapters } = worldConfig;
   const nameInputRef = useRef<HTMLInputElement | null>(null);
 
+  // Form starts strictly empty for every visitor
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
-  const [inquiryType, setInquiryType] = useState<InquiryType>('Job Opportunity');
+  const [inquiryType, setInquiryType] = useState<InquiryType | ''>('');
   const [message, setMessage] = useState('');
   const [website, setWebsite] = useState(''); // Spam honeypot
+
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
+  const [showMailtoFallback, setShowMailtoFallback] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
-
-  const footerNavChapters = chapters.filter((c) => c.showInTopNav);
 
   const handleCopyEmail = async () => {
     if (!connect.emailAddress) return;
@@ -32,7 +35,7 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
       setCopiedEmail(true);
       window.setTimeout(() => setCopiedEmail(false), 2200);
     } catch {
-      // Ignore restricted clipboard errors
+      // Ignore clipboard permission restrictions
     }
   };
 
@@ -40,11 +43,56 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
     nameInputRef.current?.focus();
   };
 
+  const buildPrefilledMailto = (): string => {
+    const cleanSubject = subject.trim() || 'Portfolio Inquiry - Nikita Yadav';
+    const subjectLine = inquiryType ? `[${inquiryType}] ${cleanSubject}` : cleanSubject;
+    const bodyLines = [
+      name.trim() ? `From: ${name.trim()}` : '',
+      email.trim() ? `Reply Email: ${email.trim()}` : '',
+      inquiryType ? `Inquiry Type: ${inquiryType}` : '',
+      '',
+      message.trim(),
+    ]
+      .filter((line, index, arr) => line !== '' || (index > 0 && arr[index - 1] !== ''))
+      .join('\n');
+
+    return `mailto:${connect.emailAddress}?subject=${encodeURIComponent(
+      subjectLine
+    )}&body=${encodeURIComponent(bodyLines)}`;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
+    const cleanName = name.trim();
+    const cleanEmail = email.trim();
+    const cleanSubject = subject.trim();
+    const cleanMessage = message.trim();
+
+    setShowMailtoFallback(false);
+
+    if (cleanName.length < 2) {
       setStatus('error');
-      setFeedback('Please complete Name, Email, Subject, and Message.');
+      setFeedback('Please enter your name (at least 2 characters).');
+      return;
+    }
+    if (!EMAIL_PATTERN.test(cleanEmail)) {
+      setStatus('error');
+      setFeedback('Please enter a valid email address so Nikita can reply.');
+      return;
+    }
+    if (!inquiryType) {
+      setStatus('error');
+      setFeedback('Please choose a type of inquiry before sending.');
+      return;
+    }
+    if (cleanSubject.length < 3) {
+      setStatus('error');
+      setFeedback('Please enter a clear subject (at least 3 characters).');
+      return;
+    }
+    if (cleanMessage.length < 10) {
+      setStatus('error');
+      setFeedback('Please include a brief message (at least 10 characters).');
       return;
     }
 
@@ -52,31 +100,37 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
     setFeedback('');
     try {
       const result = await submitContactInquiry({
-        name: name.trim(),
-        email: email.trim(),
-        subject: subject.trim(),
+        name: cleanName,
+        email: cleanEmail,
+        subject: cleanSubject,
         inquiryType,
-        message: message.trim(),
+        message: cleanMessage,
         website,
       });
 
       if (!result.ok) {
         setStatus('error');
         setFeedback(result.message);
+        if (result.fallbackAvailable) {
+          setShowMailtoFallback(true);
+        }
         return;
       }
 
       setStatus('success');
       setFeedback(result.message);
+      setShowMailtoFallback(false);
       setName('');
       setEmail('');
       setSubject('');
+      setInquiryType('');
       setMessage('');
     } catch {
       setStatus('error');
       setFeedback(
-        `Unable to reach the contact API right now. Please email me directly at ${connect.emailAddress}.`
+        'Direct web delivery is temporarily unavailable. Use your email app below to send this message directly.'
       );
+      setShowMailtoFallback(true);
     }
   };
 
@@ -85,21 +139,20 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
       id="contact"
       data-chapter="contact"
       className="chapter-section"
-      aria-label="07 Contact and Hire Me"
-      style={{ paddingBottom: '5.5rem' }}
+      aria-label="06 Contact and Hire Me"
     >
       <div className="chapter-inner">
         <div className="section-meta-bar">
-          <span className="section-meta-index">07 // CONTACT &amp; HIRE ME</span>
-          <span>{brand.fullName} // LIGHT COLUMN</span>
+          <span className="section-meta-index">06 // CONTACT &amp; HIRE ME</span>
+          <span>{brand.fullName} // DIRECT CHANNEL</span>
         </div>
 
         <div className="reveal-item" style={{ maxWidth: 980 }}>
           <div
             className="font-mono"
             style={{
-              fontSize: '0.74rem',
-              letterSpacing: '0.2em',
+              fontSize: '0.72rem',
+              letterSpacing: '0.18em',
               color: 'var(--cyan)',
               marginBottom: '0.6rem',
             }}
@@ -156,7 +209,7 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
                 >
                   DIRECT EMAIL
                 </div>
-                <div style={{ fontSize: '1.15rem', fontWeight: 600, marginTop: '0.2rem' }}>
+                <div style={{ fontSize: '1.08rem', fontWeight: 600, marginTop: '0.2rem' }}>
                   {connect.emailAddress}
                 </div>
               </div>
@@ -186,7 +239,15 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
                   >
                     {social.label}
                   </div>
-                  <div style={{ fontSize: '1.02rem', marginTop: '0.2rem' }}>{social.handle}</div>
+                  <div
+                    style={{
+                      fontSize: 'clamp(0.82rem, 2.4vw, 1rem)',
+                      marginTop: '0.2rem',
+                      overflowWrap: 'anywhere',
+                    }}
+                  >
+                    {social.handle}
+                  </div>
                 </div>
                 <span className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--cyan)' }}>
                   VISIT ↗
@@ -197,9 +258,9 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
 
           <form
             onSubmit={handleSubmit}
-            className="hud-curve-panel reveal-item"
+            className="tech-panel reveal-item"
             style={{
-              padding: 'clamp(1.35rem, 3vw, 2rem)',
+              padding: 'clamp(1.2rem, 3vw, 2rem)',
               display: 'grid',
               gap: '0.95rem',
             }}
@@ -209,14 +270,16 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
               className="font-mono"
               style={{
                 display: 'flex',
+                flexWrap: 'wrap',
                 justifyContent: 'space-between',
+                gap: '0.4rem',
                 fontSize: '0.66rem',
-                letterSpacing: '0.16em',
+                letterSpacing: '0.15em',
                 color: 'var(--cyan)',
               }}
             >
               <span>DIRECT TRANSMISSION</span>
-              <span style={{ color: 'var(--text-muted)' }}>POST // /API/CONTACT</span>
+              <span style={{ color: 'var(--text-muted)' }}>INQUIRY CHANNEL</span>
             </div>
 
             <div
@@ -241,13 +304,7 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
               />
             </div>
 
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-                gap: '0.9rem',
-              }}
-            >
+            <div className="contact-field-pair">
               <div>
                 <label htmlFor="contact-name" className="field-label">
                   Name *
@@ -255,9 +312,11 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
                 <input
                   ref={nameInputRef}
                   id="contact-name"
+                  name="name"
                   type="text"
+                  autoComplete="name"
                   className="field-input"
-                  placeholder="Your name"
+                  placeholder="Your full name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
@@ -270,7 +329,9 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
                 </label>
                 <input
                   id="contact-email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
                   className="field-input"
                   placeholder="you@example.com"
                   value={email}
@@ -280,23 +341,20 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
               </div>
             </div>
 
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-                gap: '0.9rem',
-              }}
-            >
+            <div className="contact-field-pair">
               <div>
                 <label htmlFor="contact-inquiry-type" className="field-label">
                   Type of Inquiry *
                 </label>
                 <select
                   id="contact-inquiry-type"
+                  name="inquiryType"
                   className="field-input"
                   value={inquiryType}
-                  onChange={(e) => setInquiryType(e.target.value as InquiryType)}
+                  onChange={(e) => setInquiryType(e.target.value as InquiryType | '')}
+                  required
                 >
+                  <option value="">Select inquiry type</option>
                   {INQUIRY_CATEGORIES.map((category) => (
                     <option key={category} value={category}>
                       {category}
@@ -311,9 +369,10 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
                 </label>
                 <input
                   id="contact-subject"
+                  name="subject"
                   type="text"
                   className="field-input"
-                  placeholder="Role, project, or collaboration topic"
+                  placeholder="Role, project, or inquiry topic"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   required
@@ -327,9 +386,10 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
               </label>
               <textarea
                 id="contact-message"
+                name="message"
                 rows={4}
                 className="field-input"
-                placeholder="Tell me about the role, project, or idea..."
+                placeholder="Write your message..."
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 required
@@ -357,28 +417,51 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
               </button>
 
               <span className="font-mono" style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>
-                Delivers to {connect.emailAddress}
+                Recipient: {connect.emailAddress}
               </span>
             </div>
 
             {feedback ? (
               <div
                 role="status"
+                aria-live="polite"
                 style={{
-                  padding: '0.85rem 1rem',
-                  fontSize: '0.86rem',
+                  padding: '0.95rem 1rem',
+                  fontSize: '0.88rem',
                   border:
                     status === 'error'
-                      ? '1px solid rgba(255, 123, 123, 0.7)'
+                      ? '1px solid rgba(255, 132, 132, 0.72)'
                       : '1px solid var(--cyan)',
                   background:
                     status === 'error'
-                      ? 'rgba(72, 16, 28, 0.52)'
-                      : 'rgba(45, 83, 153, 0.35)',
-                  color: 'var(--starlight)',
+                      ? 'rgba(64, 16, 36, 0.56)'
+                      : 'rgba(14, 34, 68, 0.65)',
+                  color: 'var(--white)',
+                  display: 'grid',
+                  gap: '0.75rem',
                 }}
               >
-                {feedback}
+                <span>{feedback}</span>
+
+                {showMailtoFallback ? (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', alignItems: 'center' }}>
+                    <a
+                      href={buildPrefilledMailto()}
+                      className="action-btn action-btn-outline"
+                      data-cursor="MAIL"
+                    >
+                      <Mail size={14} />
+                      <span>Open in Your Email App</span>
+                      <ExternalLink size={13} />
+                    </a>
+                    <span
+                      className="font-mono"
+                      style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}
+                    >
+                      Opens your mail client with your draft pre-filled (not sent automatically).
+                    </span>
+                  </div>
+                ) : null}
               </div>
             ) : null}
           </form>
@@ -390,7 +473,7 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
               <div
                 className="font-display"
                 style={{
-                  fontSize: 'clamp(1.7rem, 3.5vw, 2.7rem)',
+                  fontSize: 'clamp(1.65rem, 3.5vw, 2.7rem)',
                   fontWeight: 800,
                   letterSpacing: '-0.02em',
                 }}
@@ -400,62 +483,53 @@ export function ConnectChapter({ onBackToTop, onNavigateChapter }: ConnectChapte
               <div
                 className="font-mono"
                 style={{
-                  marginTop: '0.35rem',
-                  fontSize: '0.7rem',
-                  letterSpacing: '0.2em',
+                  fontSize: '0.66rem',
+                  letterSpacing: '0.16em',
                   color: 'var(--cyan)',
+                  marginTop: '0.35rem',
                 }}
               >
-                {brand.supportingStatement.toUpperCase()}
+                {brand.motto.toUpperCase()}
               </div>
             </div>
 
-            <nav
-              aria-label="Footer Navigation"
-              style={{ display: 'flex', flexWrap: 'wrap', gap: '1.1rem' }}
-            >
-              {footerNavChapters.map((c) => (
+            <nav className="editorial-footer-nav" aria-label="Footer Section Navigation">
+              {chapters.map((chapter) => (
                 <a
-                  key={c.id}
-                  href={`#${c.id}`}
+                  key={chapter.id}
+                  href={`#${chapter.id}`}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigateChapter(c.id);
+                    onNavigateChapter(chapter.id);
                   }}
                   className="font-mono"
-                  style={{ fontSize: '0.66rem', letterSpacing: '0.16em', color: 'var(--text-muted)' }}
-                  data-cursor={c.number}
+                  style={{
+                    fontSize: '0.66rem',
+                    letterSpacing: '0.14em',
+                    color: 'var(--text-muted)',
+                  }}
                 >
-                  {c.navLabel}
+                  {chapter.number} {chapter.navLabel}
                 </a>
               ))}
             </nav>
 
             <button
               type="button"
-              className="action-btn action-btn-outline"
               onClick={onBackToTop}
+              className="action-btn action-btn-outline"
               data-cursor="TOP"
             >
               <ArrowUp size={14} />
-              <span>Back To Top</span>
+              <span>Back to Top</span>
             </button>
           </div>
 
           <div className="editorial-footer-bottom">
-            <a href={connect.mailtoHref} style={{ color: 'var(--starlight)' }}>
-              {connect.emailAddress}
-            </a>
-
-            <div style={{ display: 'flex', gap: '1.1rem' }}>
-              {connect.socials.map((s) => (
-                <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer">
-                  {s.label.toUpperCase()}
-                </a>
-              ))}
-            </div>
-
-            <span>© 2026 Nikita Yadav. All rights reserved.</span>
+            <span>
+              {brand.fullName} · BCA Artificial Intelligence (2025) · Jaipur, India
+            </span>
+            <span>{connect.emailAddress}</span>
           </div>
         </footer>
       </div>

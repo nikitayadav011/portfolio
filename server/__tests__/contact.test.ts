@@ -30,7 +30,7 @@ test('GET /api/health reports service health and configuration status', async ()
   }
 });
 
-test('POST /api/contact returns 503 when RESEND_API_KEY / recipient are unconfigured (never fakes success)', async () => {
+test('POST /api/contact returns 503 with user-friendly message when RESEND_API_KEY / recipient are unconfigured (never fakes success or exposes env names)', async () => {
   const prevKey = process.env.RESEND_API_KEY;
   const prevRecipient = process.env.CONTACT_RECIPIENT_EMAIL;
   delete process.env.RESEND_API_KEY;
@@ -44,15 +44,24 @@ test('POST /api/contact returns 503 when RESEND_API_KEY / recipient are unconfig
       body: JSON.stringify({
         name: 'Nikita Test',
         email: 'visitor@example.com',
+        inquiryType: 'General Inquiry',
         subject: 'Collaboration',
         message: 'Testing that missing Resend config does not fake success.',
         website: '',
       }),
     });
     assert.equal(res.status, 503);
-    const body = (await res.json()) as { ok: boolean; code: string };
+    const body = (await res.json()) as {
+      ok: boolean;
+      code: string;
+      message: string;
+      fallbackAvailable?: boolean;
+    };
     assert.equal(body.ok, false);
-    assert.equal(body.code, 'EMAIL_NOT_CONFIGURED');
+    assert.equal(body.code, 'EMAIL_SERVICE_UNAVAILABLE');
+    assert.equal(body.fallbackAvailable, true);
+    assert.equal(body.message.includes('RESEND_API_KEY'), false);
+    assert.equal(body.message.includes('.env'), false);
   } finally {
     if (prevKey !== undefined) process.env.RESEND_API_KEY = prevKey;
     if (prevRecipient !== undefined) process.env.CONTACT_RECIPIENT_EMAIL = prevRecipient;
@@ -99,7 +108,22 @@ test('POST /api/contact validates email, message length, and honeypot spam trap'
     const badEmailBody = (await badEmailRes.json()) as { code: string };
     assert.equal(badEmailBody.code, 'INVALID_EMAIL');
 
-    // Invalid inquiry type rejected
+    // Invalid or empty inquiry type rejected
+    const emptyInquiryRes = await fetch(`${baseUrl}/api/contact`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'Aarav',
+        email: 'aarav@example.com',
+        subject: 'Inquiry',
+        inquiryType: '',
+        message: 'Valid length message body here.',
+      }),
+    });
+    assert.equal(emptyInquiryRes.status, 400);
+    const emptyInquiryBody = (await emptyInquiryRes.json()) as { code: string };
+    assert.equal(emptyInquiryBody.code, 'INVALID_INQUIRY_TYPE');
+
     const badInquiryRes = await fetch(`${baseUrl}/api/contact`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

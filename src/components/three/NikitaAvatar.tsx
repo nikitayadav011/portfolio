@@ -92,15 +92,21 @@ export function NikitaAvatar({
     scene.environment = envTarget.texture;
     scene.environmentIntensity = 0.65;
 
-    const camera = new THREE.PerspectiveCamera(
-      35,
-      (host.clientWidth || 500) / (host.clientHeight || 640),
-      0.1,
-      50
-    );
-    camera.position.set(0, 1.4, 4.95);
+    const applyResponsiveCameraFraming = (w: number, h: number) => {
+      const aspect = w / Math.max(1, h);
+      const isNarrow = w < 420 || aspect < 0.72;
+      camera.aspect = aspect;
+      camera.fov = isNarrow ? 37 : 35;
+      camera.position.set(0, isNarrow ? 1.42 : 1.4, isNarrow ? 5.35 : 4.9);
+      camera.updateProjectionMatrix();
+    };
 
-    const hemiLight = new THREE.HemisphereLight('#eef5ff', '#091532', 0.9);
+    const initialW = host.clientWidth || 500;
+    const initialH = host.clientHeight || 640;
+    const camera = new THREE.PerspectiveCamera(35, initialW / initialH, 0.1, 50);
+    applyResponsiveCameraFraming(initialW, initialH);
+
+    const hemiLight = new THREE.HemisphereLight('#f8fafc', '#030614', 0.92);
     scene.add(hemiLight);
 
     // Neutral warm key light preserves original skin tone & textures accurately
@@ -117,15 +123,15 @@ export function NikitaAvatar({
     keyLight.shadow.camera.bottom = -1;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight('#8ab8ff', 0.68);
+    const fillLight = new THREE.DirectionalLight('#8b5cf6', 0.62);
     fillLight.position.set(-3.2, 2.2, 2.0);
     scene.add(fillLight);
 
-    const cosmicRim = new THREE.SpotLight('#6bb8ff', 16, 11, Math.PI * 0.36, 0.65);
+    const cosmicRim = new THREE.SpotLight('#22d3ee', 18, 12, Math.PI * 0.36, 0.65);
     cosmicRim.position.set(-2.4, 2.9, -2.5);
     scene.add(cosmicRim);
 
-    // Subtle glowing cosmic ring plinth under avatar
+    // Subtle electric-cyan + violet orbital plinth under avatar
     const plinthGroup = new THREE.Group();
     const shadowGeo = new THREE.CircleGeometry(1.65, 48);
     const shadowMat = new THREE.ShadowMaterial({ opacity: 0.42 });
@@ -135,18 +141,18 @@ export function NikitaAvatar({
 
     const ringGeo = new THREE.RingGeometry(1.02, 1.055, 64);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: '#6bb8ff',
+      color: '#22d3ee',
       side: THREE.DoubleSide,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.78,
     });
     const plinthRing = new THREE.Mesh(ringGeo, ringMat);
     plinthRing.rotation.x = -Math.PI / 2;
     plinthRing.position.y = 0.004;
 
-    const outerRingGeo = new THREE.RingGeometry(1.38, 1.395, 64);
+    const outerRingGeo = new THREE.RingGeometry(1.38, 1.4, 64);
     const outerRingMat = new THREE.MeshBasicMaterial({
-      color: '#2d5399',
+      color: '#8b5cf6',
       side: THREE.DoubleSide,
       transparent: true,
       opacity: 0.52,
@@ -221,8 +227,7 @@ export function NikitaAvatar({
         if (!host) return;
         const w = host.clientWidth || 500;
         const h = host.clientHeight || 640;
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
+        applyResponsiveCameraFraming(w, h);
         renderer.setSize(w, h);
       });
     };
@@ -254,6 +259,7 @@ export function NikitaAvatar({
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerup', onPointerUp, { passive: true });
+    window.addEventListener('pointercancel', onPointerUp, { passive: true });
 
     let smoothYaw = dragRef.current.targetYaw;
     let smoothPitch = dragRef.current.targetPitch;
@@ -302,6 +308,7 @@ export function NikitaAvatar({
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
       observer.disconnect();
       resizeObserver.disconnect();
 
@@ -376,7 +383,7 @@ export function NikitaAvatar({
             <div className="font-mono" style={{ color: 'var(--cyan)', fontSize: '0.68rem' }}>
               3D ASSET DIAGNOSTIC
             </div>
-            <p style={{ margin: '0.45rem 0 0', fontSize: '0.88rem', color: 'var(--starlight)' }}>
+            <p style={{ margin: '0.45rem 0 0', fontSize: '0.88rem', color: 'var(--white)' }}>
               {errorReason}
             </p>
           </div>

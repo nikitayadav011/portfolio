@@ -34,7 +34,6 @@ export function SpatialHud({
 
   const currentMeta =
     worldConfig.chapters.find((c) => c.id === activeChapter) ?? worldConfig.chapters[0];
-  const topNavChapters = worldConfig.chapters.filter((c) => c.showInTopNav);
   const depthPct = String(Math.round(scrollProgress * 100)).padStart(3, '0');
 
   useEffect(() => {
@@ -50,6 +49,15 @@ export function SpatialHud({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
   }, [menuOpen]);
 
   const handleAnchorClick = (
@@ -76,12 +84,12 @@ export function SpatialHud({
           className="hud-brand"
           onClick={(e) => handleAnchorClick(e, 'home')}
           data-cursor="HOME"
-          aria-label="Return to Home scene"
+          aria-label="Return to Home section"
         >
           <span className="hud-emblem" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="9" stroke="#6BB8FF" strokeWidth="1.4" />
-              <polygon points="12,5 18,12 12,19 6,12" fill="#EEF5FF" fillOpacity="0.85" />
+              <circle cx="12" cy="12" r="9" stroke="#22D3EE" strokeWidth="1.5" />
+              <polygon points="12,5 18,12 12,19 6,12" fill="#8B5CF6" fillOpacity="0.9" />
             </svg>
           </span>
           <span className="hud-brand-text">
@@ -91,15 +99,15 @@ export function SpatialHud({
         </a>
 
         <nav className="hud-quick-nav" aria-label="Primary Section Navigation">
-          {topNavChapters.map((chapter, idx) => (
+          {worldConfig.chapters.map((chapter) => (
             <a
               key={chapter.id}
               href={`#${chapter.id}`}
               className={`hud-quick-link ${activeChapter === chapter.id ? 'is-active' : ''}`}
               onClick={(e) => handleAnchorClick(e, chapter.id)}
-              data-cursor={`0${idx + 1}`}
+              data-cursor={chapter.number}
             >
-              <span className="hud-quick-link-num">0{idx + 1}</span>
+              <span className="hud-quick-link-num">{chapter.number}</span>
               <span>{chapter.navLabel}</span>
             </a>
           ))}
@@ -125,29 +133,17 @@ export function SpatialHud({
           <button
             type="button"
             className="hud-icon-btn"
-            onClick={() => setMenuOpen(true)}
+            onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
-            aria-label="Open Fullscreen Navigation Menu"
+            aria-controls="hud-drawer"
+            aria-label={menuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
             data-cursor="MENU"
           >
-            <Menu size={13} />
-            <span>Menu</span>
+            {menuOpen ? <X size={14} /> : <Menu size={14} />}
+            <span>{menuOpen ? 'Close' : 'Menu'}</span>
           </button>
         </div>
       </header>
-
-      <nav className="hud-mobile-dock" aria-label="Mobile Section Anchors">
-        {topNavChapters.map((chapter) => (
-          <a
-            key={chapter.id}
-            href={`#${chapter.id}`}
-            className={`hud-quick-link ${activeChapter === chapter.id ? 'is-active' : ''}`}
-            onClick={(e) => handleAnchorClick(e, chapter.id)}
-          >
-            {chapter.navLabel}
-          </a>
-        ))}
-      </nav>
 
       <aside className="spatial-rail" aria-label="Scene scroll progress">
         {worldConfig.chapters.map((chapter) => (
@@ -169,24 +165,16 @@ export function SpatialHud({
 
       {menuOpen ? (
         <div
+          id="hud-drawer"
           className="index-overlay"
           role="dialog"
           aria-modal="true"
-          aria-label="Fullscreen Cosmic Scene Index"
+          aria-label="Fullscreen Navigation Index"
         >
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              maxWidth: 1180,
-              width: '100%',
-              margin: '0 auto',
-            }}
-          >
-            <div className="font-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.18em' }}>
-              <span style={{ color: 'var(--cyan)' }}>COSMOS INDEX // </span>
-              <span>{worldConfig.brand.fullName}</span>
+          <div className="index-overlay-top">
+            <div className="font-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.16em' }}>
+              <span style={{ color: 'var(--cyan)' }}>NAVIGATION // </span>
+              <span style={{ color: 'var(--white)' }}>{worldConfig.brand.fullName}</span>
             </div>
             <button
               type="button"
@@ -224,22 +212,8 @@ export function SpatialHud({
             })}
           </nav>
 
-          <div
-            className="font-mono"
-            style={{
-              maxWidth: 1180,
-              width: '100%',
-              margin: '0 auto',
-              fontSize: '0.68rem',
-              letterSpacing: '0.14em',
-              color: 'var(--text-muted)',
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'space-between',
-              gap: '0.75rem',
-            }}
-          >
-            <span>{worldConfig.brand.tagline}</span>
+          <div className="index-overlay-footer">
+            <span>{worldConfig.brand.motto}</span>
             <span>JPR {istTime} IST // {worldConfig.connect.emailAddress}</span>
           </div>
         </div>

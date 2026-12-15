@@ -71,6 +71,7 @@ export function createContactApp(options: CreateContactAppOptions = {}) {
         ok: false,
         code: result.code,
         message: result.message,
+        fallbackAvailable: result.fallbackAvailable ?? false,
       });
       return;
     }

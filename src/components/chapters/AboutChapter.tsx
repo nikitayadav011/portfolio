@@ -11,39 +11,53 @@ export function AboutChapter() {
       id="about"
       data-chapter="about"
       className="chapter-section"
-      aria-label="02 About Scene"
+      aria-label="02 About Nikita Yadav"
     >
       <div className="chapter-inner">
         <div className="section-meta-bar">
-          <span className="section-meta-index">02 // ABOUT OBSERVATORY</span>
+          <span className="section-meta-index">02 // ABOUT</span>
           <span>IDENTITY &amp; ACADEMIC FOUNDATIONS</span>
         </div>
 
         <div className={`about-grid ${hasSecondary ? '' : 'is-single'}`}>
-          <div className="hud-curve-panel about-hud-card reveal-item">
+          <div className="tech-panel about-hud-card reveal-item">
             <div
               className="font-mono"
               style={{
                 fontSize: '0.68rem',
-                letterSpacing: '0.2em',
+                letterSpacing: '0.18em',
                 color: 'var(--cyan)',
                 marginBottom: '0.6rem',
               }}
             >
-              {profile.roleTitle.toUpperCase()}
+              {profile.displayName} // {profile.roleTitle.toUpperCase()}
             </div>
 
-            <h2 className="editorial-heading">{profile.fullName.toUpperCase()}</h2>
+            <h2 className="editorial-heading">
+              {profile.fullName.toUpperCase()} <em>// Profile.</em>
+            </h2>
 
-            <p className="about-quote">&ldquo;{profile.quote}&rdquo;</p>
+            <p className="about-quote">&ldquo;{profile.tagline}&rdquo;</p>
+
+            <p
+              style={{
+                marginTop: '1.25rem',
+                marginBottom: 0,
+                color: 'var(--white)',
+                fontSize: '0.98rem',
+                lineHeight: 1.7,
+              }}
+            >
+              {profile.aboutText}
+            </p>
 
             <div className="about-meta-ledger">
               <div className="about-meta-row">
-                <span className="about-meta-key">Degree</span>
+                <span className="about-meta-key">Education</span>
                 <span className="about-meta-val">{profile.education}</span>
               </div>
               <div className="about-meta-row">
-                <span className="about-meta-key">Institution</span>
+                <span className="about-meta-key">College</span>
                 <span className="about-meta-val">{profile.college}</span>
               </div>
               <div className="about-meta-row">
@@ -56,24 +70,18 @@ export function AboutChapter() {
               </div>
             </div>
 
-            <div style={{ marginTop: '1.5rem', display: 'grid', gap: '0.85rem' }}>
-              {profile.aboutParagraphs.map((paragraph, index) => (
-                <p
-                  key={index}
-                  style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.95rem' }}
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
+            <p className="about-secondary-note">{profile.secondaryInterestsNote}</p>
           </div>
 
           {hasSecondary ? (
-            <div className="reveal-item parallax-stage" style={{ justifySelf: 'end', width: '100%' }}>
+            <div
+              className="reveal-item parallax-stage"
+              style={{ justifySelf: 'end', width: '100%' }}
+            >
               <ModularPortrait
                 slot={profile.media.secondaryPortrait}
                 variant="editorial"
-                metaRight="GRADUATED 2025"
+                metaRight={`BCA AI · ${profile.graduationYear}`}
               />
             </div>
           ) : null}

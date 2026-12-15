@@ -25,12 +25,12 @@ export function SkillsChapter({ activeSkillId, onSelectSkill }: SkillsChapterPro
       id="skills"
       data-chapter="skills"
       className="chapter-section"
-      aria-label="03 Technical Skills Scene"
+      aria-label="03 Technical Skills"
     >
       <div className="chapter-inner">
         <div className="section-meta-bar">
-          <span className="section-meta-index">03 // TECHNICAL SKILLS MATRIX</span>
-          <span>CORE CAPABILITIES &amp; INTERACTIVE SYSTEM</span>
+          <span className="section-meta-index">03 // TECHNICAL SKILLS</span>
+          <span>INTERACTIVE CONSTELLATION &amp; CODE SYSTEM</span>
         </div>
 
         <h2 className="editorial-heading reveal-item" style={{ maxWidth: 960 }}>
@@ -38,10 +38,10 @@ export function SkillsChapter({ activeSkillId, onSelectSkill }: SkillsChapterPro
         </h2>
 
         <div className="skills-cosmic-grid">
-          <div className="hud-curve-panel skills-orbit-stage reveal-item">
+          <div className="tech-panel skills-orbit-stage reveal-item">
             <svg
               viewBox="0 0 380 380"
-              style={{ width: '100%', maxWidth: 360, height: 'auto' }}
+              style={{ width: '100%', maxWidth: 340, height: 'auto' }}
               role="img"
               aria-label="Interactive 7-skill neural constellation"
             >
@@ -50,15 +50,15 @@ export function SkillsChapter({ activeSkillId, onSelectSkill }: SkillsChapterPro
                 cy={center}
                 r={radius}
                 fill="none"
-                stroke="rgba(107,184,255,0.22)"
+                stroke="rgba(34, 211, 238, 0.24)"
                 strokeDasharray="4 6"
               />
               <circle
                 cx={center}
                 cy={center}
-                r={64}
-                fill="rgba(10, 26, 62, 0.72)"
-                stroke="rgba(107,184,255,0.45)"
+                r={60}
+                fill="rgba(6, 11, 30, 0.85)"
+                stroke="rgba(139, 92, 246, 0.55)"
               />
 
               {coords.map((node) =>
@@ -74,7 +74,7 @@ export function SkillsChapter({ activeSkillId, onSelectSkill }: SkillsChapterPro
                       y1={node.y}
                       x2={target.x}
                       y2={target.y}
-                      stroke={highlighted ? '#6bb8ff' : 'rgba(107,184,255,0.16)'}
+                      stroke={highlighted ? '#22d3ee' : 'rgba(139, 92, 246, 0.22)'}
                       strokeWidth={highlighted ? 1.8 : 1}
                     />
                   );
@@ -85,23 +85,23 @@ export function SkillsChapter({ activeSkillId, onSelectSkill }: SkillsChapterPro
                 x={center}
                 y={center - 5}
                 textAnchor="middle"
-                fill="#eef5ff"
+                fill="#f8fafc"
                 fontSize="11"
                 fontFamily="var(--font-mono)"
                 letterSpacing="2"
               >
-                NIKITA
+                NIKKSS
               </text>
               <text
                 x={center}
                 y={center + 14}
                 textAnchor="middle"
-                fill="#6bb8ff"
-                fontSize="9"
+                fill="#22d3ee"
+                fontSize="8.5"
                 fontFamily="var(--font-mono)"
                 letterSpacing="2"
               >
-                CAPABILITY
+                TECH ORBIT
               </text>
 
               {coords.map((node) => {
@@ -116,16 +116,16 @@ export function SkillsChapter({ activeSkillId, onSelectSkill }: SkillsChapterPro
                     <circle
                       cx={node.x}
                       cy={node.y}
-                      r={isSelected ? 20 : 14}
-                      fill={isSelected ? 'rgba(107,184,255,0.34)' : 'rgba(6, 17, 40, 0.92)'}
-                      stroke={isSelected ? '#eef5ff' : '#6bb8ff'}
-                      strokeWidth={isSelected ? 2 : 1.2}
+                      r={isSelected ? 21 : 15}
+                      fill={isSelected ? 'rgba(34, 211, 238, 0.26)' : 'rgba(6, 11, 30, 0.94)'}
+                      stroke={isSelected ? '#22d3ee' : '#8b5cf6'}
+                      strokeWidth={isSelected ? 2 : 1.25}
                     />
                     <text
                       x={node.x}
                       y={node.y + 3.5}
                       textAnchor="middle"
-                      fill={isSelected ? '#eef5ff' : '#9ad4ff'}
+                      fill={isSelected ? '#f8fafc' : '#a78bfa'}
                       fontSize="9"
                       fontFamily="var(--font-mono)"
                     >
@@ -148,7 +148,7 @@ export function SkillsChapter({ activeSkillId, onSelectSkill }: SkillsChapterPro
                 className="font-mono"
                 style={{
                   fontSize: '0.64rem',
-                  letterSpacing: '0.16em',
+                  letterSpacing: '0.15em',
                   color: 'var(--cyan)',
                 }}
               >
@@ -157,13 +157,17 @@ export function SkillsChapter({ activeSkillId, onSelectSkill }: SkillsChapterPro
               </div>
               <div
                 className="font-display"
-                style={{ fontSize: '1.45rem', marginTop: '0.25rem', color: 'var(--starlight)' }}
+                style={{ fontSize: '1.42rem', marginTop: '0.28rem', color: 'var(--white)' }}
               >
                 {activeSkill.name}
               </div>
               <p style={{ margin: '0.4rem 0 0', color: 'var(--text-muted)', fontSize: '0.94rem' }}>
                 {activeSkill.focus}
               </p>
+
+              <pre className="skill-terminal-preview" aria-label="Skill syntax sample">
+                <code>{activeSkill.codePreview}</code>
+              </pre>
             </div>
           </div>
 
@@ -183,7 +187,7 @@ export function SkillsChapter({ activeSkillId, onSelectSkill }: SkillsChapterPro
                 >
                   <span
                     className="font-mono"
-                    style={{ fontSize: '0.76rem', color: 'var(--cyan)', letterSpacing: '0.16em' }}
+                    style={{ fontSize: '0.76rem', color: 'var(--cyan)', letterSpacing: '0.14em' }}
                   >
                     {skill.number}
                   </span>
@@ -191,15 +195,20 @@ export function SkillsChapter({ activeSkillId, onSelectSkill }: SkillsChapterPro
                   <div>
                     <div
                       className="font-display"
-                      style={{ fontSize: 'clamp(1.05rem, 1.8vw, 1.35rem)', fontWeight: 700 }}
+                      style={{ fontSize: 'clamp(1.02rem, 1.8vw, 1.32rem)', fontWeight: 700 }}
                     >
                       {skill.name}
                     </div>
                     <div
                       className="font-mono"
-                      style={{ fontSize: '0.6rem', color: 'var(--text-muted)', marginTop: '0.18rem' }}
+                      style={{
+                        fontSize: '0.6rem',
+                        color: 'var(--text-muted)',
+                        marginTop: '0.18rem',
+                      }}
                     >
-                      {skill.levelLabel ?? skill.category}
+                      {skill.category}
+                      {skill.levelLabel ? ` · ${skill.levelLabel}` : ''}
                     </div>
                   </div>
 

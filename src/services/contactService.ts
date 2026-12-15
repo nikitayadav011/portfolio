@@ -5,6 +5,7 @@ export interface ContactApiResponse {
   ok: boolean;
   message: string;
   code?: string;
+  fallbackAvailable?: boolean;
 }
 
 /**
@@ -34,9 +35,13 @@ export async function submitContactInquiry(
     return {
       ok: false,
       code: data.code,
+      fallbackAvailable:
+        typeof data.fallbackAvailable === 'boolean'
+          ? data.fallbackAvailable
+          : response.status >= 500,
       message:
         data.message ||
-        `Transmission failed (HTTP ${response.status}). Please verify backend configuration or reach out via social channels.`,
+        'Direct web delivery is temporarily unavailable. Please try again or use your email app below.',
     };
   }
 

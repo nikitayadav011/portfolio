@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" fill="none">
   <defs>
-    <radialGradient id="g1" cx="50%" cy="46%" r="55%">
-      <stop offset="0%" stop-color="#2D5399" stop-opacity="0.52"/>
-      <stop offset="62%" stop-color="#06122B" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#030816" stop-opacity="1"/>
+    <radialGradient id="m1" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.28"/>
+      <stop offset="52%" stop-color="#081330" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#030614" stop-opacity="1"/>
     </radialGradient>
   </defs>
-  <rect width="1440" height="820" fill="url(#g1)"/>
-  <g stroke="#6BB8FF" stroke-opacity="0.16" stroke-width="1">
+  <rect width="1440" height="820" fill="url(#m1)"/>
+  <g stroke="#22D3EE" stroke-opacity="0.16" stroke-width="1">
     <line x1="0" y1="205" x2="1440" y2="205"/>
     <line x1="0" y1="410" x2="1440" y2="410"/>
     <line x1="0" y1="615" x2="1440" y2="615"/>
@@ -15,9 +15,9 @@
     <line x1="720" y1="0" x2="720" y2="820"/>
     <line x1="1080" y1="0" x2="1080" y2="820"/>
   </g>
-  <ellipse cx="720" cy="400" rx="235" ry="310" fill="#081736" fill-opacity="0.65" stroke="#6BB8FF" stroke-opacity="0.55" stroke-width="1.5"/>
-  <ellipse cx="720" cy="400" rx="195" ry="268" stroke="#9AD4FF" stroke-opacity="0.35" stroke-dasharray="6 10" stroke-width="1.2"/>
-  <polygon points="720,255 835,400 720,545 605,400" stroke="#EEF5FF" stroke-opacity="0.55" stroke-width="1.2"/>
-  <circle cx="720" cy="400" r="14" fill="#6BB8FF"/>
-  <text x="720" y="758" text-anchor="middle" fill="#93AED4" font-family="monospace" font-size="15" letter-spacing="4">01 // GLAMIFY MIRROR ME — IMMERSIVE AR &amp; 3D VIRTUAL TRY-ON</text>
+  <ellipse cx="720" cy="400" rx="235" ry="310" fill="#060E24" fill-opacity="0.72" stroke="#22D3EE" stroke-opacity="0.65" stroke-width="1.5"/>
+  <ellipse cx="720" cy="400" rx="195" ry="268" stroke="#A78BFA" stroke-opacity="0.45" stroke-dasharray="6 10" stroke-width="1.2"/>
+  <polygon points="720,255 835,400 720,545 605,400" stroke="#F8FAFC" stroke-opacity="0.55" stroke-width="1.2"/>
+  <circle cx="720" cy="400" r="14" fill="#22D3EE"/>
+  <text x="720" y="758" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="15" letter-spacing="4">01 // GLAMIFY MIRROR ME — IMMERSIVE AR &amp; 3D VIRTUAL TRY-ON</text>
 </svg>

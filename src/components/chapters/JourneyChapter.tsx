@@ -28,7 +28,7 @@ export function JourneyChapter() {
                   style={{
                     fontSize: '0.64rem',
                     letterSpacing: '0.18em',
-                    color: 'var(--text-dim)',
+                    color: 'var(--violet-soft)',
                     marginBottom: '0.65rem',
                   }}
                 >
@@ -40,9 +40,9 @@ export function JourneyChapter() {
                 <h3
                   style={{
                     margin: '1rem 0 0.25rem',
-                    fontSize: '1.18rem',
+                    fontSize: '1.22rem',
                     fontWeight: 600,
-                    color: 'var(--starlight)',
+                    color: 'var(--white)',
                   }}
                 >
                   {milestone.label}
@@ -55,14 +55,14 @@ export function JourneyChapter() {
                       fontSize: '0.7rem',
                       letterSpacing: '0.1em',
                       color: 'var(--cyan)',
-                      marginBottom: '0.65rem',
+                      marginBottom: '0.7rem',
                     }}
                   >
                     {milestone.institution}
                   </div>
                 ) : null}
 
-                <p style={{ margin: 0, fontSize: '0.94rem', color: 'var(--text-muted)' }}>
+                <p style={{ margin: 0, fontSize: '0.95rem', color: 'var(--text-muted)' }}>
                   {milestone.summary}
                 </p>
               </article>

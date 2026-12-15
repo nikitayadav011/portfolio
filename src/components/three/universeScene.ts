@@ -50,171 +50,174 @@ export function createUniverseScene(
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 1.75));
   renderer.setSize(width, height);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.1;
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#030816');
-  scene.fog = new THREE.FogExp2('#030816', 0.015);
+  scene.background = new THREE.Color('#030614');
+  scene.fog = new THREE.FogExp2('#030614', 0.0145);
 
-  const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 280);
+  const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 260);
 
-  // Atmospheric Deep-Blue & Cyan Cosmic Lighting
-  const ambientLight = new THREE.AmbientLight('#4f7bc8', 0.75);
+  // Midnight Navy + Electric Cyan + Subtle Violet Atmospheric Lighting
+  const ambientLight = new THREE.AmbientLight('#8b5cf6', 0.55);
   scene.add(ambientLight);
 
-  const keyLight = new THREE.DirectionalLight('#eef5ff', 1.4);
+  const keyLight = new THREE.DirectionalLight('#f8fafc', 1.35);
   keyLight.position.set(10, 16, 12);
   scene.add(keyLight);
 
-  const cosmicPoint = new THREE.PointLight('#6bb8ff', 48, 70, 1.5);
-  cosmicPoint.position.set(0, 4, 2);
-  scene.add(cosmicPoint);
+  const cyanPoint = new THREE.PointLight('#22d3ee', 46, 75, 1.45);
+  cyanPoint.position.set(0, 4, 2);
+  scene.add(cyanPoint);
 
-  const deepPoint = new THREE.PointLight('#2d5399', 58, 95, 1.4);
-  deepPoint.position.set(-4, 6, -90);
-  scene.add(deepPoint);
+  const violetPoint = new THREE.PointLight('#8b5cf6', 44, 85, 1.45);
+  violetPoint.position.set(-5, 5, -75);
+  scene.add(violetPoint);
 
   // Shared Materials
-  const cobaltMetalMat = new THREE.MeshStandardMaterial({
-    color: '#0c1c40',
+  const darkMetalMat = new THREE.MeshStandardMaterial({
+    color: '#09112b',
     metalness: 0.78,
-    roughness: 0.28,
+    roughness: 0.26,
   });
 
   const cyanGlowMat = new THREE.MeshBasicMaterial({
-    color: '#6bb8ff',
+    color: '#22d3ee',
     transparent: true,
-    opacity: 0.55,
+    opacity: 0.52,
   });
 
-  const cyanWireMat = new THREE.MeshBasicMaterial({
-    color: '#6bb8ff',
+  const violetWireMat = new THREE.MeshBasicMaterial({
+    color: '#8b5cf6',
     wireframe: true,
     transparent: true,
-    opacity: 0.14,
+    opacity: 0.18,
   });
 
-  const starlightMat = new THREE.MeshBasicMaterial({
-    color: '#a8d8ff',
+  const violetLineMat = new THREE.MeshBasicMaterial({
+    color: '#a78bfa',
     transparent: true,
-    opacity: 0.42,
+    opacity: 0.36,
   });
 
   const disposables: Array<{ dispose: () => void }> = [
-    cobaltMetalMat,
+    darkMetalMat,
     cyanGlowMat,
-    cyanWireMat,
-    starlightMat,
+    violetWireMat,
+    violetLineMat,
   ];
 
   // ---------------------------------------------------------------------------
-  // LAYER 1 & 2: Deep Blue Cosmic Starfield & Nebula Dust (z = +24 to -190)
+  // LAYER 1 & 2: Midnight Navy Starfield & Violet-Cyan Nebula (z = +22 to -168)
   // ---------------------------------------------------------------------------
-  const starCount = isMobile ? 550 : 1350;
+  const starCount = isMobile ? 480 : 1200;
   const starPos = new Float32Array(starCount * 3);
-  for (let i = 0; i < starCount; i++) {
+  for (let i = 0; i < starCount; i += 1) {
     starPos[i * 3] = (Math.random() - 0.5) * 68;
     starPos[i * 3 + 1] = (Math.random() - 0.5) * 38;
-    starPos[i * 3 + 2] = 24 - Math.random() * 215;
+    starPos[i * 3 + 2] = 22 - Math.random() * 190;
   }
   const starGeo = new THREE.BufferGeometry();
   starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-  const starTex = createGlowTexture('rgba(238,245,255,1)', 'rgba(107,184,255,0.45)');
+  const starTex = createGlowTexture('rgba(248,250,252,1)', 'rgba(34,211,238,0.45)');
   const starMat = new THREE.PointsMaterial({
-    size: isMobile ? 0.3 : 0.24,
+    size: isMobile ? 0.28 : 0.22,
     map: starTex,
     transparent: true,
-    opacity: 0.85,
+    opacity: 0.8,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
-    color: '#eef5ff',
+    color: '#f8fafc',
   });
   disposables.push(starGeo, starTex, starMat);
   const starField = new THREE.Points(starGeo, starMat);
   scene.add(starField);
 
-  const nebulaCount = isMobile ? 160 : 420;
+  const nebulaCount = isMobile ? 140 : 340;
   const nebulaPos = new Float32Array(nebulaCount * 3);
-  for (let i = 0; i < nebulaCount; i++) {
-    nebulaPos[i * 3] = (Math.random() - 0.5) * 44;
-    nebulaPos[i * 3 + 1] = (Math.random() - 0.5) * 24;
-    nebulaPos[i * 3 + 2] = 18 - Math.random() * 200;
+  for (let i = 0; i < nebulaCount; i += 1) {
+    nebulaPos[i * 3] = (Math.random() - 0.5) * 46;
+    nebulaPos[i * 3 + 1] = (Math.random() - 0.5) * 26;
+    nebulaPos[i * 3 + 2] = 16 - Math.random() * 180;
   }
   const nebulaGeo = new THREE.BufferGeometry();
   nebulaGeo.setAttribute('position', new THREE.BufferAttribute(nebulaPos, 3));
-  const nebulaTex = createGlowTexture('rgba(107,184,255,0.85)', 'rgba(45,83,153,0.22)');
+  const nebulaTex = createGlowTexture('rgba(139,92,246,0.75)', 'rgba(34,211,238,0.2)');
   const nebulaMat = new THREE.PointsMaterial({
-    size: isMobile ? 1.15 : 1.0,
+    size: isMobile ? 1.1 : 0.95,
     map: nebulaTex,
     transparent: true,
-    opacity: 0.34,
+    opacity: 0.3,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
-    color: '#4f8dff',
+    color: '#8b5cf6',
   });
   disposables.push(nebulaGeo, nebulaTex, nebulaMat);
   const nebulaField = new THREE.Points(nebulaGeo, nebulaMat);
   scene.add(nebulaField);
 
   // ---------------------------------------------------------------------------
-  // SCENE 01: Opening Cosmic Rings (z = -2)
+  // SCENE 01: HOME — Cyan & Violet Orbital Rings + Wireframe Lattice (z = -2)
   // ---------------------------------------------------------------------------
   const portalGroup = new THREE.Group();
   portalGroup.position.set(0, 0.2, -2);
   scene.add(portalGroup);
 
-  const ring1Geo = new THREE.TorusGeometry(6.8, 0.025, 10, 96);
-  const ring2Geo = new THREE.TorusGeometry(5.1, 0.018, 10, 84);
-  disposables.push(ring1Geo, ring2Geo);
+  const ring1Geo = new THREE.TorusGeometry(6.8, 0.022, 10, 96);
+  const ring2Geo = new THREE.TorusGeometry(5.2, 0.016, 10, 84);
+  const latticeGeo = new THREE.OctahedronGeometry(3.3, 1);
+  disposables.push(ring1Geo, ring2Geo, latticeGeo);
+
   const portalRing1 = new THREE.Mesh(ring1Geo, cyanGlowMat);
-  const portalRing2 = new THREE.Mesh(ring2Geo, starlightMat);
-  portalGroup.add(portalRing1, portalRing2);
+  const portalRing2 = new THREE.Mesh(ring2Geo, violetLineMat);
+  const portalLattice = new THREE.Mesh(latticeGeo, violetWireMat);
+  portalLattice.position.set(2.4, -0.3, -2.5);
+  portalGroup.add(portalRing1, portalRing2, portalLattice);
 
   // ---------------------------------------------------------------------------
-  // SCENE 02: About Observatory — Glowing Particle Cloud & Curved HUD Arcs (z = -28)
+  // SCENE 02: ABOUT — Spatial Particle Shell & Telemetry Arcs (z = -28)
   // ---------------------------------------------------------------------------
   const aboutGroup = new THREE.Group();
-  aboutGroup.position.set(-2.5, 0.4, -28);
+  aboutGroup.position.set(-2.4, 0.3, -28);
   scene.add(aboutGroup);
 
-  const haloPointCount = isMobile ? 220 : 480;
+  const haloPointCount = isMobile ? 190 : 420;
   const haloPts = new Float32Array(haloPointCount * 3);
-  for (let i = 0; i < haloPointCount; i++) {
+  for (let i = 0; i < haloPointCount; i += 1) {
     const phi = Math.acos(2 * Math.random() - 1);
     const theta = Math.random() * Math.PI * 2;
-    const r = 2.6 + (Math.random() - 0.5) * 0.9;
+    const r = 2.6 + (Math.random() - 0.5) * 0.85;
     haloPts[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-    haloPts[i * 3 + 1] = r * Math.cos(phi) * 1.15;
+    haloPts[i * 3 + 1] = r * Math.cos(phi) * 1.1;
     haloPts[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
   }
   const haloCloudGeo = new THREE.BufferGeometry();
   haloCloudGeo.setAttribute('position', new THREE.BufferAttribute(haloPts, 3));
   const haloCloudMat = new THREE.PointsMaterial({
-    size: 0.16,
+    size: 0.15,
     map: starTex,
     transparent: true,
-    opacity: 0.65,
+    opacity: 0.6,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
-    color: '#6bb8ff',
+    color: '#22d3ee',
   });
   disposables.push(haloCloudGeo, haloCloudMat);
   const aboutCloud = new THREE.Points(haloCloudGeo, haloCloudMat);
-  aboutGroup.add(aboutCloud);
 
-  const hudArcGeo = new THREE.TorusGeometry(4.4, 0.02, 8, 64, Math.PI * 0.85);
+  const hudArcGeo = new THREE.TorusGeometry(4.3, 0.018, 8, 64, Math.PI * 0.85);
   disposables.push(hudArcGeo);
   const hudArc1 = new THREE.Mesh(hudArcGeo, cyanGlowMat);
-  const hudArc2 = new THREE.Mesh(hudArcGeo, starlightMat);
+  const hudArc2 = new THREE.Mesh(hudArcGeo, violetLineMat);
   hudArc2.rotation.z = Math.PI;
-  aboutGroup.add(hudArc1, hudArc2);
+  aboutGroup.add(aboutCloud, hudArc1, hudArc2);
 
   // ---------------------------------------------------------------------------
-  // SCENE 03: Technical Skills — 7-Node Interactive Orbit Sphere (z = -56)
+  // SCENE 03: SKILLS — 7-Node Interactive Orbit & Neural Links (z = -58)
   // ---------------------------------------------------------------------------
   const skillsGroup = new THREE.Group();
-  skillsGroup.position.set(0, 0.2, -56);
+  skillsGroup.position.set(0, 0.2, -58);
   scene.add(skillsGroup);
 
   const skillSphereGeo = new THREE.IcosahedronGeometry(0.36, 1);
@@ -222,7 +225,7 @@ export function createUniverseScene(
   disposables.push(skillSphereGeo, skillRingGeo);
 
   const skillMeshes = new Map<string, { mesh: THREE.Mesh; halo: THREE.Mesh; basePos: THREE.Vector3 }>();
-  const orbitR = 4.5;
+  const orbitR = 4.6;
 
   worldConfig.skills.forEach((skill) => {
     const rad = (skill.orbitAngle * Math.PI) / 180;
@@ -232,11 +235,11 @@ export function createUniverseScene(
       Math.sin(rad) * orbitR * skill.orbitRadius
     );
     const mat = new THREE.MeshStandardMaterial({
-      color: '#1e4280',
-      emissive: '#2d5399',
-      emissiveIntensity: 0.75,
-      metalness: 0.4,
-      roughness: 0.25,
+      color: '#12224d',
+      emissive: '#8b5cf6',
+      emissiveIntensity: 0.65,
+      metalness: 0.45,
+      roughness: 0.24,
     });
     disposables.push(mat);
 
@@ -244,7 +247,7 @@ export function createUniverseScene(
     mesh.position.copy(pos);
 
     const haloMat = new THREE.MeshBasicMaterial({
-      color: '#6bb8ff',
+      color: '#22d3ee',
       side: THREE.DoubleSide,
       transparent: true,
       opacity: 0.48,
@@ -271,7 +274,7 @@ export function createUniverseScene(
   const connGeo = new THREE.BufferGeometry();
   connGeo.setAttribute('position', new THREE.Float32BufferAttribute(connPositions, 3));
   const connMat = new THREE.LineBasicMaterial({
-    color: '#6bb8ff',
+    color: '#22d3ee',
     transparent: true,
     opacity: 0.34,
   });
@@ -279,28 +282,28 @@ export function createUniverseScene(
   skillsGroup.add(new THREE.LineSegments(connGeo, connMat));
 
   // ---------------------------------------------------------------------------
-  // SCENE 04: Projects — Glowing Perspective Horizon Grid & Holographic Slabs (z = -90)
+  // SCENE 04: PROJECTS — Cyan Perspective Horizon Grid & Hologram Slabs (z = -90)
   // ---------------------------------------------------------------------------
-  const perspectiveGrid = new THREE.GridHelper(110, 44, '#6bb8ff', '#1a3569');
-  perspectiveGrid.position.set(0, -3.6, -90);
+  const perspectiveGrid = new THREE.GridHelper(110, 44, '#22d3ee', '#151f45');
+  perspectiveGrid.position.set(0, -3.5, -90);
   if (Array.isArray(perspectiveGrid.material)) {
     perspectiveGrid.material.forEach((m) => {
       m.transparent = true;
-      m.opacity = 0.55;
+      m.opacity = 0.52;
       disposables.push(m);
     });
   } else {
     perspectiveGrid.material.transparent = true;
-    perspectiveGrid.material.opacity = 0.55;
+    perspectiveGrid.material.opacity = 0.52;
     disposables.push(perspectiveGrid.material);
   }
   disposables.push(perspectiveGrid.geometry);
   scene.add(perspectiveGrid);
 
-  const slabGeo = new THREE.BoxGeometry(2.6, 3.8, 0.08);
+  const slabGeo = new THREE.BoxGeometry(2.5, 3.6, 0.08);
   disposables.push(slabGeo);
   const projectSlabs = [-82, -90, -98].map((z, idx) => {
-    const slab = new THREE.Mesh(slabGeo, idx === 1 ? cyanWireMat : cobaltMetalMat);
+    const slab = new THREE.Mesh(slabGeo, idx === 1 ? violetWireMat : darkMetalMat);
     slab.position.set(idx % 2 === 0 ? -4.8 : 4.8, 0.4, z);
     slab.rotation.y = idx % 2 === 0 ? 0.32 : -0.32;
     scene.add(slab);
@@ -308,93 +311,93 @@ export function createUniverseScene(
   });
 
   // ---------------------------------------------------------------------------
-  // SCENE 05 & 06: Journey Chrono Gates (z = -118 to -138)
+  // SCENE 05: JOURNEY — Chrono Alignment Gates (z = -116 to -130)
   // ---------------------------------------------------------------------------
-  const gateGeo = new THREE.TorusGeometry(4.6, 0.03, 8, 72);
+  const gateGeo = new THREE.TorusGeometry(4.5, 0.024, 8, 72);
   disposables.push(gateGeo);
-  const gates = [-116, -126, -136].map((z, idx) => {
-    const gate = new THREE.Mesh(gateGeo, idx === 1 ? cyanGlowMat : starlightMat);
+  const gates = [-116, -124, -132].map((z, idx) => {
+    const gate = new THREE.Mesh(gateGeo, idx === 1 ? cyanGlowMat : violetLineMat);
     gate.position.set(0, 0.2, z);
     scene.add(gate);
     return gate;
   });
 
   // ---------------------------------------------------------------------------
-  // SCENE 07: Contact — Converging Strands of Light into Central Column (z = -164)
+  // SCENE 06: CONTACT — Converging Cyan & Violet Strands into Light Core (z = -152)
   // ---------------------------------------------------------------------------
   const contactGroup = new THREE.Group();
-  contactGroup.position.set(0, 0.2, -164);
+  contactGroup.position.set(0, 0.2, -152);
   scene.add(contactGroup);
 
-  const columnGeo = new THREE.CylinderGeometry(0.18, 0.18, 18, 16);
+  const columnGeo = new THREE.CylinderGeometry(0.16, 0.16, 17, 16);
   const columnMat = new THREE.MeshBasicMaterial({
-    color: '#6bb8ff',
+    color: '#22d3ee',
     transparent: true,
-    opacity: 0.42,
+    opacity: 0.4,
   });
   disposables.push(columnGeo, columnMat);
   const lightColumn = new THREE.Mesh(columnGeo, columnMat);
   contactGroup.add(lightColumn);
 
   const strandCount = 16;
-  const strandCurves: THREE.Line[] = [];
-  const strandMat = new THREE.LineBasicMaterial({
-    color: '#6bb8ff',
+  const cyanStrandMat = new THREE.LineBasicMaterial({
+    color: '#22d3ee',
     transparent: true,
-    opacity: 0.48,
+    opacity: 0.46,
   });
-  disposables.push(strandMat);
+  const violetStrandMat = new THREE.LineBasicMaterial({
+    color: '#8b5cf6',
+    transparent: true,
+    opacity: 0.42,
+  });
+  disposables.push(cyanStrandMat, violetStrandMat);
 
-  for (let i = 0; i < strandCount; i++) {
+  for (let i = 0; i < strandCount; i += 1) {
     const angle = (i / strandCount) * Math.PI * 2;
-    const rOuter = 9.5;
+    const rOuter = 9.2;
     const ySign = i % 2 === 0 ? 1 : -1;
     const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(Math.cos(angle) * rOuter, ySign * 5.2, Math.sin(angle) * rOuter),
-      new THREE.Vector3(Math.cos(angle + 0.35) * 3.8, ySign * 2.2, Math.sin(angle + 0.35) * 3.8),
-      new THREE.Vector3(Math.cos(angle + 0.7) * 0.3, ySign * 0.4, Math.sin(angle + 0.7) * 0.3),
+      new THREE.Vector3(Math.cos(angle) * rOuter, ySign * 5.0, Math.sin(angle) * rOuter),
+      new THREE.Vector3(Math.cos(angle + 0.35) * 3.8, ySign * 2.1, Math.sin(angle + 0.35) * 3.8),
+      new THREE.Vector3(Math.cos(angle + 0.7) * 0.28, ySign * 0.4, Math.sin(angle + 0.7) * 0.28),
     ]);
-    const strandGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(36));
+    const strandGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(32));
     disposables.push(strandGeo);
-    const line = new THREE.Line(strandGeo, strandMat);
+    const line = new THREE.Line(strandGeo, i % 3 === 0 ? violetStrandMat : cyanStrandMat);
     contactGroup.add(line);
-    strandCurves.push(line);
   }
 
   // ---------------------------------------------------------------------------
-  // Continuous Camera Fly-Through Spline (01 Home -> 07 Contact)
+  // Continuous Camera Fly-Through Spline (01 Home -> 06 Contact)
   // ---------------------------------------------------------------------------
   const camCurve = new THREE.CatmullRomCurve3([
     new THREE.Vector3(0, 0.5, 13.5), // 01 Home
-    new THREE.Vector3(2.8, 0.8, -16), // 02 About
-    new THREE.Vector3(-0.8, 1.2, -45), // 03 Skills
-    new THREE.Vector3(-1.8, 1.1, -76), // 04 Projects Grid
-    new THREE.Vector3(1.2, 0.7, -108), // 05 Journey
-    new THREE.Vector3(-1.0, 0.6, -134), // 06 Interests
-    new THREE.Vector3(0, 0.5, -151), // 07 Contact Light Column
+    new THREE.Vector3(2.6, 0.8, -16), // 02 About
+    new THREE.Vector3(-0.7, 1.15, -46), // 03 Skills
+    new THREE.Vector3(-1.6, 1.05, -76), // 04 Projects Grid
+    new THREE.Vector3(1.1, 0.7, -108), // 05 Journey Gates
+    new THREE.Vector3(0, 0.5, -138), // 06 Contact Core
   ]);
 
   const lookCurve = new THREE.CatmullRomCurve3([
     new THREE.Vector3(0, 0.2, -4),
-    new THREE.Vector3(-1.4, 0.3, -28),
-    new THREE.Vector3(0, 0.2, -56),
+    new THREE.Vector3(-1.3, 0.3, -28),
+    new THREE.Vector3(0, 0.2, -58),
     new THREE.Vector3(0, 0.0, -90),
-    new THREE.Vector3(0, 0.2, -126),
-    new THREE.Vector3(0, 0.2, -146),
-    new THREE.Vector3(0, 0.2, -164),
+    new THREE.Vector3(0, 0.2, -124),
+    new THREE.Vector3(0, 0.2, -152),
   ]);
 
   const sceneTints = [
-    { bg: new THREE.Color('#030816'), light: new THREE.Color('#6bb8ff'), density: 0.015 },
-    { bg: new THREE.Color('#040b1f'), light: new THREE.Color('#7ec2ff'), density: 0.014 },
-    { bg: new THREE.Color('#03091b'), light: new THREE.Color('#4f8dff'), density: 0.013 },
-    { bg: new THREE.Color('#050e26'), light: new THREE.Color('#6bb8ff'), density: 0.012 },
-    { bg: new THREE.Color('#040a1d'), light: new THREE.Color('#5ca4ff'), density: 0.014 },
-    { bg: new THREE.Color('#030817'), light: new THREE.Color('#4f8dff'), density: 0.015 },
-    { bg: new THREE.Color('#020612'), light: new THREE.Color('#9ad4ff'), density: 0.013 },
+    { bg: new THREE.Color('#030614'), light: new THREE.Color('#22d3ee'), density: 0.0145 },
+    { bg: new THREE.Color('#05091b'), light: new THREE.Color('#8b5cf6'), density: 0.0135 },
+    { bg: new THREE.Color('#030718'), light: new THREE.Color('#22d3ee'), density: 0.0125 },
+    { bg: new THREE.Color('#060b1e'), light: new THREE.Color('#22d3ee'), density: 0.0115 },
+    { bg: new THREE.Color('#050819'), light: new THREE.Color('#a78bfa'), density: 0.0135 },
+    { bg: new THREE.Color('#020512'), light: new THREE.Color('#67e8f9'), density: 0.0125 },
   ];
-  const mixBg = new THREE.Color('#030816');
-  const mixLight = new THREE.Color('#6bb8ff');
+  const mixBg = new THREE.Color('#030614');
+  const mixLight = new THREE.Color('#22d3ee');
 
   let smoothScroll = 0;
   let smoothPointerX = 0;
@@ -403,6 +406,7 @@ export function createUniverseScene(
   let smoothPitch = 0;
   const camPos = new THREE.Vector3();
   const lookTarget = new THREE.Vector3();
+  const tempScaleVec = new THREE.Vector3();
 
   return {
     update(
@@ -430,56 +434,58 @@ export function createUniverseScene(
       lookCurve.getPointAt(smoothScroll, lookTarget);
 
       camera.position.set(
-        camPos.x + smoothPointerX * 1.1,
-        camPos.y + smoothPointerY * 0.6,
-        camPos.z - enterImpulse * 5.2
+        camPos.x + smoothPointerX * 1.05,
+        camPos.y + smoothPointerY * 0.55,
+        camPos.z - enterImpulse * 4.8
       );
       camera.lookAt(
-        lookTarget.x + smoothPointerX * 0.35 + smoothYaw * 0.4,
-        lookTarget.y + smoothPointerY * 0.25 + smoothPitch * 0.3,
+        lookTarget.x + smoothPointerX * 0.32 + smoothYaw * 0.38,
+        lookTarget.y + smoothPointerY * 0.22 + smoothPitch * 0.28,
         lookTarget.z
       );
 
       if (!reducedMotion) {
-        starField.rotation.z = time * 0.01;
-        nebulaField.rotation.z = -time * 0.007;
+        starField.rotation.z = time * 0.009;
+        nebulaField.rotation.z = -time * 0.006;
 
         portalRing1.rotation.z = time * 0.08;
-        portalRing1.rotation.x = Math.sin(time * 0.16) * 0.22;
-        portalRing2.rotation.y = time * 0.12;
+        portalRing1.rotation.x = Math.sin(time * 0.16) * 0.2;
+        portalRing2.rotation.y = time * 0.11;
+        portalLattice.rotation.y = -time * 0.1;
+        portalLattice.rotation.x = time * 0.06;
 
-        aboutCloud.rotation.y = time * 0.14;
-        hudArc1.rotation.z = time * 0.2;
-        hudArc2.rotation.z = -time * 0.16;
+        aboutCloud.rotation.y = time * 0.13;
+        hudArc1.rotation.z = time * 0.18;
+        hudArc2.rotation.z = -time * 0.14;
 
-        skillsGroup.rotation.y = time * 0.12;
+        skillsGroup.rotation.y = time * 0.11;
 
         projectSlabs.forEach((slab, idx) => {
-          slab.position.y = 0.4 + Math.sin(time * 0.55 + idx * 1.4) * 0.28;
+          slab.position.y = 0.4 + Math.sin(time * 0.52 + idx * 1.35) * 0.26;
         });
 
         gates.forEach((g, idx) => {
           g.rotation.z = time * 0.08 * (idx % 2 === 0 ? 1 : -1);
         });
 
-        contactGroup.rotation.y = time * 0.18;
+        contactGroup.rotation.y = time * 0.16;
       }
 
       skillMeshes.forEach(({ mesh, halo, basePos }, id) => {
         const isActive = activeSkillId === id;
         const targetScale = isActive ? 1.65 : 1.0;
-        mesh.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.12);
-        halo.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.12);
+        tempScaleVec.set(targetScale, targetScale, targetScale);
+        mesh.scale.lerp(tempScaleVec, 0.12);
+        halo.scale.lerp(tempScaleVec, 0.12);
         const mat = mesh.material as THREE.MeshStandardMaterial;
-        mat.emissive.set(isActive ? '#6bb8ff' : '#2d5399');
-        mat.emissiveIntensity = isActive ? 1.8 : 0.75;
+        mat.emissive.set(isActive ? '#22d3ee' : '#8b5cf6');
+        mat.emissiveIntensity = isActive ? 1.85 : 0.68;
         mesh.position.y =
-          basePos.y + (reducedMotion ? 0 : Math.sin(time * 0.9 + basePos.x) * 0.18);
+          basePos.y + (reducedMotion ? 0 : Math.sin(time * 0.9 + basePos.x) * 0.16);
         halo.position.y = mesh.position.y;
       });
 
-      // Dynamic cosmic fog & light color transitions across scroll
-      cosmicPoint.position.z = camera.position.z - 6;
+      cyanPoint.position.z = camera.position.z - 6;
       const scaled = smoothScroll * (sceneTints.length - 1);
       const idxA = Math.min(sceneTints.length - 1, Math.floor(scaled));
       const idxB = Math.min(sceneTints.length - 1, idxA + 1);
@@ -495,7 +501,7 @@ export function createUniverseScene(
         scene.fog.color.copy(mixBg);
         scene.fog.density = tA.density + (tB.density - tA.density) * mix;
       }
-      cosmicPoint.color.copy(mixLight);
+      cyanPoint.color.copy(mixLight);
 
       renderer.render(scene, camera);
     },

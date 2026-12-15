@@ -2,7 +2,6 @@ import type {
   ChapterMeta,
   InquiryType,
   Model3DConfig,
-  PersonalInterest,
   PortraitSlot,
   ProjectItem,
   SkillNode,
@@ -22,7 +21,7 @@ export const INQUIRY_CATEGORIES: InquiryType[] = [
 ];
 
 /**
- * Central configuration for NIKITA YADAV (NIKKSS) 3D Portfolio.
+ * Central configuration for NIKITA YADAV (NIKKSS) Digital Portfolio.
  */
 export const worldConfig = {
   brand: {
@@ -30,10 +29,10 @@ export const worldConfig = {
     monogram: 'NIKKSS',
     fullName: 'NIKITA YADAV',
     roleTitle: 'Creative Technology Enthusiast',
-    heroSubtitle: 'AI · Python · Web Development · Immersive 3D & XR',
+    heroStackLine: 'AI | PYTHON | WEB DEVELOPMENT | DIGITAL EXPERIENCES',
+    motto: 'Think. Create. Experiment. Build.',
     tagline: 'Curious Mind. Creative Soul. Limitless Dreams.',
-    supportingStatement: 'Think. Create. Experiment. Build.',
-    hudLocationTag: 'JAIPUR, INDIA // COSMIC SECTOR 01',
+    hudLocationTag: 'JAIPUR, IN // 26.9124° N',
   },
 
   model3D: {
@@ -43,104 +42,91 @@ export const worldConfig = {
     targetSize: 2.55,
   } satisfies Model3DConfig,
 
+  /**
+   * 6 single-page continuous scroll sections matching navigation anchors 01 -> 06.
+   */
   chapters: [
     {
       id: 'home',
       number: '01',
       navLabel: 'HOME',
-      showInTopNav: true,
-      title: 'Start the Journey',
-      subtitle: 'Deep-Blue Starfield & 3D Avatar',
-      spatialCoord: '01 // THRESHOLD',
+      title: 'Opening Scene',
+      subtitle: '3D Avatar & Identity',
+      spatialCoord: '01 // HOME',
     },
     {
       id: 'about',
       number: '02',
       navLabel: 'ABOUT',
-      showInTopNav: true,
-      title: 'NIKITA YADAV',
-      subtitle: 'Creative Technology Enthusiast',
-      spatialCoord: '02 // OBSERVATORY',
+      title: 'About Nikita Yadav',
+      subtitle: 'Education & Focus',
+      spatialCoord: '02 // ABOUT',
     },
     {
       id: 'skills',
       number: '03',
       navLabel: 'SKILLS',
-      showInTopNav: true,
-      title: 'Technical Capability Matrix',
-      subtitle: 'AI, Python, Web & Analytics',
-      spatialCoord: '03 // NEURAL ORBIT',
+      title: 'Technical Skills Matrix',
+      subtitle: 'Interactive Constellation',
+      spatialCoord: '03 // SKILLS',
     },
     {
-      id: 'work',
+      id: 'projects',
       number: '04',
       navLabel: 'PROJECTS',
-      showInTopNav: true,
-      title: 'Built Experiences',
+      title: 'Selected Projects',
       subtitle: 'AR/3D, AI & XR Research',
-      spatialCoord: '04 // GRID HORIZON',
+      spatialCoord: '04 // PROJECTS',
     },
     {
       id: 'journey',
       number: '05',
       navLabel: 'JOURNEY',
-      showInTopNav: true,
-      title: 'Academic & XR Path',
+      title: 'Professional Journey',
       subtitle: 'BCA AI & Plinkmind',
-      spatialCoord: '05 // CHRONO RAIL',
-    },
-    {
-      id: 'interests',
-      number: '06',
-      navLabel: 'INTERESTS',
-      showInTopNav: false,
-      title: 'Personal Dimension',
-      subtitle: 'Curiosity & Creative Balance',
-      spatialCoord: '06 // HARMONICS',
+      spatialCoord: '05 // JOURNEY',
     },
     {
       id: 'contact',
-      number: '07',
+      number: '06',
       navLabel: 'CONTACT',
-      showInTopNav: true,
-      title: "LET'S BUILD SOMETHING MEANINGFUL.",
-      subtitle: 'Hire Me & Direct Transmission',
-      spatialCoord: '07 // LIGHT COLUMN',
+      title: "Let's Build Something Meaningful.",
+      subtitle: 'Hire Me & Direct Contact',
+      spatialCoord: '06 // CONTACT',
     },
   ] satisfies ChapterMeta[],
 
   profile: {
-    displayName: 'Nikkss',
+    displayName: 'NIKKSS',
     fullName: 'Nikita Yadav',
     roleTitle: 'Creative Technology Enthusiast',
     location: 'Jaipur, Rajasthan, India',
     education: 'BCA — Artificial Intelligence',
     college: 'Parishkar College of Global Excellence',
     graduationYear: '2025',
-    quote: 'Curious Mind. Creative Soul. Limitless Dreams.',
+    tagline: 'Curious Mind. Creative Soul. Limitless Dreams.',
+    aboutText:
+      'I enjoy exploring technology, experimenting with ideas and building meaningful digital experiences. My interests include Artificial Intelligence, Python, web development, design and emerging technologies.',
+    secondaryInterestsNote:
+      'Beyond technology, I keep a balanced creative perspective through design exploration, dance, and continuous learning.',
     media: {
       primaryPortrait: {
         enabled: false,
         src: '/images/nikita-portrait.jpeg',
-        alt: 'Nikita Yadav (Nikkss) professional portrait',
-        label: 'PORTRAIT // NIKITA YADAV',
+        alt: 'Nikita Yadav professional portrait',
+        label: 'PORTRAIT_01 // NIKITA YADAV',
       } satisfies PortraitSlot,
       secondaryPortrait: {
         enabled: true,
         src: '/images/nikita-full.jpeg',
-        alt: 'Nikita Yadav standing office portrait',
-        label: 'OBSERVATORY // NIKITA YADAV',
+        alt: 'Nikita Yadav standing portrait',
+        label: 'PROFILE // NIKITA YADAV',
       } satisfies PortraitSlot,
     },
-    aboutParagraphs: [
-      'I am Nikita Yadav, a BCA Artificial Intelligence graduate driven by a curiosity to build meaningful digital experiences where artificial intelligence, code, and spatial interfaces intersect.',
-      'My technical focus centers on Python programming, Artificial Intelligence fundamentals, responsive web development, UI/UX design, data analytics, and clear technical communication.',
-      'From planning and designing interactive AR/3D virtual try-on concepts to researching XR educational STEM simulations, I enjoy transforming ideas into working systems.',
-    ],
   },
 
   /**
-   * 7 core capabilities — strictly zero fabricated proficiency percentages or certifications.
+   * 7 core capabilities — strictly zero invented percentages or certifications.
    */
   skills: [
     {
@@ -149,7 +135,8 @@ export const worldConfig = {
       name: 'Python',
       levelLabel: 'Beginner to Intermediate',
       category: 'PROGRAMMING',
-      focus: 'Foundational programming logic, automation scripts, problem-solving, and AI experimentation.',
+      focus: 'Core programming logic, problem-solving scripts, data handling, and AI experimentation.',
+      codePreview: 'def explore_concept(inputs):\n    return [item.strip().lower() for item in inputs if item]',
       orbitAngle: 0,
       orbitRadius: 1,
       elevation: 0.28,
@@ -160,7 +147,8 @@ export const worldConfig = {
       number: '02',
       name: 'Artificial Intelligence',
       category: 'CORE DOMAIN',
-      focus: 'BCA (AI) foundation applied to conceptual problem-solving, intelligent workflows, and emerging tools.',
+      focus: 'BCA (Artificial Intelligence) foundation applied to practical learning, intelligent workflows, and experiments.',
+      codePreview: 'pipeline = ["preprocess", "feature_map", "inference", "evaluation"]',
       orbitAngle: 51,
       orbitRadius: 1.06,
       elevation: -0.18,
@@ -171,7 +159,8 @@ export const worldConfig = {
       number: '03',
       name: 'Web Development',
       category: 'ENGINEERING',
-      focus: 'Building responsive, accessible single-page interfaces, interactive 3D scenes, and full-stack forms.',
+      focus: 'Building responsive single-page applications, interactive 3D web experiences, and API-backed contact systems.',
+      codePreview: 'const scene = await mountSpatialExperience({ responsive: true, reducedMotion });',
       orbitAngle: 103,
       orbitRadius: 0.96,
       elevation: 0.3,
@@ -182,7 +171,8 @@ export const worldConfig = {
       number: '04',
       name: 'UI/UX and Design',
       category: 'INTERACTION',
-      focus: 'Designing spatial hierarchy, thoughtful user journeys, wireframe architecture, and visual clarity.',
+      focus: 'Structuring visual hierarchy, user journeys, interactive prototypes, and responsive layouts.',
+      codePreview: 'layout: clamp(1rem, 4vw, 4.5rem) // mobile-first accessible grid',
       orbitAngle: 154,
       orbitRadius: 1.05,
       elevation: -0.22,
@@ -193,7 +183,8 @@ export const worldConfig = {
       number: '05',
       name: 'Excel',
       category: 'SPREADSHEETS',
-      focus: 'Structured dataset organization, formula logic, cleaning tabular records, and reporting views.',
+      focus: 'Organizing structured tabular datasets, formula workflows, cleanup, and summary views.',
+      codePreview: '=INDEX(DataRange, MATCH(LookupKey, KeysColumn, 0))',
       orbitAngle: 206,
       orbitRadius: 0.95,
       elevation: 0.22,
@@ -204,7 +195,8 @@ export const worldConfig = {
       number: '06',
       name: 'Data Analytics',
       category: 'INSIGHTS',
-      focus: 'Exploring patterns, summarizing findings, and translating raw information into actionable understanding.',
+      focus: 'Inspecting patterns, structuring metrics cleanly, and turning raw datasets into clear insights.',
+      codePreview: 'SELECT category, COUNT(*) AS records FROM observations GROUP BY category;',
       orbitAngle: 257,
       orbitRadius: 1.04,
       elevation: -0.16,
@@ -215,7 +207,8 @@ export const worldConfig = {
       number: '07',
       name: 'Communication and Presentation',
       category: 'COLLABORATION',
-      focus: 'Presenting technical concepts, research insights, and product narratives clearly to teams and stakeholders.',
+      focus: 'Explaining technical concepts, XR research notes, and product plans clearly across teams.',
+      codePreview: 'brief -> research_synthesis -> interactive_demo -> clear_walkthrough',
       orbitAngle: 309,
       orbitRadius: 1,
       elevation: 0.14,
@@ -228,42 +221,42 @@ export const worldConfig = {
       id: 'glamify-mirror-me',
       number: '01',
       title: 'GLAMIFY MIRROR ME',
-      category: 'Immersive AR & 3D Virtual Try-On',
-      role: 'Complete Project Planning, Design & Development',
-      environmentTag: 'ENV_01 // AR MIRROR & 3D SPATIAL TRY-ON',
+      category: 'AR & 3D Virtual Try-On Experience',
+      role: 'Complete Project Planning, Design and Development',
+      environmentTag: 'PROJECT 01 // AR MIRROR & 3D SPATIAL INTERFACE',
       description:
-        'An immersive AR and 3D virtual try-on experience bridging fashion, augmented reality concepts, and interactive web technology.',
-      highlightsLabel: 'Contribution & Scope',
+        'An immersive AR and 3D virtual try-on experience combining augmented reality concepts, 3D exploration, and interactive web UI.',
+      highlightsLabel: 'My Contribution',
       highlights: [
-        'Complete project planning & concept architecture',
-        'UI/UX interface design & responsive web development',
-        'Augmented Reality, Unity & 3D virtual try-on integration exploration',
+        'Complete project planning and product concept structure',
+        'UI/UX design and responsive frontend web development',
+        'AR experience, Unity and 3D integration exploration',
       ],
       tags: ['Augmented Reality', '3D Virtual Try-On', 'Web Development', 'UI/UX Design', 'Unity Exploration'],
       visual: '/assets/projects/glamify-mirror-me/mirror-placeholder.svg',
-      visualCaption: 'Project Stage 01 — Glamify Mirror Me conceptual AR & 3D stage.',
+      visualCaption: 'Project 01 Visual Stage — Glamify Mirror Me.',
     },
     {
       id: 'ai-python-projects',
       number: '02',
       title: 'AI & PYTHON PROJECTS',
-      category: 'Practical Learning & Technical Experiments',
-      role: 'Developer & Researcher',
-      environmentTag: 'ENV_02 // PYTHON LOGIC & AI EXPERIMENTS',
+      category: 'Python Learning & Practical Experiments',
+      role: 'Developer & Experimenter',
+      environmentTag: 'PROJECT 02 // PYTHON LOGIC & AI EXPLORATION',
       description:
-        'Practical learning, experiments, and coding projects involving Python programming, Artificial Intelligence concepts, and technology-driven problem solving.',
+        'Python learning, practical programming experiments, and Artificial Intelligence projects focused on structured problem solving.',
       highlightsLabel: 'Focus Areas',
       highlights: [
-        'Python programming exercises & applied problem-solving scripts',
-        'Artificial Intelligence concepts & hands-on learning experiments',
-        'Public source repositories maintained on GitHub',
+        'Python fundamentals and practical coding experiments',
+        'Artificial Intelligence concepts and applied exploration',
+        'Public code repositories hosted on GitHub',
       ],
-      tags: ['Python', 'Artificial Intelligence', 'Problem Solving', 'GitHub'],
+      tags: ['Python', 'Artificial Intelligence', 'Experiments', 'GitHub'],
       visual: '/assets/projects/ai-python/ai-python-placeholder.svg',
-      visualCaption: 'Project Stage 02 — Practical AI & Python experimentation.',
-      codeSnippet: `# Practical AI & Python Exploration\nmodules = [\n    "Python Fundamentals & Data Handling",\n    "Artificial Intelligence Concepts",\n    "Applied Problem-Solving Experiments",\n]\nfor item in modules:\n    print(f"Exploring -> {item}")`,
+      visualCaption: 'Project 02 Visual Stage — AI & Python Experiments.',
+      codeSnippet: `# Practical AI & Python Learning\nexperiments = [\n    "Python Logic & Automation",\n    "Artificial Intelligence Foundations",\n    "Data Exploration & Problem Solving",\n]\nfor exp in experiments:\n    print(f"Running -> {exp}")`,
       externalLink: {
-        label: 'Explore GitHub Repositories',
+        label: 'View GitHub Repositories',
         url: 'https://github.com/nikitayadav011',
       },
     },
@@ -272,19 +265,19 @@ export const worldConfig = {
       number: '03',
       title: 'XR LEARNING RESEARCH',
       category: 'Plinkmind Internship // Immersive Education',
-      role: 'XR Learning Content and Research Intern — Plinkmind',
-      environmentTag: 'ENV_03 // XR SIMULATION & STEM CONCEPTS',
+      role: 'XR Learning Content and Research Intern at Plinkmind',
+      environmentTag: 'PROJECT 03 // XR SIMULATIONS & INTERACTIVE STEM',
       description:
-        'XR learning content research, educational simulation concepts, and interactive STEM learning experiences explored during my internship at Plinkmind.',
-      highlightsLabel: 'Research Focus',
+        'Educational simulation concepts, XR learning content research, and interactive STEM learning exploration at Plinkmind.',
+      highlightsLabel: 'Research Scope',
       highlights: [
-        'XR learning content research & structured educational material',
+        'XR learning content research and structured topic design',
         'Educational simulation concepts for interactive STEM learning',
-        'Digital education & immersive learning exploration',
+        'Digital education workflows and immersive learning synthesis',
       ],
       tags: ['XR Learning Content', 'Interactive STEM', 'Educational Simulations', 'Plinkmind'],
       visual: '/assets/projects/plinkmind-xr/plinkmind-xr-placeholder.svg',
-      visualCaption: 'Project Stage 03 — Plinkmind XR educational simulation research.',
+      visualCaption: 'Project 03 Visual Stage — Plinkmind XR Learning Research.',
     },
   ] satisfies ProjectItem[],
 
@@ -292,57 +285,22 @@ export const worldConfig = {
     {
       id: 'milestone-bca',
       period: '2025',
-      label: 'BCA in Artificial Intelligence',
+      label: 'BCA — Artificial Intelligence',
       institution: 'Parishkar College of Global Excellence',
       summary:
-        'Completed Bachelor of Computer Applications (Artificial Intelligence), building foundational knowledge in AI, programming, and computing.',
-      realm: 'Academic Foundation',
+        'Completed Bachelor of Computer Applications in Artificial Intelligence, establishing core grounding in computing, Python, and AI.',
+      realm: 'Academic Milestone',
     },
     {
       id: 'milestone-plinkmind',
-      period: 'INTERNSHIP',
+      period: 'INTERN',
       label: 'XR Learning Content and Research Intern',
       institution: 'Plinkmind',
       summary:
-        'Researched XR learning content, educational simulation concepts, and interactive STEM learning experiences.',
-      realm: 'Immersive Education',
-    },
-    {
-      id: 'milestone-ongoing',
-      period: 'ONGOING',
-      label: 'AI, Python, Web & Entrepreneurship',
-      institution: 'Continuous Skill Building',
-      summary:
-        'Advancing practical projects across Python, Artificial Intelligence, modern web development, 3D interfaces, and building meaningful products.',
-      realm: 'Future Builder',
+        'Explored XR learning content research, educational simulation concepts, and interactive STEM learning at Plinkmind.',
+      realm: 'Internship Experience',
     },
   ] satisfies TimelineMilestone[],
-
-  /**
-   * Secondary personal interests — intentionally restrained so technical skills & projects dominate.
-   */
-  interests: [
-    {
-      id: 'technology',
-      title: 'Emerging Technology & AI',
-      note: 'Exploring how AI, spatial web, and 3D interfaces turn concepts into usable tools.',
-    },
-    {
-      id: 'creativity',
-      title: 'Creative Design & Visuals',
-      note: 'Balancing engineering logic with clean interaction aesthetics and storytelling.',
-    },
-    {
-      id: 'dance',
-      title: 'Dance & Expressive Rhythm',
-      note: 'Creative movement beyond the screen that sharpens timing and focus.',
-    },
-    {
-      id: 'learning',
-      title: 'Continuous Learning & Entrepreneurship',
-      note: 'Building independently, learning consistently, and solving real-world problems.',
-    },
-  ] satisfies PersonalInterest[],
 
   connect: {
     socials: [

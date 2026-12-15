@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { createUniverseScene } from './universeScene';
+import { createUniverseScene, type UniverseController } from './universeScene';
 
 interface UniverseCanvasProps {
   scrollProgressRef: React.MutableRefObject<number>;
@@ -14,13 +14,13 @@ export function UniverseCanvas({
   enterImpulseRef,
   reducedMotion,
 }: UniverseCanvasProps) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const activeSkillRef = useRef<string | null>(activeSkillId);
-  const reducedMotionRef = useRef<boolean>(reducedMotion);
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  const controllerRef = useRef<UniverseController | null>(null);
   const pointerRef = useRef({ x: 0, y: 0 });
-  const dragRef = useRef({ active: false, lastX: 0, lastY: 0, yaw: 0, pitch: 0 });
-
-  const [webglFallback, setWebglFallback] = useState(false);
+  const dragRef = useRef({ yaw: 0, pitch: 0 });
+  const activeSkillRef = useRef<string | null>(activeSkillId);
+  const reducedMotionRef = useRef(reducedMotion);
+  const [webglUnavailable, setWebglUnavailable] = useState(false);
 
   useEffect(() => {
     activeSkillRef.current = activeSkillId;
@@ -31,62 +31,79 @@ export function UniverseCanvas({
   }, [reducedMotion]);
 
   useEffect(() => {
-    const container = containerRef.current;
+    const container = hostRef.current;
     if (!container) return;
 
-    let controller: ReturnType<typeof createUniverseScene> | null = null;
+    const isMobile = window.innerWidth < 768;
+    let controller: UniverseController;
     try {
-      const isMobile = window.innerWidth < 768;
       controller = createUniverseScene(container, isMobile);
     } catch {
-      setWebglFallback(true);
+      setWebglUnavailable(true);
       return;
     }
+    controllerRef.current = controller;
+
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let resizeRaf = 0;
+
+    const handlePointerMove = (e: PointerEvent) => {
+      const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+      const ny = -(e.clientY / Math.max(1, window.innerHeight)) * 2 + 1;
+      pointerRef.current.x = nx;
+      pointerRef.current.y = ny;
+
+      if (dragging && !isMobile) {
+        dragRef.current.yaw += (e.clientX - lastX) * 0.003;
+        dragRef.current.pitch = Math.max(
+          -0.25,
+          Math.min(0.25, dragRef.current.pitch + (e.clientY - lastY) * 0.002)
+        );
+        lastX = e.clientX;
+        lastY = e.clientY;
+      }
+    };
+
+    const handlePointerDown = (e: PointerEvent) => {
+      if (isMobile) return;
+      const target = e.target as HTMLElement | null;
+      if (target && target.closest('button, a, input, textarea, select, [role="button"]')) {
+        return;
+      }
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    };
+
+    const handlePointerUp = () => {
+      dragging = false;
+    };
+
+    const handleResize = () => {
+      if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
+      resizeRaf = window.requestAnimationFrame(() => {
+        controller.resize(window.innerWidth, window.innerHeight);
+      });
+    };
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    window.addEventListener('pointerdown', handlePointerDown, { passive: true });
+    window.addEventListener('pointerup', handlePointerUp, { passive: true });
+    window.addEventListener('pointercancel', handlePointerUp, { passive: true });
+    window.addEventListener('resize', handleResize);
 
     let rafId = 0;
     const startTime = performance.now();
 
-    const onPointerMove = (e: PointerEvent) => {
-      pointerRef.current.x = (e.clientX / window.innerWidth) * 2 - 1;
-      pointerRef.current.y = -((e.clientY / window.innerHeight) * 2 - 1);
-
-      if (dragRef.current.active) {
-        const dx = e.clientX - dragRef.current.lastX;
-        const dy = e.clientY - dragRef.current.lastY;
-        dragRef.current.yaw += dx * 0.008;
-        dragRef.current.pitch = Math.max(-0.85, Math.min(0.85, dragRef.current.pitch + dy * 0.006));
-        dragRef.current.lastX = e.clientX;
-        dragRef.current.lastY = e.clientY;
-      }
-    };
-
-    const onPointerDown = (e: PointerEvent) => {
-      if (e.pointerType === 'touch') return;
-      const target = e.target as HTMLElement | null;
-      if (target?.closest('a, button, input, textarea, [role="button"]')) return;
-      dragRef.current.active = true;
-      dragRef.current.lastX = e.clientX;
-      dragRef.current.lastY = e.clientY;
-    };
-
-    const onPointerUp = () => {
-      dragRef.current.active = false;
-    };
-
-    const onResize = () => {
-      if (!container || !controller) return;
-      controller.resize(container.clientWidth, container.clientHeight);
-    };
-
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('pointerdown', onPointerDown, { passive: true });
-    window.addEventListener('pointerup', onPointerUp, { passive: true });
-    window.addEventListener('resize', onResize);
-
-    const tick = (now: number) => {
+    const animate = (now: number) => {
+      rafId = window.requestAnimationFrame(animate);
       const elapsed = (now - startTime) * 0.001;
       enterImpulseRef.current *= 0.92;
-      controller?.update(
+      if (enterImpulseRef.current < 0.001) enterImpulseRef.current = 0;
+
+      controller.update(
         elapsed,
         scrollProgressRef.current,
         pointerRef.current.x,
@@ -97,44 +114,35 @@ export function UniverseCanvas({
         enterImpulseRef.current,
         reducedMotionRef.current
       );
-      rafId = window.requestAnimationFrame(tick);
     };
 
-    rafId = window.requestAnimationFrame(tick);
+    rafId = window.requestAnimationFrame(animate);
 
     return () => {
+      if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
       window.cancelAnimationFrame(rafId);
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerdown', onPointerDown);
-      window.removeEventListener('pointerup', onPointerUp);
-      window.removeEventListener('resize', onResize);
-      controller?.dispose();
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('pointerup', handlePointerUp);
+      window.removeEventListener('pointercancel', handlePointerUp);
+      window.removeEventListener('resize', handleResize);
+      controller.dispose();
+      controllerRef.current = null;
     };
   }, [enterImpulseRef, scrollProgressRef]);
 
-  return (
-    <div
-      aria-hidden="true"
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 0,
-        pointerEvents: 'none',
-        overflow: 'hidden',
-      }}
-    >
-      {webglFallback ? (
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background:
-              'radial-gradient(circle at 50% 35%, rgba(45, 83, 153, 0.35), rgba(5, 13, 36, 0.96) 62%, #030816 100%)',
-          }}
-        />
-      ) : (
-        <div ref={containerRef} style={{ width: '100%', height: '100%' }} />
-      )}
-    </div>
-  );
+  if (webglUnavailable) {
+    return (
+      <div
+        className="universe-canvas-host"
+        aria-hidden="true"
+        style={{
+          background:
+            'radial-gradient(circle at 68% 34%, rgba(34, 211, 238, 0.16), rgba(139, 92, 246, 0.1) 36%, #030614 78%)',
+        }}
+      />
+    );
+  }
+
+  return <div ref={hostRef} className="universe-canvas-host" aria-hidden="true" />;
 }

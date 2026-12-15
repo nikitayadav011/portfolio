@@ -2,16 +2,14 @@ export type ChapterId =
   | 'home'
   | 'about'
   | 'skills'
-  | 'work'
+  | 'projects'
   | 'journey'
-  | 'interests'
   | 'contact';
 
 export interface ChapterMeta {
   id: ChapterId;
   number: string;
   navLabel: string;
-  showInTopNav: boolean;
   title: string;
   subtitle: string;
   spatialCoord: string;
@@ -33,6 +31,7 @@ export interface SkillNode {
   levelLabel?: string;
   category: string;
   focus: string;
+  codePreview: string;
   orbitAngle: number;
   orbitRadius: number;
   elevation: number;
@@ -59,12 +58,6 @@ export interface ProjectItem {
   };
 }
 
-export interface PersonalInterest {
-  id: string;
-  title: string;
-  note: string;
-}
-
 export interface PortraitSlot {
   enabled: boolean;
   src: string;
@@ -89,7 +82,7 @@ export interface ContactSubmission {
   name: string;
   email: string;
   subject: string;
-  inquiryType: InquiryType;
+  inquiryType: InquiryType | '';
   message: string;
   website?: string;
 }

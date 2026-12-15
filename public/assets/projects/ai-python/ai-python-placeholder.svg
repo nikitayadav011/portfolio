@@ -1,24 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" fill="none">
   <defs>
-    <radialGradient id="g2" cx="50%" cy="50%" r="58%">
-      <stop offset="0%" stop-color="#2D5399" stop-opacity="0.48"/>
-      <stop offset="100%" stop-color="#030816" stop-opacity="1"/>
+    <radialGradient id="m2" cx="50%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#07102B" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#030614" stop-opacity="1"/>
     </radialGradient>
   </defs>
-  <rect width="1440" height="820" fill="url(#g2)"/>
-  <g stroke="#6BB8FF" stroke-opacity="0.3" stroke-width="1.2">
+  <rect width="1440" height="820" fill="url(#m2)"/>
+  <g stroke="#22D3EE" stroke-opacity="0.3" stroke-width="1.2">
     <line x1="300" y1="220" x2="720" y2="410"/>
     <line x1="300" y1="600" x2="720" y2="410"/>
     <line x1="720" y1="410" x2="1140" y2="220"/>
     <line x1="720" y1="410" x2="1140" y2="600"/>
     <line x1="720" y1="140" x2="720" y2="680"/>
   </g>
-  <circle cx="720" cy="410" r="175" stroke="#6BB8FF" stroke-opacity="0.45" stroke-dasharray="4 8"/>
-  <circle cx="300" cy="220" r="14" fill="#081736" stroke="#9AD4FF"/>
-  <circle cx="300" cy="600" r="14" fill="#081736" stroke="#9AD4FF"/>
-  <circle cx="1140" cy="220" r="14" fill="#081736" stroke="#9AD4FF"/>
-  <circle cx="1140" cy="600" r="14" fill="#081736" stroke="#9AD4FF"/>
-  <circle cx="720" cy="410" r="56" fill="#0A1D42" stroke="#6BB8FF" stroke-width="1.6"/>
-  <text x="720" y="416" text-anchor="middle" fill="#EEF5FF" font-family="monospace" font-size="20" letter-spacing="4">PY // AI</text>
-  <text x="720" y="758" text-anchor="middle" fill="#93AED4" font-family="monospace" font-size="15" letter-spacing="4">02 // AI &amp; PYTHON PROJECTS — NEURAL &amp; CODE EXPERIMENTS</text>
+  <circle cx="720" cy="410" r="175" stroke="#8B5CF6" stroke-opacity="0.48" stroke-dasharray="4 8"/>
+  <circle cx="300" cy="220" r="14" fill="#060B1E" stroke="#22D3EE"/>
+  <circle cx="300" cy="600" r="14" fill="#060B1E" stroke="#22D3EE"/>
+  <circle cx="1140" cy="220" r="14" fill="#060B1E" stroke="#A78BFA"/>
+  <circle cx="1140" cy="600" r="14" fill="#060B1E" stroke="#A78BFA"/>
+  <circle cx="720" cy="410" r="56" fill="#081330" stroke="#22D3EE" stroke-width="1.6"/>
+  <text x="720" y="416" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="20" letter-spacing="4">PY // AI</text>
+  <text x="720" y="758" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="15" letter-spacing="4">02 // AI &amp; PYTHON PROJECTS — EXPERIMENTS &amp; LOGIC</text>
 </svg>

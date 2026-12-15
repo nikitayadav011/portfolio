@@ -5,6 +5,7 @@ import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { worldConfig } from './data/worldConfig';
 import type { ChapterId } from './types/world';
 import { UniverseCanvas } from './components/three/UniverseCanvas';
+import { TechnicalBackdrop } from './components/three/TechnicalBackdrop';
 import { CustomCursor } from './components/hud/CustomCursor';
 import { SpatialHud } from './components/hud/SpatialHud';
 import { EntranceCurtain } from './components/hud/EntranceCurtain';
@@ -13,7 +14,6 @@ import { AboutChapter } from './components/chapters/AboutChapter';
 import { SkillsChapter } from './components/chapters/SkillsChapter';
 import { ProjectsChapter } from './components/chapters/ProjectsChapter';
 import { JourneyChapter } from './components/chapters/JourneyChapter';
-import { InterestsChapter } from './components/chapters/InterestsChapter';
 import { ConnectChapter } from './components/chapters/ConnectChapter';
 import './components/chapters/chapters.css';
 
@@ -52,8 +52,8 @@ export function App() {
       });
 
       const isDesktop = window.innerWidth >= 900;
-
       const sections = gsap.utils.toArray<HTMLElement>('[data-chapter]');
+
       sections.forEach((section) => {
         const chapterId = section.dataset.chapter as ChapterId | undefined;
         if (!chapterId) return;
@@ -71,16 +71,16 @@ export function App() {
           if (items.length > 0) {
             gsap.fromTo(
               items,
-              { y: 26, opacity: 0 },
+              { y: 24, opacity: 0 },
               {
                 y: 0,
                 opacity: 1,
-                duration: 0.85,
-                stagger: 0.07,
+                duration: 0.82,
+                stagger: 0.065,
                 ease: 'power3.out',
                 scrollTrigger: {
                   trigger: section,
-                  start: 'top 82%',
+                  start: 'top 84%',
                   once: true,
                 },
               }
@@ -97,9 +97,9 @@ export function App() {
                 ease: 'none',
                 scrollTrigger: {
                   trigger: section,
-                  start: 'top 76%',
+                  start: 'top 78%',
                   end: 'center center',
-                  scrub: 0.8,
+                  scrub: 0.75,
                 },
               }
             );
@@ -110,29 +110,29 @@ export function App() {
           if (aboutPortrait && aboutImg) {
             gsap.fromTo(
               aboutPortrait,
-              { clipPath: 'inset(12% 0% 12% 0%)', opacity: 0.2 },
+              { clipPath: 'inset(10% 0% 10% 0%)', opacity: 0.25 },
               {
                 clipPath: 'inset(0% 0% 0% 0%)',
                 opacity: 1,
-                duration: 1.05,
+                duration: 1.0,
                 ease: 'power3.out',
                 scrollTrigger: {
                   trigger: section,
-                  start: 'top 76%',
+                  start: 'top 78%',
                   once: true,
                 },
               }
             );
             gsap.fromTo(
               aboutImg,
-              { scale: 1.06 },
+              { scale: 1.05 },
               {
                 scale: 1,
-                duration: 1.2,
+                duration: 1.15,
                 ease: 'power3.out',
                 scrollTrigger: {
                   trigger: section,
-                  start: 'top 76%',
+                  start: 'top 78%',
                   once: true,
                 },
               }
@@ -144,9 +144,9 @@ export function App() {
             parallaxEls.forEach((el) => {
               gsap.fromTo(
                 el,
-                { y: 22 },
+                { y: 20 },
                 {
-                  y: -22,
+                  y: -20,
                   ease: 'none',
                   scrollTrigger: {
                     trigger: section,
@@ -192,7 +192,7 @@ export function App() {
 
       gsap.killTweensOf(window);
       gsap.to(window, {
-        duration: 1.0,
+        duration: 0.95,
         scrollTo: { y: targetY, autoKill: false },
         ease: 'power3.inOut',
       });
@@ -224,6 +224,10 @@ export function App() {
         enterImpulseRef={enterImpulseRef}
         reducedMotion={reducedMotion}
       />
+      <TechnicalBackdrop
+        scrollProgressRef={scrollProgressRef}
+        reducedMotion={reducedMotion}
+      />
 
       <div className="cinematic-vignette" aria-hidden="true" />
 
@@ -244,7 +248,6 @@ export function App() {
         <SkillsChapter activeSkillId={activeSkillId} onSelectSkill={setActiveSkillId} />
         <ProjectsChapter />
         <JourneyChapter />
-        <InterestsChapter />
         <ConnectChapter onBackToTop={handleBackToTop} onNavigateChapter={navigateToChapter} />
       </main>
     </>

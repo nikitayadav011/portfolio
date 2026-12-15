@@ -1,4 +1,4 @@
-import { ArrowDownRight, Briefcase, Rocket } from 'lucide-react';
+import { ArrowDownRight, Briefcase, Compass } from 'lucide-react';
 import { worldConfig } from '../../data/worldConfig';
 import { NikitaAvatar } from '../three/NikitaAvatar';
 
@@ -38,30 +38,30 @@ export function EnterChapter({
               {brand.fullName} · {brand.roleTitle}
             </div>
 
-            <p className="enter-tagline reveal-item">&ldquo;{brand.tagline}&rdquo;</p>
+            <p className="enter-stack-line reveal-item">{brand.heroStackLine}</p>
 
-            <p className="enter-focus-line reveal-item">{brand.heroSubtitle}</p>
+            <p className="enter-motto reveal-item">&ldquo;{brand.motto}&rdquo;</p>
 
             <div className="enter-cta-row reveal-item">
               <button
                 type="button"
                 className="action-btn"
-                onClick={onStartJourney}
-                data-cursor="START"
-              >
-                <Rocket size={14} />
-                <span>Start the Journey</span>
-                <ArrowDownRight size={14} />
-              </button>
-
-              <button
-                type="button"
-                className="action-btn action-btn-outline"
                 onClick={onHireMe}
                 data-cursor="HIRE"
               >
                 <Briefcase size={14} />
                 <span>Hire Me</span>
+              </button>
+
+              <button
+                type="button"
+                className="action-btn action-btn-outline"
+                onClick={onStartJourney}
+                data-cursor="EXPLORE"
+              >
+                <Compass size={14} />
+                <span>Explore Universe</span>
+                <ArrowDownRight size={14} />
               </button>
             </div>
           </div>
@@ -82,7 +82,7 @@ export function EnterChapter({
           data-cursor="SCROLL"
         >
           <span className="scroll-cue-line" />
-          <span>Scroll to travel through the portfolio</span>
+          <span>Scroll to explore the architecture</span>
         </button>
       </div>
     </section>

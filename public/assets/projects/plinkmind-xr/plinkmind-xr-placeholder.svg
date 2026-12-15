@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" fill="none">
   <defs>
-    <radialGradient id="g3" cx="50%" cy="48%" r="58%">
-      <stop offset="0%" stop-color="#2D5399" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#030816" stop-opacity="1"/>
+    <radialGradient id="m3" cx="50%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.25"/>
+      <stop offset="55%" stop-color="#07112C" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#030614" stop-opacity="1"/>
     </radialGradient>
   </defs>
-  <rect width="1440" height="820" fill="url(#g3)"/>
-  <ellipse cx="720" cy="400" rx="390" ry="135" stroke="#EEF5FF" stroke-opacity="0.34" transform="rotate(-16 720 400)"/>
-  <ellipse cx="720" cy="400" rx="390" ry="135" stroke="#6BB8FF" stroke-opacity="0.52" transform="rotate(16 720 400)"/>
-  <circle cx="720" cy="400" r="155" stroke="#6BB8FF" stroke-opacity="0.28" stroke-dasharray="6 8"/>
-  <circle cx="720" cy="400" r="18" fill="#6BB8FF"/>
-  <text x="720" y="640" text-anchor="middle" fill="#EEF5FF" font-family="monospace" font-size="18" letter-spacing="6">XR LEARNING &amp; INTERACTIVE STEM SIMULATIONS</text>
-  <text x="720" y="758" text-anchor="middle" fill="#93AED4" font-family="monospace" font-size="15" letter-spacing="4">03 // XR LEARNING RESEARCH — PLINKMIND INTERNSHIP</text>
+  <rect width="1440" height="820" fill="url(#m3)"/>
+  <ellipse cx="720" cy="400" rx="390" ry="135" stroke="#F8FAFC" stroke-opacity="0.34" transform="rotate(-16 720 400)"/>
+  <ellipse cx="720" cy="400" rx="390" ry="135" stroke="#22D3EE" stroke-opacity="0.52" transform="rotate(16 720 400)"/>
+  <circle cx="720" cy="400" r="155" stroke="#A78BFA" stroke-opacity="0.32" stroke-dasharray="6 8"/>
+  <circle cx="720" cy="400" r="18" fill="#22D3EE"/>
+  <text x="720" y="640" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="18" letter-spacing="6">XR LEARNING &amp; INTERACTIVE STEM SIMULATIONS</text>
+  <text x="720" y="758" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="15" letter-spacing="4">03 // XR LEARNING RESEARCH — PLINKMIND INTERNSHIP</text>
 </svg>
